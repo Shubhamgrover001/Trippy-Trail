@@ -2332,3 +2332,11 @@ html.motion-paused .hero-art img,html.motion-paused .trip-image img,html.motion-
 .header-actions .demo-tag b{font-weight:700;color:var(--text-primary)}
 @media (max-width:1180px){.header-actions .demo-tag{display:none}}
 .review-source-tabs[hidden]{display:none!important}
+/* QA fixes, 16 Dec */
+html.hero-in-view .wa-fab{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px)}
+.wa-fab{transition:opacity .3s,visibility .3s,transform .3s}
+.photo-status{display:none!important}
+@media (max-width:980px){.hero-image-caption{display:none}}
+/* QA: disabled date select must look disabled; scene picker fits at 320; mobile bar label on one line */
+select:disabled{opacity:.55;cursor:not-allowed;background-image:none!important}
+@media (max-width:360px){.scene-picker button{white-space:normal;min-width:0;line-height:1.15;text-align:center}.mobile-contact-bar a{font-size:13px;gap:5px;white-space:nowrap}}

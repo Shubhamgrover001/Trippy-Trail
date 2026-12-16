@@ -392,10 +392,13 @@
     $('#trip-dialog .dialog-note').textContent = por
       ? 'A day-by-day outline of this trip. Final timings are confirmed with your group.'
       : 'Dates for this trip are announced soon. The itinerary can change with weather and road conditions.';
+    const canEstimate = !window.TrippyBooking?.isBookable || window.TrippyBooking.isBookable(currentTrip);
     $('#trip-dialog .details-enquiry p').textContent = por
       ? 'Prices for this trip are shared on request. Message us and the team will reply with the price for your dates and group.'
-      : 'See the price for your group, including 5% off for 8 or more. The team confirms dates, rates and availability before you pay.';
-    $('#trip-plan-button').firstChild.textContent = por ? 'Ask price on WhatsApp ' : 'Check price & book ';
+      : canEstimate
+        ? 'See the price for your group, including 5% off for 8 or more. The team confirms dates, rates and availability before you pay.'
+        : 'Dates for this trip are not fixed yet. Message us on WhatsApp and the team will share the next dates and the price for your group (5% off for 8 or more).';
+    $('#trip-plan-button').firstChild.textContent = por ? 'Ask price on WhatsApp ' : canEstimate ? 'Check price & book ' : 'Ask dates on WhatsApp ';
     updateDialogPhoto(currentTrip);
     openDialog(tripDialog, button);
   }));
@@ -409,7 +412,7 @@
   }
   $$('[data-plan]').forEach(button => button.addEventListener('click', () => openPlan(button.dataset.plan, button)));
   $('#trip-plan-button').addEventListener('click', event => {
-    if (window.TRIPPY_TRIPS[currentTrip]?.priceOnRequest && window.TrippyBooking?.askPrice) window.TrippyBooking.askPrice(currentTrip);
+    if (window.TrippyBooking?.isBookable && !window.TrippyBooking.isBookable(currentTrip)) { window.TrippyBooking.askPrice(currentTrip); return; }
     else if (window.TrippyBooking) window.TrippyBooking.open(currentTrip, event.currentTarget);
     else openPlan(currentTrip, $('[data-plan]'));
   });
@@ -825,7 +828,7 @@
     const discountPercent = people >= policy.minimumPeople ? policy.discountPercent : 0;
     const discountPaise = Math.round(subtotalPaise * discountPercent / 100 / 100) * 100; // whole rupees, same as the server
     const totalPaise = subtotalPaise - discountPaise;
-    return Object.freeze({ tripId, packageKey, people, unitPaise, subtotalPaise, discountPercent, discountPaise, totalPaise, perPersonPaise: Math.round(totalPaise / people), currency: 'INR', isDemo: true });
+    return Object.freeze({ tripId, packageKey, people, unitPaise, subtotalPaise, discountPercent, discountPaise, totalPaise, perPersonPaise: Math.round(totalPaise / people / 100) * 100, currency: 'INR', isDemo: true });
   }
 
   window.TrippyBooking = { quote, formatMoney: money };
@@ -1036,14 +1039,20 @@
     const trip = catalog[key];
     const number = String((window.TRIPPY_CONTACT || {}).whatsapp || '').replace(/\D/g, '');
     const batch = window.TRIPPY_NEXT_BATCH ? window.TRIPPY_NEXT_BATCH(key) : '';
-    const text = `Hi Trippy Trail! Please share the price for the ${trip.title} trip${batch ? ` (${batch} batch, from ${trip.startCity})` : ''}.`;
+    const noDates = !departuresFor(key).length;
+    const text = trip.priceOnRequest
+      ? `Hi Trippy Trail! Please share the price for the ${trip.title} trip${batch ? ` (${batch} batch, from ${trip.startCity})` : noDates ? ' and the next dates' : ''}. We are __ people.`
+      : `Hi Trippy Trail! I'm interested in the ${trip.title} trip. Please share the next dates and the price. We are __ people.`;
     if (!/^\d{10,15}$/.test(number)) { showTripDetails(key); return; }
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
+  // A trip can only be estimated online when it has a public price and at least one real departure date.
+  // Everything else goes to WhatsApp so the visitor is never stuck on a form they cannot submit.
+  const bookable = key => Object.hasOwn(catalog, key) && !catalog[key].priceOnRequest && departuresFor(key).length > 0;
   function openBooking(key = selectedTrip, trigger = document.activeElement) {
-    if (catalog[key]?.priceOnRequest) key = 'shangarh';
-    if (!Object.hasOwn(catalog, key)) key = 'shangarh';
+    if (!Object.hasOwn(catalog, key)) key = Object.keys(catalog).find(bookable) || selectedTrip;
+    if (!bookable(key)) { askPrice(Object.hasOwn(catalog, key) ? key : Object.keys(catalog)[0]); return; }
     bookingOpener = trigger;
     $$('dialog[open]').forEach(other => { if (other !== dialog) other.close(); });
     $('#booking-destination').value = key;
@@ -1068,7 +1077,7 @@
     if (bookingButton) {
       event.preventDefault();
       const wanted = bookingButton.dataset.book;
-      if (wanted && catalog[wanted]?.priceOnRequest) { askPrice(wanted); return; }
+      if (wanted && Object.hasOwn(catalog, wanted) && !bookable(wanted)) { askPrice(wanted); return; }
       openBooking(bookingButton.dataset.book || selectedTrip, bookingButton);
       return;
     }
@@ -1093,7 +1102,11 @@
     else ($$('[data-book]').find(button => button.getClientRects().length) || $('.menu-toggle'))?.focus({ preventScroll: true });
   });
 
-  $('#booking-destination').addEventListener('change', () => { fillDepartures(); updateQuote(); });
+  $('#booking-destination').addEventListener('change', () => {
+    const key = $('#booking-destination').value;
+    if (!bookable(key)) { dialog.close(); askPrice(key); return; }
+    fillDepartures(); updateQuote();
+  });
   $$('input[name="booking-package"]', dialog).forEach(input => input.addEventListener('change', updateQuote));
   $('#booking-people').addEventListener('input', updateQuote);
   $('#booking-minus').addEventListener('click', () => {
@@ -1205,7 +1218,7 @@
   });
   function showDemoReceipt(method) {
     draft.method = method;
-    demoReference = `DEMO-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    demoReference = `TT-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     $('#receipt-trip').textContent = `${draft.tripTitle} · ${catalog[draft.tripId].duration}`;
     $('#receipt-date').textContent = `${displayDate(draft.preferredArrival)} · preferred departure`;
     $('#receipt-people').textContent = `${draft.people} traveller${draft.people === 1 ? '' : 's'} · ${catalog[draft.tripId].packages[draft.packageKey].label}`;
@@ -1281,7 +1294,7 @@
     }
   });
 
-  Object.assign(window.TrippyBooking, { open: openBooking, showDetails: showTripDetails, getDraft, askPrice });
+  Object.assign(window.TrippyBooking, { open: openBooking, showDetails: showTripDetails, getDraft, askPrice, isBookable: bookable });
   renderDetails(selectedTrip);
   updateQuote();
 })();
@@ -2223,7 +2236,7 @@
     $('#reviews-empty').hidden = items.length > 0;
     $('#reviews-average').textContent = average === null ? '—' : average.toFixed(1);
     $('#reviews-stars').replaceChildren(makeStars(average, true));
-    $('#reviews-summary-label').textContent = 'Traveller rating';
+    $('#reviews-summary-label').textContent = items.length ? 'Your rating (this browser only)' : 'Traveller rating';
     const reviewWord = items.length === 1 ? 'review' : 'reviews';
     $('#reviews-count').textContent = items.length ? items.length + ' ' + reviewWord + ' in this browser' : 'Reviews open after our first trips';
     $$('button[data-review-source]').forEach(button => {
@@ -2444,6 +2457,8 @@
     const image = $('.hero-art>img');
     // A locally selected original stays in place while the visitor explores destinations.
     if (!image.getAttribute('src').startsWith('blob:')) {
+      // srcset wins over src in the browser, so both must change or the photo never switches.
+      image.srcset = `${scene.image.replace('.webp', '-800.webp')} 800w, ${scene.image} 1800w`;
       image.src = scene.image;
       image.alt = scene.alt;
       if (motionEnabled && typeof image.animate === 'function') image.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
@@ -2987,8 +3002,19 @@
       if (v) return v;
     }
     if (src === 'booking') {
-      const parts = [text('#receipt-trip'), text('#receipt-date') && 'arrival ' + text('#receipt-date'), text('#receipt-people')].filter(Boolean);
-      return 'Hi Trippy Trail! I would like to book. My estimate' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + ': please confirm seats and the final price.';
+      const name = (document.getElementById('booking-name')?.value || '').trim();
+      const date = text('#receipt-date').replace(/\s*·\s*preferred departure$/, '');
+      const lines = [
+        'Hi Trippy Trail! I would like to book this trip.',
+        text('#receipt-trip') && 'Trip: ' + text('#receipt-trip'),
+        date && 'Departure: ' + date,
+        text('#receipt-people') && 'Travellers: ' + text('#receipt-people'),
+        text('#booking-total') && 'Estimated total: ' + text('#booking-total'),
+        text('#receipt-reference') && 'Reference: ' + text('#receipt-reference'),
+        name && 'Name: ' + name,
+        'Please confirm seats and the final price.'
+      ].filter(Boolean);
+      return lines.join('\n');
     }
     if (src === 'batch') {
       const b = nextBatch();
@@ -3058,25 +3084,6 @@
 })();
 ;
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true');
-  document.body.append(bar);
-  let queued = false;
-  const update = () => { queued = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update, { passive: true });
-  update();
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.trip-card').forEach(card => card.addEventListener('pointermove', event => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (event.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (event.clientY - r.top) + 'px');
-    }));
-  }
-})();
-;
-(() => {
   const el = document.querySelector('.collaboration-visual');
   if (!el) return;
   const load = () => el.style.setProperty('--collab-img', "url('" + new URL('assets/img/jibhi-mountain-views.webp', document.baseURI).href + "')");
@@ -3123,6 +3130,7 @@ function nextBatch() {
   const pill = document.getElementById('header-batch');
   if (!b) { if (chip) chip.remove(); if (pill) pill.remove(); return; }
   document.querySelectorAll('[data-next-batch]').forEach(n => { n.textContent = b.label; });
+  document.querySelectorAll('[data-batch-trips]').forEach(n => { n.textContent = b.trips; });
   document.querySelectorAll('[data-batch-countdown]').forEach(n => { n.textContent = b.days === 1 ? ' · leaves tomorrow' : ` · ${b.days} days to go`; });
   if (pill) pill.hidden = false;
   // The chip is a WhatsApp link: the contact wiring unhides it when a number is set.
@@ -3144,4 +3152,11 @@ function nextBatch() {
       card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
     });
   }, { passive: true });
+})();
+
+/* Keep the floating chat button out of the way while the hero (and its scene buttons) is on screen. */
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('hero-in-view', entry.isIntersecting), { threshold: 0.35 }).observe(hero);
 })();

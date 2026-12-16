@@ -15,12 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first_try.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website
-      - id: deployment
+      # GitHub's deploy step fails now and then on its side; wait and retry once instead of leaving the site stale.
+      - id: first_try
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.first_try.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.first_try.outcome == 'failure'
         uses: actions/deploy-pages@v4
