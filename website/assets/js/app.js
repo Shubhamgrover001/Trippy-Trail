@@ -32,32 +32,64 @@
       sources: ['https://greathimalayannationalpark.org/valleys/sainj-valley/']
     },
     jibhi: {
-      id: 'jibhi', title: 'Jibhi & Shoja', region: 'Himachal Pradesh', duration: '4 days · 3 nights', days: 4, nights: 3,
+      id: 'jibhi', title: 'Jibhi, Shoja & Tirthan', region: 'Himachal Pradesh', duration: '5 days · 4 nights', days: 5, nights: 4,
+      priceOnRequest: true, startCity: 'Delhi',
       headline: 'Forest roads. Fresh perspectives.',
-      description: 'Waterfall mornings, time in Shoja and a day for the trail, with enough room to stop and stare.',
+      description: 'Overnight Volvo from Delhi into the Banjar valley: Jibhi waterfall, a day on the Jalori trail and a riverside afternoon in Tirthan.',
       image: 'assets/img/jibhi-mountain-views.webp', imageAlt: 'Snow-covered mountains framed by pine branches, photographed from Jibhi',
       imageCaption: 'Views from Jibhi · destination inspiration',
-      places: ['Jibhi waterfall', 'Jibhi village', 'Shoja', 'Jalori Pass', 'Serolsar Lake trail'],
-      start: 'Aut bus stand', end: 'Aut bus stand',
-      transferNote: 'Proposed shared transfers from Aut and transport between the listed stops. Travel to and from Aut is extra.',
-      mealSummary: '3 breakfasts + 3 dinners',
-      staySummary: '1 night Jibhi + 2 nights Shoja',
-      activitySummary: 'Waterfall visit · village walks · optional day hike',
+      places: ['Jibhi waterfall', 'Jibhi village', 'Shoja', 'Jalori Pass', 'Serolsar Lake trail', 'Tirthan Valley'],
+      start: 'Delhi (overnight Volvo)', end: 'Delhi',
+      transferNote: 'Proposed Volvo from Delhi to Aut and back, plus shared local transfers between the listed stops. Pickup point and time to be confirmed with the team.',
+      mealSummary: '2 breakfasts + 2 dinners',
+      staySummary: '2 nights in Jibhi / Shoja + 2 nights on the Volvo',
+      activitySummary: 'Waterfall visit · Jalori trail · Tirthan riverside',
       bonfire: 'One proposed bonfire evening at the stay, only if weather, property rules and local permissions allow. No bonfire is guaranteed.',
-      accessNote: 'Jalori Pass and the Serolsar Lake trail depend on season, weather and road access. In closure or unsafe conditions, propose a shorter local walk instead.',
+      accessNote: 'Late December can bring snow. Jalori Pass and the Serolsar Lake trail depend on weather and road access; a shorter local walk replaces them if needed. Carry warm layers and proper shoes.',
       packages: {
-        standard: { label: 'Standard', pricePaise: 699900, stay: 'Shared homestays · twin/triple sharing', description: 'Cosy local stays and all proposed package inclusions.' },
-        comfort: { label: 'Comfort', pricePaise: 999900, stay: 'Upgraded rooms · twin sharing', description: 'The same route with an upgraded room category.' }
+        standard: { label: 'Standard', pricePaise: null, stay: 'Shared homestay · triple/quad sharing', description: 'Cosy local stays and all proposed package inclusions.' },
+        comfort: { label: 'Comfort', pricePaise: null, stay: 'Upgraded rooms · twin/triple sharing', description: 'The same route with an upgraded room category.' }
       },
       itinerary: [
-        { title: 'Hello, mountain air', places: 'Aut → Jibhi', description: 'Meet at Aut and transfer to Jibhi. Settle into the homestay, explore the village at your own pace and come together for dinner.', meals: 'Dinner', stay: 'Jibhi homestay' },
-        { title: 'A waterfall & a quieter road', places: 'Jibhi waterfall → Shoja', description: 'Visit Jibhi waterfall after breakfast, then take the proposed transfer towards Shoja. Check in and enjoy a gentle village or forest walk. A bonfire evening may be arranged if conditions and local rules permit.', meals: 'Breakfast + dinner', stay: 'Shoja homestay' },
-        { title: 'Make a day of the trail', places: 'Jalori Pass · Serolsar Lake trail', description: 'If the road and trail are open, head to Jalori Pass and follow the Serolsar Lake trail with the group. The walk requires suitable fitness and footwear. Use a shorter local alternative if weather or access makes the trail unsuitable.', meals: 'Breakfast + dinner', stay: 'Shoja homestay' },
-        { title: 'Take the long way home', places: 'Shoja → Aut', description: 'Enjoy breakfast, check out and take the proposed transfer back to Aut. Keep your onward travel flexible until the operator confirms road conditions and timings.', meals: 'Breakfast', stay: 'Return journey · no overnight stay' }
+        { title: 'Leave the city behind', places: 'Delhi → overnight Volvo', description: 'Meet the group at the Delhi pickup point in the evening and board the overnight Volvo towards Aut.', meals: 'None', stay: 'Overnight Volvo' },
+        { title: 'Hello, mountain air', places: 'Aut → Jibhi waterfall → Jibhi', description: 'Reach Aut in the morning and transfer to Jibhi. Check in, rest, then take an easy walk to Jibhi waterfall and the village. Dinner together, with a bonfire if conditions allow.', meals: 'Dinner', stay: 'Jibhi / Shoja homestay' },
+        { title: 'Make a day of the trail', places: 'Shoja · Jalori Pass · Serolsar Lake trail', description: 'After breakfast, head up via Shoja to Jalori Pass and walk the Serolsar Lake trail with the group if the road and trail are open. Needs reasonable fitness and good footwear; a shorter local walk replaces it in snow or unsafe conditions.', meals: 'Breakfast + dinner', stay: 'Jibhi / Shoja homestay' },
+        { title: 'Riverside in Tirthan', places: 'Jibhi → Tirthan Valley → Aut', description: 'Check out after breakfast and spend the day by the Tirthan river: village lanes, trout streams and time to sit still. In the evening, transfer to Aut for the Volvo back to Delhi.', meals: 'Breakfast', stay: 'Overnight Volvo' },
+        { title: 'Back with a story', places: 'Arrive Delhi', description: 'Reach Delhi in the morning. Exact arrival time depends on the road; keep onward plans flexible.', meals: 'None', stay: 'Trip ends' }
       ],
-      inclusions: ['3 nights in the selected stay category', '3 breakfasts and 3 dinners', 'Proposed shared transfers from and back to Aut', 'Transport for the described sightseeing route', 'Group coordination for the proposed walks'],
-      exclusions: ['Travel to and from Aut', 'Lunches, snacks and drinks', 'Any entry, permit or specialist guide charges', 'Personal expenses, gear and travel insurance', 'Applicable taxes, if any, to be confirmed in the final quote'],
+      inclusions: ['Delhi–Aut–Delhi Volvo seats', '2 nights in the selected stay category', '2 breakfasts and 2 dinners', 'Local transfers for the described route', 'Trip captain and group coordination'],
+      exclusions: ['Lunches, snacks and drinks', 'Any entry, permit or specialist guide charges', 'Snow gear and personal expenses', 'Travel insurance', 'Applicable taxes, if any, to be confirmed in the final quote'],
       sources: ['https://himachaltourism.gov.in/destination/kullu-2/']
+    },
+    manali: {
+      id: 'manali', title: 'Manali & Sissu', region: 'Himachal Pradesh', duration: '5 days · 4 nights', days: 5, nights: 4,
+      priceOnRequest: true, startCity: 'Delhi',
+      headline: 'Through the tunnel. Into the snow.',
+      description: 'Overnight Volvo from Delhi to Manali, a snow day in Sissu through the Atal Tunnel and an easy day around Solang and Old Manali.',
+      image: 'assets/img/manali-sissu-illustration.svg', imageAlt: 'Illustration of snowy peaks above a pine valley',
+      imageCaption: 'Illustration · trip photos coming soon',
+      places: ['Old Manali', 'Hadimba Temple', 'Atal Tunnel', 'Sissu', 'Solang Valley', 'Vashisht'],
+      start: 'Delhi (overnight Volvo)', end: 'Delhi',
+      transferNote: 'Proposed Volvo from Delhi to Manali and back, plus shared local sightseeing transport. Pickup point and time to be confirmed with the team.',
+      mealSummary: '2 breakfasts + 2 dinners',
+      staySummary: '2 nights in Manali + 2 nights on the Volvo',
+      activitySummary: 'Old Manali · Sissu snow day · Solang Valley',
+      bonfire: 'One proposed bonfire evening at the stay, only if weather, property rules and local permissions allow. No bonfire is guaranteed.',
+      accessNote: 'The Atal Tunnel road to Sissu can close in heavy snow, and local rules may require union taxis beyond certain points (extra). If Sissu is closed, the day moves to Solang or nearby snow points. Carry warm layers.',
+      packages: {
+        standard: { label: 'Standard', pricePaise: null, stay: 'Hotel · triple/quad sharing', description: 'A comfortable stay and all proposed package inclusions.' },
+        comfort: { label: 'Comfort', pricePaise: null, stay: 'Upgraded hotel · twin/triple sharing', description: 'The same route with an upgraded room category.' }
+      },
+      itinerary: [
+        { title: 'Leave the city behind', places: 'Delhi → overnight Volvo', description: 'Meet the group at the Delhi pickup point in the evening and board the overnight Volvo towards Manali.', meals: 'None', stay: 'Overnight Volvo' },
+        { title: 'Old Manali, slowly', places: 'Manali · Hadimba Temple · Old Manali · Mall Road', description: 'Reach Manali in the morning, check in and rest. In the afternoon, visit Hadimba Temple and wander Old Manali’s cafés and Mall Road. Dinner together.', meals: 'Dinner', stay: 'Manali hotel' },
+        { title: 'Snow day in Sissu', places: 'Manali → Atal Tunnel → Sissu → Manali', description: 'An early start through the Atal Tunnel to Sissu for snow views, the frozen waterfall and time to play in the snow. Return to Manali in the evening, with a bonfire if conditions allow.', meals: 'Breakfast + dinner', stay: 'Manali hotel' },
+        { title: 'Solang & the road home', places: 'Solang Valley · Vashisht → Volvo', description: 'Check out after breakfast and head to Solang Valley (activities extra), then the Vashisht hot springs on the way back. Board the evening Volvo to Delhi.', meals: 'Breakfast', stay: 'Overnight Volvo' },
+        { title: 'Back with a story', places: 'Arrive Delhi', description: 'Reach Delhi in the morning. Exact arrival time depends on the road; keep onward plans flexible.', meals: 'None', stay: 'Trip ends' }
+      ],
+      inclusions: ['Delhi–Manali–Delhi Volvo seats', '2 nights in the selected stay category', '2 breakfasts and 2 dinners', 'Shared sightseeing transport for the described route', 'Trip captain and group coordination'],
+      exclusions: ['Lunches, snacks and drinks', 'Union taxis where local rules require them', 'Snow gear, Solang activities and entry tickets', 'Travel insurance and personal expenses', 'Applicable taxes, if any, to be confirmed in the final quote'],
+      sources: ['https://himachaltourism.gov.in/destination/manali/']
     },
     kashmir: {
       id: 'kashmir', title: 'Kashmir', region: 'Srinagar · Gulmarg · Pahalgam', duration: '6 days · 5 nights', days: 6, nights: 5,
@@ -104,7 +136,22 @@
     tagline: trip.headline, itinerary: trip.itinerary.map(day => [day.title, day.description])
   }]));
   const formatRupees = amount => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount / 100);
+  // Next batch label from config.js departures, e.g. "24–28 Dec".
+  window.TRIPPY_NEXT_BATCH = tripId => {
+    const trip = window.TRIPPY_TRIPS[tripId];
+    if (!trip) return '';
+    const today = new Date().toISOString().slice(0, 10);
+    const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today).sort()[0];
+    if (!next) return '';
+    const start = new Date(`${next}T00:00:00Z`);
+    const end = new Date(start); end.setUTCDate(start.getUTCDate() + trip.days - 1);
+    const day = d => d.getUTCDate();
+    const mon = d => new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'UTC' }).format(d);
+    return start.getUTCMonth() === end.getUTCMonth() ? `${day(start)}–${day(end)} ${mon(end)}` : `${day(start)} ${mon(start)} – ${day(end)} ${mon(end)}`;
+  };
+  $$('[data-next-batch]').forEach(node => { node.textContent = window.TRIPPY_NEXT_BATCH(node.dataset.nextBatch) || 'Dates announced soon'; });
   $$('[data-price-range]').forEach(node => {
+    if (window.TRIPPY_TRIPS[node.dataset.priceRange].priceOnRequest) { node.textContent = 'Price on request'; return; }
     const prices = Object.values(window.TRIPPY_TRIPS[node.dataset.priceRange].packages).map(item => item.pricePaise);
     node.textContent = `${formatRupees(Math.min(...prices))}–${formatRupees(Math.max(...prices))}`;
   });
@@ -762,6 +809,7 @@
   function quote(tripId, packageKey, people) {
     if (!Object.hasOwn(catalog, tripId) || !Object.hasOwn(catalog[tripId].packages, packageKey)) return null;
     if (!Number.isInteger(people) || people < 1 || people > policy.maximumPeople) return null;
+    if (catalog[tripId].priceOnRequest) return null;
     const unitPaise = catalog[tripId].packages[packageKey].pricePaise;
     const subtotalPaise = unitPaise * people;
     const discountPercent = people >= policy.minimumPeople ? policy.discountPercent : 0;
@@ -774,7 +822,7 @@
   const section = $('#trip-details');
   const dialog = $('#booking-dialog');
   if (!section || !dialog) return;
-  let selectedTrip = 'shangarh';
+  let selectedTrip = 'jibhi';
   let bookingOpener = null;
   let draft = null;
   let demoReference = '';
@@ -795,6 +843,8 @@
     if (!Object.hasOwn(catalog, key)) return;
     selectedTrip = key;
     const trip = catalog[key];
+    const por = Boolean(trip.priceOnRequest);
+    const batch = window.TRIPPY_NEXT_BATCH ? window.TRIPPY_NEXT_BATCH(key) : '';
     $$('[data-trip-select]').forEach(button => {
       const selected = button.dataset.tripSelect === key;
       button.setAttribute('aria-selected', String(selected));
@@ -805,12 +855,12 @@
     panel.innerHTML = `
       <div class="trip-overview">
         <figure class="trip-detail-photo"><img src="${safe(trip.image)}" alt="${safe(trip.imageAlt)}" width="900" height="650" loading="lazy" decoding="async"><div class="trip-photo-title"><span>${safe(trip.region)}</span><h3>${safe(trip.title)}</h3><b>${safe(trip.duration)}</b></div><figcaption>${safe(trip.imageCaption)}</figcaption></figure>
-        <div class="trip-detail-intro"><p class="eyebrow">A PROPOSED JOURNEY</p><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul><div class="trip-detail-rate"><span>Sample range · per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort · before applicable taxes</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Build my trip estimate ${arrow}</button></div>
+        <div class="trip-detail-intro"><p class="eyebrow">A PROPOSED JOURNEY</p><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul>${por ? `<div class="trip-detail-rate"><span>Next batch · ${safe(trip.startCity)} to ${safe(trip.startCity)}</span><strong>${safe(batch || 'Dates announced soon')}</strong><p>Price on request · ask on WhatsApp</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Ask for the price ${arrow}</button>` : `<div class="trip-detail-rate"><span>Sample range · per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort · before applicable taxes</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Build my trip estimate ${arrow}</button>`}</div>
       </div>
       <div class="trip-essential-grid"><div><span class="trip-essential-icon" aria-hidden="true">☾</span><div><span>THE STAY</span><strong>${safe(trip.staySummary)}</strong><p>Standard: ${safe(trip.packages.standard.stay)}. Comfort: ${safe(trip.packages.comfort.stay)}.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">☀</span><div><span>AT THE TABLE</span><strong>${safe(trip.mealSummary)}</strong><p>Meal days are listed below. Share any dietary needs with the team before confirming.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">↗</span><div><span>START &amp; FINISH</span><strong>${safe(trip.start)}</strong><p>${safe(trip.transferNote)}</p></div></div></div>
       <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><span>01</span><h3>A day-by-day kind of escape.</h3></div><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">DAY ${String(index + 1).padStart(2, '0')}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><span>02</span><h3>In the sample package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div></div></div>
       <div class="trip-good-to-know"><div><span class="trip-fire-mark" aria-hidden="true"><svg class="logo-inline" viewBox="0 0 48 48" focusable="false" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ff6500"/><g transform="translate(6.14 6.14) scale(.744)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 14c2 0 2 22 11 22s10-22 11-22M8 15c3-4 8-4 11-3m10 0c4-1 8 0 11 3"/></g></svg></span><h4>About the bonfire</h4><p>${safe(trip.bonfire)}</p></div><div><span class="trip-fire-mark" aria-hidden="true">↗</span><h4>Before you set off</h4><p>${safe(trip.accessNote)}</p></div></div>
-      <div class="trip-details-bottom"><p>Like the sound of this one?<br><strong>See what it looks like for your group.</strong></p><div class="trip-details-actions"><button type="button" class="button button-outline" data-itinerary-pdf="${safe(key)}"><span>Download itinerary PDF</span> ${arrow}</button><button type="button" class="button button-dark" data-book="${safe(key)}">Explore sample pricing ${arrow}</button><a class="button button-outline contact-btn" data-contact="whatsapp" data-source="trip" data-trip-title="${safe(trip.title)}" href="#" target="_blank" rel="noopener noreferrer" hidden>Ask on WhatsApp</a><a class="button button-outline contact-btn" data-contact="call" href="#" hidden>Call us</a></div></div><p class="trip-itinerary-status" id="trip-itinerary-status" role="status" aria-live="polite"></p>`;
+      <div class="trip-details-bottom"><p>Like the sound of this one?<br><strong>See what it looks like for your group.</strong></p><div class="trip-details-actions"><button type="button" class="button button-outline" data-itinerary-pdf="${safe(key)}"><span>Download itinerary PDF</span> ${arrow}</button>${por ? '' : `<button type="button" class="button button-dark" data-book="${safe(key)}">Explore sample pricing ${arrow}</button>`}<a class="button button-outline contact-btn" data-contact="whatsapp" data-source="trip" data-trip-title="${safe(trip.title)}" href="#" target="_blank" rel="noopener noreferrer" hidden>Ask on WhatsApp</a><a class="button button-outline contact-btn" data-contact="call" href="#" hidden>Call us</a></div></div><p class="trip-itinerary-status" id="trip-itinerary-status" role="status" aria-live="polite"></p>`;
     document.dispatchEvent(new CustomEvent('trippy:trip-details', { detail: { key } }));
   }
 
@@ -842,7 +892,7 @@
     return new Date(Date.UTC(value('year'), value('month') - 1, value('day') + 1)).toISOString().slice(0, 10);
   }
 
-  const departureRules = { shangarh: { dow: 5, step: 7, count: 20 }, jibhi: { dow: 4, step: 7, count: 20 }, kashmir: { dow: 6, step: 14, count: 12 } };
+  const departureRules = { shangarh: { dow: 5, step: 7, count: 20 }, jibhi: { dow: 4, step: 7, count: 20 }, manali: { dow: 4, step: 7, count: 20 }, kashmir: { dow: 6, step: 14, count: 12 } };
   function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   function departuresFor(tripId) {
     const tomorrow = minimumDate();
@@ -969,7 +1019,18 @@
     updateQuote();
   }
 
+  // Price-on-request trips skip the estimate and open WhatsApp with the batch in the message.
+  function askPrice(key) {
+    const trip = catalog[key];
+    const number = String((window.TRIPPY_CONTACT || {}).whatsapp || '').replace(/\D/g, '');
+    const batch = window.TRIPPY_NEXT_BATCH ? window.TRIPPY_NEXT_BATCH(key) : '';
+    const text = `Hi Trippy Trail! Please share the price for the ${trip.title} trip${batch ? ` (${batch} batch, from ${trip.startCity})` : ''}.`;
+    if (!/^\d{10,15}$/.test(number)) { showTripDetails(key); return; }
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  }
+
   function openBooking(key = selectedTrip, trigger = document.activeElement) {
+    if (catalog[key]?.priceOnRequest) key = 'shangarh';
     if (!Object.hasOwn(catalog, key)) key = 'shangarh';
     bookingOpener = trigger;
     $$('dialog[open]').forEach(other => { if (other !== dialog) other.close(); });
@@ -994,6 +1055,8 @@
     const bookingButton = event.target.closest?.('[data-book]');
     if (bookingButton) {
       event.preventDefault();
+      const wanted = bookingButton.dataset.book;
+      if (wanted && catalog[wanted]?.priceOnRequest) { askPrice(wanted); return; }
       openBooking(bookingButton.dataset.book || selectedTrip, bookingButton);
       return;
     }
@@ -1210,7 +1273,7 @@
   if (!section) return;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
-  const locations = { shangarh: 'Shangarh', jibhi: 'Jibhi & Shoja', kashmir: 'Kashmir', other: 'Another trail' };
+  const locations = { shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', manali: 'Manali & Sissu', kashmir: 'Kashmir', other: 'Another trail' };
   const MAX_PHOTOS = 12;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
   const MAX_IMAGE_EDGE = 1800;
@@ -1737,7 +1800,7 @@
   const META_STORE = 'meta';
   const MIGRATION_KEY = 'legacy-v1-imported';
   const MAX_REVIEWS = 20;
-  const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi & Shoja', kashmir: 'Kashmir' });
+  const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', kashmir: 'Kashmir' });
   const samples = Object.freeze([
     { id: 'sample-1', name: "Aarav Mehta", trip: 'shangarh', rating: 5, title: "A slower kind of weekend.", body: "Meadow walks, shared dinners and unhurried mornings. Exactly the reset we needed from city life.", sample: true, order: 0 },
     { id: 'sample-2', name: "Simran Kaur", trip: 'shangarh', rating: 4, title: "Cosy village, kind hosts.", body: "Loved the sunset point and the home-style food. A little more detail on the walk timings would have helped.", sample: true, order: 1 },
@@ -2316,7 +2379,7 @@
 
   const scenes = {
     shangarh: { name: 'Shangarh', region: 'HIMACHAL PRADESH', mood: 'Slow days. Wide-open meadows.', number: '01', image: 'assets/img/shangarh-green-meadows.webp', alt: 'Green Shangarh meadows beneath forested mountains' },
-    jibhi: { name: 'Jibhi & Shoja', region: 'HIMACHAL PRADESH', mood: 'Forest roads. Fresh perspectives.', number: '02', image: 'assets/img/jibhi-mist-hills-hero.webp', alt: 'Mist over forested hills and snowy ridges in Jibhi, Himachal Pradesh' },
+    jibhi: { name: 'Jibhi, Shoja & Tirthan', region: 'HIMACHAL PRADESH', mood: 'Forest roads. Fresh perspectives.', number: '02', image: 'assets/img/jibhi-mist-hills-hero.webp', alt: 'Mist over forested hills and snowy ridges in Jibhi, Himachal Pradesh' },
     kashmir: { name: 'Kashmir', region: 'KASHMIR', mood: 'Big views. A different perspective.', number: '03', image: 'assets/img/kashmir-gadsar-lake.webp', alt: 'Turquoise Gadsar Lake beneath rocky peaks in Kashmir' }
   };
   let currentScene = 'jibhi';
@@ -2654,7 +2717,7 @@
   if (!section) return;
   const moments = {
     shangarh: { title: 'Shangarh', caption: 'Swap the rush for a meadow walk and a slower kind of morning.' },
-    jibhi: { title: 'Jibhi & Shoja', caption: 'Trade the usual route for forest air, village lanes and a little curiosity.' },
+    jibhi: { title: 'Jibhi, Shoja & Tirthan', caption: 'Trade the usual route for forest air, village lanes and a little curiosity.' },
     kashmir: { title: 'Kashmir', caption: 'Leave the everyday behind. Make room for mountain views and a different rhythm.' }
   };
   const cards = Array.from(section.querySelectorAll('[data-memory]'));

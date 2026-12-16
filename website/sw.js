@@ -1,5 +1,5 @@
 /* Trippy Trail service worker: offline-first for the site shell and assets. Bump CACHE on every release. */
-const CACHE = 'trippy-trail-v7';
+const CACHE = 'trippy-trail-v8';
 const PRECACHE = [
  "./assets/css/privacy.css",
  "./assets/css/site.css",
@@ -12,6 +12,7 @@ const PRECACHE = [
  "./assets/icons/icon-512.png",
  "./assets/icons/maskable-512.png",
  "./assets/img/jibhi-forest-canopy-800.webp",
+ "./assets/img/manali-sissu-illustration.svg",
  "./assets/img/jibhi-forest-canopy.webp",
  "./assets/img/jibhi-mist-hills-hero-800.webp",
  "./assets/img/jibhi-mist-hills-hero.webp",
