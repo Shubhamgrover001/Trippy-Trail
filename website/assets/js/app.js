@@ -2996,11 +2996,35 @@
       const add = (href, label, ext) => { const a = document.createElement('a'); a.href = href; a.textContent = label; if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } f.appendChild(a); };
       if (c.phone) add('tel:+' + c.phone.replace(/^\+/, ''), '+91 ' + c.phone.replace(/^\+?91/, '').replace(/(\d{5})(\d{5})/, '$1 $2'));
       if (c.whatsapp) add('https://wa.me/' + c.whatsapp, 'WhatsApp', true);
-      if (c.email) add('mailto:' + c.email, c.email);
+      if (c.email) {
+        add('mailto:' + c.email, c.email);
+        add('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email), 'Open in Gmail', true);
+      }
       f.classList.toggle('tbd', !(c.phone || c.whatsapp || c.email));
       if (!f.childNodes.length) f.textContent = 'To be added';
     }
   }
+  // A mailto: link does nothing on computers with no email app set up (common on Windows with web Gmail).
+  // So every email click also copies the address and says so; the mail app still opens where there is one.
+  let emailToastTimer;
+  function emailToast(message) {
+    const box = document.getElementById('toast');
+    if (!box) return;
+    (document.querySelector('dialog[open]') || document.body).append(box);
+    box.textContent = message;
+    box.hidden = false;
+    clearTimeout(emailToastTimer);
+    emailToastTimer = setTimeout(() => { box.hidden = true; }, 7000);
+  }
+  document.addEventListener('click', event => {
+    const el = event.target.closest('a[href^="mailto:"]');
+    const email = cfg().email;
+    if (!el || !email) return;
+    const copied = () => emailToast(`Email address copied: ${email}. If no email app opened, paste it into Gmail or any email app.`);
+    const notCopied = () => emailToast(`Our email: ${email}. If no email app opened, write to us from Gmail or any email app.`);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(email).then(copied, notCopied);
+    else notCopied();
+  });
   document.addEventListener('click', event => {
     const el = event.target.closest('a[data-contact="whatsapp"]');
     if (!el) return;
