@@ -2331,3 +2331,4 @@ html.motion-paused .nb-pulse{animation-play-state:paused}
 html.motion-paused .hero-art img,html.motion-paused .trip-image img,html.motion-paused .memory-card img{animation-play-state:paused}
 .header-actions .demo-tag b{font-weight:700;color:var(--text-primary)}
 @media (max-width:1180px){.header-actions .demo-tag{display:none}}
+.review-source-tabs[hidden]{display:none!important}

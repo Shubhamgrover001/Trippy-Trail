@@ -589,7 +589,7 @@
     const bytes = await loadFonts();
     const [regular, semibold, heading] = await Promise.all(bytes.map(value => documentPdf.embedFont(value, { subset: true })));
     const created = new Date();
-    documentPdf.setTitle(itineraryOnly ? `Trippy Trail - ${trip.title} - Sample itinerary` : `Trippy Trail - ${trip.title} - Sample estimate ${reference}`);
+    documentPdf.setTitle(itineraryOnly ? `Trippy Trail - ${trip.title} - Itinerary` : `Trippy Trail - ${trip.title} - Estimate ${reference}`);
     documentPdf.setAuthor('Trippy Trail');
     documentPdf.setSubject(itineraryOnly ? 'Itinerary may change with weather and road conditions. Dates, prices and seats are confirmed by the team.' : 'Trip estimate. No payment taken and no reservation made.');
     documentPdf.setCreator('Trippy Trail estimate builder');
@@ -739,7 +739,7 @@
     y = boxTop + 210 + offerRow;
     text('No payment taken. No reservation made.', M, y, { font: semibold, size: 11 });
     y = paragraph('This is an estimate, not an invoice or booking confirmation. Final rates, taxes, availability and arrangements are confirmed with Trippy Trail.', M, y + 21, CW, { size: 9.5, fill: C.muted, leading: 14 }) + 15;
-    paragraph(`Sample group offer: ${window.TRIPPY_BOOKING_POLICY?.discountPercent || 5}% off for ${window.TRIPPY_BOOKING_POLICY?.minimumPeople || 8}+ travellers. Your proposed itinerary and package details follow.`, M, y, CW, { size: 9, fill: C.muted, leading: 13 });
+    paragraph(`Group offer: ${window.TRIPPY_BOOKING_POLICY?.discountPercent || 5}% off for ${window.TRIPPY_BOOKING_POLICY?.minimumPeople || 8}+ travellers. Your proposed itinerary and package details follow.`, M, y, CW, { size: 9, fill: C.muted, leading: 13 });
 
     }
 
@@ -764,7 +764,7 @@
       y = contentY + 32;
     }
 
-    newPage('The details that matter.', `${trip.title}  |  ${itineraryOnly ? 'Standard and Comfort options' : stay.label + ' stay'}  |  Sample package scope`);
+    newPage('The details that matter.', `${trip.title}  |  ${itineraryOnly ? 'Standard and Comfort options' : stay.label + ' stay'}  |  Package scope`);
     function ensure(height) {
       if (y + height > BOTTOM) newPage('A little more to know.', `${trip.title}  |  Package details continued`);
     }
@@ -796,7 +796,7 @@
     pages.forEach((item, index) => {
       page = item;
       rule(787);
-      text(`${reference}  |  Sample only`, M, 798, { size: 8, fill: C.muted });
+      text(`${reference}  |  Estimate`, M, 798, { size: 8, fill: C.muted });
       right(`${index + 1} / ${pages.length}`, 798, 8, regular);
     });
     return { bytes: await documentPdf.save(), filename: itineraryOnly ? `Trippy_Trail_${trip.id}_Itinerary.pdf` : `Trippy_Trail_${trip.id}_Estimate_${reference}.pdf` };
@@ -1207,7 +1207,7 @@
     draft.method = method;
     demoReference = `DEMO-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     $('#receipt-trip').textContent = `${draft.tripTitle} · ${catalog[draft.tripId].duration}`;
-    $('#receipt-date').textContent = `${displayDate(draft.preferredArrival)} · sample departure`;
+    $('#receipt-date').textContent = `${displayDate(draft.preferredArrival)} · preferred departure`;
     $('#receipt-people').textContent = `${draft.people} traveller${draft.people === 1 ? '' : 's'} · ${catalog[draft.tripId].packages[draft.packageKey].label}`;
     $('#receipt-method').textContent = method ? methods[method] : '';
     $('#receipt-reference').textContent = demoReference;
@@ -1802,7 +1802,7 @@
   renderGallery();
 })();
 
-/* Fictional layout samples and browser-local reviews. No review is sent to a server. */
+/* Browser-local reviews. No review is sent to a server. */
 (() => {
   'use strict';
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -1820,20 +1820,10 @@
   const MIGRATION_KEY = 'legacy-v1-imported';
   const MAX_REVIEWS = 20;
   const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', manali: 'Manali & Sissu', kashmir: 'Kashmir' });
-  const samples = Object.freeze([
-    { id: 'sample-1', name: "Aarav Mehta", trip: 'shangarh', rating: 5, title: "A slower kind of weekend.", body: "Meadow walks, shared dinners and unhurried mornings. Exactly the reset we needed from city life.", sample: true, order: 0 },
-    { id: 'sample-2', name: "Simran Kaur", trip: 'shangarh', rating: 4, title: "Cosy village, kind hosts.", body: "Loved the sunset point and the home-style food. A little more detail on the walk timings would have helped.", sample: true, order: 1 },
-    { id: 'sample-3', name: "Rohan Verma", trip: 'shangarh', rating: 5, title: "Perfect for a group of friends.", body: "Easy pace, great views and plenty of time to just sit and talk. We are already planning the next one.", sample: true, order: 2 },
-    { id: 'sample-4', name: "Ananya Sharma", trip: 'jibhi', rating: 4, title: "Forest air and a fresh perspective.", body: "A waterfall morning and a day on the trail made a great combination. A clearer packing list would help first-timers.", sample: true, order: 3 },
-    { id: 'sample-5', name: "Karan Malhotra", trip: 'jibhi', rating: 5, title: "Jibhi stole our hearts.", body: "Mist in the mornings, quiet cafés and a lovely stay. Shoja felt like a different world.", sample: true, order: 4 },
-    { id: 'sample-6', name: "Neha Thakur", trip: 'jibhi', rating: 5, title: "Worth every kilometre.", body: "Well-paced days with room to wander on our own. The group felt relaxed from the first evening.", sample: true, order: 5 },
-    { id: 'sample-7', name: "Vikram Rathore", trip: 'jibhi', rating: 4, title: "Great trail, tiring drive.", body: "The trek was the highlight. The road in is long, so carry something for motion sickness.", sample: true, order: 6 },
-    { id: 'sample-8', name: "Isha Kapoor", trip: 'kashmir', rating: 5, title: "Big views. Plenty to talk about.", body: "A good mix of lakeside exploring and slower valley days. Gadsar was unforgettable.", sample: true, order: 7 },
-    { id: 'sample-9', name: "Arjun Singh", trip: 'kashmir', rating: 5, title: "Our best trip so far.", body: "Houseboat evenings, meadows and tea stops. Please confirm optional activity costs before departure, as we had to ask.", sample: true, order: 8 },
-    { id: 'sample-10', name: "Meera Iyer", trip: 'kashmir', rating: 4, title: "Beautiful, but pack well.", body: "Stunning scenery and a thoughtful itinerary. Weather changes fast, so layers matter.", sample: true, order: 9 }
-  ]);
+  // No sample reviews: real traveller reviews will be added after the first trips.
+  const samples = Object.freeze([]);
   let ownReviews = [];
-  let source = 'samples';
+  let source = 'mine';
   let db = null;
   let storageAvailable = false;
   let storageChecked = false;
@@ -2233,9 +2223,9 @@
     $('#reviews-empty').hidden = items.length > 0;
     $('#reviews-average').textContent = average === null ? '—' : average.toFixed(1);
     $('#reviews-stars').replaceChildren(makeStars(average, true));
-    $('#reviews-summary-label').textContent = source === 'samples' ? 'Sample rating' : 'Your review rating';
+    $('#reviews-summary-label').textContent = 'Traveller rating';
     const reviewWord = items.length === 1 ? 'review' : 'reviews';
-    $('#reviews-count').textContent = source === 'samples' ? items.length + ' illustrative ' + reviewWord : items.length + ' ' + reviewWord + ' in this browser';
+    $('#reviews-count').textContent = items.length ? items.length + ' ' + reviewWord + ' in this browser' : 'Reviews open after our first trips';
     $$('button[data-review-source]').forEach(button => {
       const active = button.dataset.reviewSource === source;
       button.setAttribute('aria-pressed', String(active));
@@ -2463,13 +2453,13 @@
     $('#hero-scene-mood').textContent = scene.mood;
     $('#hero-scene-number').textContent = `${scene.number} / 03`;
     $('#hero-route-button').dataset.trip = key;
-    $('#hero-route-button').setAttribute('aria-label', `Explore the featured ${scene.name} sample journey`);
+    $('#hero-route-button').setAttribute('aria-label', `Explore the featured ${scene.name} journey`);
     $$('[data-hero-scene]').forEach(button => {
       const active = button.dataset.heroScene === key;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    if (announce) sceneAnnouncement.textContent = `${scene.name} preview selected. Explore its sample journey with the arrow button.`;
+    if (announce) sceneAnnouncement.textContent = `${scene.name} preview selected. Explore its journey with the arrow button.`;
   }
   $$('[data-hero-scene]').forEach(button => button.addEventListener('click', () => setScene(button.dataset.heroScene)));
   document.addEventListener('trippy:photos-reset', () => setScene(currentScene, false));
