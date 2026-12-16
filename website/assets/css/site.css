@@ -2423,3 +2423,8 @@ html[data-theme="dark"] .side-tip{background:#ffffff0d}
 .memory-card[data-memory="manali"] .memory-card-copy{z-index:2}
 /* Card numbers removed: itinerary buttons no longer keep a column for them. */
 .trip-detail-tabs button{grid-template-columns:1fr}
+/* Header theme switch shows where a click takes you: moon in light mode, sun in dark mode. */
+[data-theme-toggle] .theme-sun{display:none}
+[data-theme-toggle] .theme-moon{display:block}
+html[data-theme="dark"] [data-theme-toggle] .theme-sun{display:block}
+html[data-theme="dark"] [data-theme-toggle] .theme-moon{display:none}
