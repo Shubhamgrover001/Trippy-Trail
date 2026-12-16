@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# LAUNCH TODO: replace YOUR-DOMAIN with the final domain.
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://trippytrail.in/sitemap.xml
