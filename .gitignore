@@ -1,4 +1,2 @@
-trippy.db*
-__pycache__/
-.pytest_cache/
 .env
+node_modules/

@@ -2142,8 +2142,6 @@
   function capRows(container) {
     if (!container) return;
     container.classList.add('review-carousel');
-    container.classList.remove('is-capped');
-    container.style.maxHeight = '';
     let nav = container.nextElementSibling;
     if (!nav || !nav.classList.contains('review-carousel-nav')) {
       nav = document.createElement('div');
@@ -3012,7 +3010,6 @@
   }, true);
   const panel = document.getElementById('trip-detail-panel');
   if (panel) new MutationObserver(() => apply(panel)).observe(panel, { childList: true, subtree: true });
-  window.TrippyContact = { refresh: () => apply(document) };
   apply();
 })();
 ;
