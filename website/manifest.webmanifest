@@ -1,13 +1,12 @@
 {
   "name": "Trippy Trail",
   "short_name": "Trippy Trail",
-  "description": "Good vibes. Great trails. Group trips to Shangarh, Jibhi & Shoja and Kashmir.",
+  "description": "Good vibes. Great trails. Group trips to Shangarh, Jibhi & Tirthan, Manali & Sissu and Kashmir.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f4f7f8",
-  "theme_color": "#13222e",
+  "theme_color": "#f4f7f8",
   "lang": "en-IN",
   "icons": [
     {

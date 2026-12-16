@@ -27,6 +27,9 @@
     const tourism = fill('Tourism registration', cfg.tourismRegistration);
     const pill = $('.pending-pill', trust);
     if (pill && registered && gst && tourism) pill.remove();
+    // Hide rows the owner has not filled in yet, so visitors don't see "To be added" placeholders.
+    trust.querySelectorAll('dd.tbd:not(#footer-support)').forEach(dd => { dd.parentElement.hidden = true; });
+    if (pill && trust.querySelector('dd.tbd:not(#footer-support)')) pill.hidden = true;
   })();
 
   if (!isLive) return;

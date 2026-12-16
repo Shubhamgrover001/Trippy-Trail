@@ -8,7 +8,8 @@ function quote({ unitPaise, travellers }) {
   if (!Number.isInteger(unitPaise) || unitPaise <= 0) throw new RangeError('bad unit price');
   if (!Number.isInteger(travellers) || travellers < 1 || travellers > MAX_TRAVELLERS) throw new RangeError('bad travellers');
   const subtotal = unitPaise * travellers;
-  const groupDiscount = travellers >= GROUP_MIN ? Math.round((subtotal * GROUP_PERCENT) / 100) : 0;
+  // Rounded to whole rupees (100 paise) so totals never show paise.
+  const groupDiscount = travellers >= GROUP_MIN ? Math.round((subtotal * GROUP_PERCENT) / 100 / 100) * 100 : 0;
   return {
     subtotalPaise: subtotal,
     groupDiscountPaise: groupDiscount,

@@ -140,8 +140,9 @@
   window.TRIPPY_NEXT_BATCH = tripId => {
     const trip = window.TRIPPY_TRIPS[tripId];
     if (!trip) return '';
-    const today = new Date().toISOString().slice(0, 10);
-    const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today).sort()[0];
+    // India date (not UTC), and only batches from tomorrow on: the same rule as the booking form.
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v > today).sort()[0];
     if (!next) return '';
     const start = new Date(`${next}T00:00:00Z`);
     const end = new Date(start); end.setUTCDate(start.getUTCDate() + trip.days - 1);
@@ -272,7 +273,7 @@
     $('#results-count').textContent = `${count} ${count === 1 ? 'escape' : 'escapes'}${place}${category === 'saved' ? ' in your shortlist' : ' to explore'}`;
     $('#empty-trails').hidden = count > 0;
     $('#empty-title').textContent = category === 'saved' ? 'A little space for your next adventure.' : 'A different combination, perhaps?';
-    $('#empty-description').textContent = category === 'saved' ? 'Tap the heart on an escape to add it to your shortlist.' : 'No escape matches both choices. Try another mood or explore all three destinations.';
+    $('#empty-description').textContent = category === 'saved' ? 'Tap the heart on an escape to add it to your shortlist.' : 'No escape matches both choices. Try another mood or explore all four destinations.';
     document.dispatchEvent(new CustomEvent('trippy:filter'));
   }
 
@@ -463,7 +464,7 @@
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard is unavailable');
       await navigator.clipboard.writeText(message.value);
-      toast('Message copied. Open Instagram and send it when you are ready.');
+      toast('Message copied. Paste it into WhatsApp, email or Instagram and send it when you are ready.');
     } catch {
       message.focus();
       message.select();
@@ -822,7 +823,7 @@
     const unitPaise = catalog[tripId].packages[packageKey].pricePaise;
     const subtotalPaise = unitPaise * people;
     const discountPercent = people >= policy.minimumPeople ? policy.discountPercent : 0;
-    const discountPaise = Math.round(subtotalPaise * discountPercent / 100);
+    const discountPaise = Math.round(subtotalPaise * discountPercent / 100 / 100) * 100; // whole rupees, same as the server
     const totalPaise = subtotalPaise - discountPaise;
     return Object.freeze({ tripId, packageKey, people, unitPaise, subtotalPaise, discountPercent, discountPaise, totalPaise, perPersonPaise: Math.round(totalPaise / people), currency: 'INR', isDemo: true });
   }
@@ -928,7 +929,8 @@
   }
 
   function currentPackage() { return $('input[name="booking-package"]:checked', dialog)?.value || 'standard'; }
-  function currentQuote() { return quote($('#booking-destination').value, currentPackage(), Number($('#booking-people').value)); }
+  function travellerCount() { const raw = String($('#booking-people').value).trim(); return /^\d{1,2}$/.test(raw) ? Number(raw) : NaN; } // digits only: rejects 1e1, 2.5, -3
+  function currentQuote() { return quote($('#booking-destination').value, currentPackage(), travellerCount()); }
 
   function updateQuote() {
     const trip = catalog[$('#booking-destination').value];
@@ -3080,4 +3082,24 @@
   if (!('IntersectionObserver' in window)) { load(); return; }
   const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { load(); observer.disconnect(); } }, { rootMargin: '600px 0px' });
   observer.observe(el);
+})();
+
+/* Pause / play for looping decorative animations. The choice is remembered on this device. */
+(() => {
+  const button = document.getElementById('motion-toggle');
+  if (!button) return;
+  const KEY = 'trippy-trail:motion:v1';
+  const set = paused => {
+    document.documentElement.classList.toggle('motion-paused', paused);
+    button.setAttribute('aria-pressed', String(paused));
+    button.setAttribute('aria-label', paused ? 'Play moving animations' : 'Pause moving animations');
+  };
+  let saved = false;
+  try { saved = localStorage.getItem(KEY) === 'paused'; } catch { /* storage unavailable */ }
+  set(saved);
+  button.addEventListener('click', () => {
+    const paused = !document.documentElement.classList.contains('motion-paused');
+    set(paused);
+    try { localStorage.setItem(KEY, paused ? 'paused' : 'playing'); } catch { /* storage unavailable */ }
+  });
 })();

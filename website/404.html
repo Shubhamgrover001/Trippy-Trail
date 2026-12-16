@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Trippy Trail</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32">
+<script>try{var t=localStorage.getItem('trippy-trail:theme:v1');if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<style>
+@font-face{font-family:Manrope;src:url(/assets/fonts/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/assets/fonts/dm-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#f4f7f8;--card:#fff;--ink:#13222e;--muted:#4e6170;--line:#dce5e8;--cta:#c8501a;--cta-ink:#fff}
+[data-theme="dark"]{--bg:#0d1720;--card:#152431;--ink:#f4f7f8;--muted:#9bb0c1;--line:#24394b;--cta:#f26522;--cta-ink:#0d1720}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+main{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 32px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 22px Manrope,system-ui,sans-serif;letter-spacing:-1px;color:var(--ink);text-decoration:none}
+.mark{width:40px;height:40px;border-radius:50%;background:#f26522;display:grid;place-items:center}
+.mark svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dot{color:#f26522}
+.code{font:800 96px/1 Manrope,system-ui,sans-serif;letter-spacing:-4px;margin:28px 0 8px;color:var(--cta)}
+h1{font:800 28px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-1px;margin:0 0 12px}
+p{color:var(--muted);margin:0 0 28px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.primary{background:var(--cta);color:var(--cta-ink)}
+.secondary{border:1.5px solid var(--line);color:var(--ink)}
+a:focus-visible{outline:3px solid #1e6f7a;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/" aria-label="Trippy Trail home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 14c2 0 2 22 11 22s10-22 11-22M8 15c3-4 8-4 11-3m10 0c4-1 8 0 11 3"/></svg></span><span>trippy.trail<span class="dot">_</span></span></a>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>This trail doesn't go anywhere.</h1>
+  <p>The page you were looking for has moved or never existed. Let's get you back on the path.</p>
+  <div class="actions"><a class="btn primary" href="/">Back to home</a><a class="btn secondary" href="/#trails">Explore trips</a></div>
+</main>
+</body>
+</html>

@@ -2232,3 +2232,16 @@ html[data-theme="dark"] .contact-card b{color:#7cc9d3}
 /* Payment gateway switch (config.js TRIPPY_PAYMENTS). Hidden parts stay in the page for later. */
 html.payments-off [data-payments="on"]{display:none!important}
 html:not(.payments-off) [data-payments="off"]{display:none!important}
+/* Pause control for looping decoration (WCAG 2.2.2) */
+.motion-toggle{position:absolute;right:max(12px,1.5%);top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;background:#13222e;color:#f4f7f8;cursor:pointer;box-shadow:0 2px 8px #0003}
+.motion-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.motion-toggle .i-play{display:none;fill:currentColor}
+html.motion-paused .motion-toggle .i-pause{display:none}
+html.motion-paused .motion-toggle .i-play{display:block}
+.motion-toggle:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.motion-toggle,html[data-theme="dark"] .motion-toggle{background:var(--paper);color:var(--text-primary);border:1px solid var(--line)}
+.trail-strip .motion-toggle svg{stroke:currentColor!important;width:14px!important;height:14px!important}
+.trail-strip .motion-toggle .i-play{fill:currentColor!important}
+.trail-strip{position:relative}
+html.motion-paused .marquee-track,html.motion-paused .flower-mark,html.motion-paused .journal-quote>span:first-child,html.motion-paused .plan-banner-top>span,html.motion-paused .wa-fab,html.motion-paused .wa-fab::before,html.motion-paused .wa-fab::after,html.motion-paused .sky-meteor,html.motion-paused .hero::before,html.motion-paused .hero::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}

@@ -42,7 +42,7 @@ const firstDeparture = (tripId) => db.prepare("SELECT * FROM departures WHERE tr
 const goodBooking = (dep, extra = {}) => ({ departureId: dep.id, package: 'standard', travellers: 2, name: 'Test Traveller', phone: '+91 98765 43210', ...extra });
 
 test('pricing: group discount applies from 8 travellers, in paise', () => {
-  assert.equal(quote({ unitPaise: 599900, travellers: 8 }).totalPaise, 4559240);
+  assert.equal(quote({ unitPaise: 599900, travellers: 8 }).totalPaise, 4559200);
   assert.equal(quote({ unitPaise: 599900, travellers: 7 }).groupDiscountPaise, 0);
   assert.throws(() => quote({ unitPaise: 599900, travellers: 31 }));
 });
@@ -62,7 +62,7 @@ test('booking holds seats and prices on the server', async () => {
   const r = await call('/api/bookings', { method: 'POST', body: goodBooking(dep, { travellers: 8 }) });
   assert.equal(r.status, 201);
   assert.match(r.json.reference, /^TT-[A-Z2-9]{8}$/);
-  assert.equal(r.json.quote.totalPaise, 4559240);
+  assert.equal(r.json.quote.totalPaise, 4559200);
   assert.equal(db.prepare('SELECT booked FROM departures WHERE id = ?').get(dep.id).booked, 8);
 });
 
