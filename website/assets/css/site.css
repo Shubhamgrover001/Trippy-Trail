@@ -2102,16 +2102,21 @@ html[data-theme="dark"] .booking-field-error{color:#ff9f7e}
 @media (max-width:900px){.how-steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.how-steps{grid-template-columns:1fr}}
 
-/* Reviews: show the latest 6, scroll for the rest */
-.review-cards,.live-review-list{position:relative}
-.review-cards.is-capped,.live-review-list.is-capped{overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:6px 10px 6px 0;margin-right:-10px;-webkit-overflow-scrolling:touch}
-@supports not selector(::-webkit-scrollbar){.review-cards.is-capped,.live-review-list.is-capped{scrollbar-width:thin;scrollbar-color:#9db28f #e7ecde}html[data-theme="dark"] .review-cards.is-capped,html[data-theme="dark"] .live-review-list.is-capped{scrollbar-color:#58756a #1a2a28}}
-.review-cards.is-capped:focus-visible,.live-review-list.is-capped:focus-visible{outline:2px solid #ff6500;outline-offset:4px;border-radius:12px}
-.review-cards.is-capped::-webkit-scrollbar,.live-review-list.is-capped::-webkit-scrollbar{width:8px}
-.review-cards.is-capped::-webkit-scrollbar-track,.live-review-list.is-capped::-webkit-scrollbar-track{background:#e7ecde;border-radius:8px}
-.review-cards.is-capped::-webkit-scrollbar-thumb,.live-review-list.is-capped::-webkit-scrollbar-thumb{background:#9db28f;border-radius:8px}
-html[data-theme="dark"] .review-cards.is-capped::-webkit-scrollbar-track,html[data-theme="dark"] .live-review-list.is-capped::-webkit-scrollbar-track{background:#1a2a28}
-html[data-theme="dark"] .review-cards.is-capped::-webkit-scrollbar-thumb,html[data-theme="dark"] .live-review-list.is-capped::-webkit-scrollbar-thumb{background:#58756a}
+/* Reviews: sideways carousel, newest first (3 per view on desktop, 2 on tablet, 1 on phone) */
+.review-cards.review-carousel,.live-review-list.review-carousel{--carousel-gap:20px;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 2 * var(--carousel-gap)) / 3);gap:var(--carousel-gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.review-carousel::-webkit-scrollbar{display:none}
+.review-carousel>*{scroll-snap-align:start;min-width:0}
+.review-carousel:focus-visible{outline:2px solid #ff6500;outline-offset:4px;border-radius:12px}
+.review-carousel-nav{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px}
+.review-carousel-nav[hidden]{display:none}
+.review-carousel-status{font-size:11px;color:var(--text-muted);margin-right:auto}
+.review-carousel-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:inherit;font-size:20px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.review-carousel-btn:hover:not(:disabled){border-color:#ff6500;color:#ff6500}
+.review-carousel-btn:disabled{opacity:.35;cursor:default}
+.review-carousel-btn:focus-visible{outline:2px solid #ff6500;outline-offset:3px}
+@media(max-width:1050px){.review-cards.review-carousel,.live-review-list.review-carousel{grid-auto-columns:calc((100% - var(--carousel-gap)) / 2)}}
+@media(max-width:700px){.review-cards.review-carousel,.live-review-list.review-carousel{--carousel-gap:14px;grid-auto-columns:86%}}
+@media(prefers-reduced-motion:reduce){.review-carousel{scroll-behavior:auto}}
 
 /* Dec 2026: four trips, upcoming batches first */
 @media(min-width:761px){.trip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
