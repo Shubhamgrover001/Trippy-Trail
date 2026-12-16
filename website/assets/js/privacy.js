@@ -18,4 +18,16 @@
     root.dataset.theme = next;
     try { localStorage.setItem('trippy-trail:theme:v1', next); } catch (e) { /* storage unavailable */ }
   });
+  // mailto: does nothing without a desktop email app, so also copy the address and say so.
+  const toast = document.getElementById('p-toast');
+  let toastTimer;
+  const say = msg => { if (!toast) return; toast.textContent = msg; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 7000); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    const email = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    const copied = () => say('Email address copied: ' + email + '. If no email app opened, paste it into Gmail or any email app.');
+    const notCopied = () => say('Our email: ' + email + '. If no email app opened, write to us from Gmail or any email app.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(copied, notCopied); else notCopied();
+  });
 })();

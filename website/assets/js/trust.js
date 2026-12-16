@@ -50,7 +50,7 @@
   if (sampleSection) sampleSection.hidden = true;
   document.querySelectorAll('a[href="#reviews"]').forEach(link => { link.setAttribute('href', '#live-reviews'); });
 
-  const TRIP_NAMES = { shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', kashmir: 'Kashmir' };
+  const TRIP_NAMES = { shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', manali: 'Manali & Sissu', kashmir: 'Kashmir' };
   const list = $('#live-review-list');
   const empty = $('#live-review-empty');
   const el = (tag, className, text) => {

@@ -1,8 +1,7 @@
 /* Trippy Trail owner settings. Edit this file to change contact numbers and departure dates. */
 /* OWNER INPUT: real departure dates per trip, as "YYYY-MM-DD" lists, e.g. shangarh: ["2026-12-04","2026-12-18"].
-   Leave a list empty to show the sample schedule below instead:
-   Jibhi-Shoja-Tirthan and Manali-Sissu are price-on-request trips: their dates show as "Next batch" on the site.
-   Shangarh every Friday, Jibhi every Thursday, Kashmir every second Saturday (starting a week from today). */
+   Leave a list empty when there are no dates yet: the booking form then says "Dates announced soon".
+   Jibhi-Shoja-Tirthan and Manali-Sissu are price-on-request trips: their dates show as "Next batch" on the site. */
 window.TRIPPY_DEPARTURES = { shangarh: [], jibhi: ["2026-12-24"], manali: ["2026-12-24"], kashmir: [] };
 /* OWNER INPUT: add verified numbers here to switch the WhatsApp and call buttons on.
    whatsapp: country code + number, digits only, e.g. "919876543210" (no +, spaces or dashes).

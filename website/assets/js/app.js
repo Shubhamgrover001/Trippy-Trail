@@ -387,6 +387,14 @@
       item.append(number, content);
       return item;
     }));
+    const por = Boolean(window.TRIPPY_TRIPS[currentTrip]?.priceOnRequest);
+    $('#trip-dialog .dialog-note').textContent = por
+      ? 'A day-by-day outline of this trip. Final timings are confirmed with your group.'
+      : 'This is a sample route for the demo, not a confirmed Trippy Trail package.';
+    $('#trip-dialog .details-enquiry p').textContent = por
+      ? 'Prices for this trip are shared on request. Message us and the team will reply with the price for your dates and group.'
+      : 'Explore the sample price and group discount. The team will need to confirm real dates, rates and availability.';
+    $('#trip-plan-button').firstChild.textContent = por ? 'Ask price on WhatsApp ' : 'Check price & book ';
     updateDialogPhoto(currentTrip);
     openDialog(tripDialog, button);
   }));
@@ -400,7 +408,8 @@
   }
   $$('[data-plan]').forEach(button => button.addEventListener('click', () => openPlan(button.dataset.plan, button)));
   $('#trip-plan-button').addEventListener('click', event => {
-    if (window.TrippyBooking) window.TrippyBooking.open(currentTrip, event.currentTarget);
+    if (window.TRIPPY_TRIPS[currentTrip]?.priceOnRequest && window.TrippyBooking?.askPrice) window.TrippyBooking.askPrice(currentTrip);
+    else if (window.TrippyBooking) window.TrippyBooking.open(currentTrip, event.currentTarget);
     else openPlan(currentTrip, $('[data-plan]'));
   });
 
@@ -419,8 +428,8 @@
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const people = Number($('#plan-people').value);
-    if (!Number.isInteger(people) || people < 1 || people > 50) {
-      $('#plan-people').setCustomValidity('Enter a whole number from 1 to 50.');
+    if (!Number.isInteger(people) || people < 1 || people > 30) {
+      $('#plan-people').setCustomValidity('Enter a whole number from 1 to 30.');
       $('#plan-people').reportValidity();
       return;
     }
@@ -892,16 +901,11 @@
     return new Date(Date.UTC(value('year'), value('month') - 1, value('day') + 1)).toISOString().slice(0, 10);
   }
 
-  const departureRules = { shangarh: { dow: 5, step: 7, count: 20 }, jibhi: { dow: 4, step: 7, count: 20 }, manali: { dow: 4, step: 7, count: 20 }, kashmir: { dow: 6, step: 14, count: 12 } };
-  function iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   function departuresFor(tripId) {
     const tomorrow = minimumDate();
     const custom = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= tomorrow).sort();
-    if (custom.length) return custom;
-    const rule = departureRules[tripId] || departureRules.shangarh;
-    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 7);
-    while (d.getDay() !== rule.dow) d.setDate(d.getDate() + 1);
-    return Array.from({ length: rule.count }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i * rule.step); return iso(x); });
+    // Only real dates from config.js. No list means no departures yet: never invent a schedule.
+    return custom;
   }
   function fillDepartures(keep = '') {
     const select = $('#booking-date');
@@ -915,8 +919,9 @@
       return;
     }
     const list = departuresFor(tripId);
-    select.replaceChildren(new Option('Choose a departure', ''), ...list.map(v => new Option(fmt(v), v)));
+    select.replaceChildren(new Option(list.length ? 'Choose a departure' : 'Dates announced soon', ''), ...list.map(v => new Option(fmt(v), v)));
     select.value = list.includes(keep) ? keep : '';
+    select.disabled = !list.length;
   }
   function displayDate(value) {
     return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
@@ -1103,7 +1108,9 @@
     const dateError = $('#booking-date-error');
     if (!dateField.value || !dateField.checkValidity()) {
       // Browser validation bubbles are hidden inside some embedded views, so show the message on the page too.
-      dateError.textContent = !dateField.value ? 'Please choose one of the departure dates to continue.' : dateField.validationMessage;
+      dateError.textContent = dateField.disabled
+        ? 'No departures are scheduled for this trip yet. Message us on WhatsApp and we will tell you the next dates.'
+        : !dateField.value ? 'Please choose one of the departure dates to continue.' : dateField.validationMessage;
       dateError.hidden = false;
       dateField.setAttribute('aria-invalid', 'true');
       dateField.scrollIntoView({ block: 'center', behavior: 'auto' });
@@ -1262,7 +1269,7 @@
     }
   });
 
-  Object.assign(window.TrippyBooking, { open: openBooking, showDetails: showTripDetails, getDraft });
+  Object.assign(window.TrippyBooking, { open: openBooking, showDetails: showTripDetails, getDraft, askPrice });
   renderDetails(selectedTrip);
   updateQuote();
 })();
@@ -1800,7 +1807,7 @@
   const META_STORE = 'meta';
   const MIGRATION_KEY = 'legacy-v1-imported';
   const MAX_REVIEWS = 20;
-  const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', kashmir: 'Kashmir' });
+  const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', manali: 'Manali & Sissu', kashmir: 'Kashmir' });
   const samples = Object.freeze([
     { id: 'sample-1', name: "Aarav Mehta", trip: 'shangarh', rating: 5, title: "A slower kind of weekend.", body: "Meadow walks, shared dinners and unhurried mornings. Exactly the reset we needed from city life.", sample: true, order: 0 },
     { id: 'sample-2', name: "Simran Kaur", trip: 'shangarh', rating: 4, title: "Cosy village, kind hosts.", body: "Loved the sunset point and the home-style food. A little more detail on the walk timings would have helped.", sample: true, order: 1 },
