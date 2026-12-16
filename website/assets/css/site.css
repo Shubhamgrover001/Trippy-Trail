@@ -2245,3 +2245,89 @@ html.motion-paused .motion-toggle .i-play{display:block}
 .trail-strip{position:relative}
 html.motion-paused .marquee-track,html.motion-paused .flower-mark,html.motion-paused .journal-quote>span:first-child,html.motion-paused .plan-banner-top>span,html.motion-paused .wa-fab,html.motion-paused .wa-fab::before,html.motion-paused .wa-fab::after,html.motion-paused .sky-meteor,html.motion-paused .hero::before,html.motion-paused .hero::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+
+/* ===== UX upgrade, Dec 2026: hero facts, next-departure chip, mobile contact bar ===== */
+.hero-facts{margin:10px 0 0;font-weight:600;font-size:15px;color:var(--text-primary);letter-spacing:.1px}
+.next-batch-chip{display:flex;align-items:center;gap:12px;max-width:470px;margin:18px 0 4px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px #13222e14;color:var(--text-primary);text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.next-batch-chip:hover{transform:translateY(-2px);box-shadow:0 16px 36px #13222e22}
+.next-batch-chip:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.nb-pulse{flex:none;width:10px;height:10px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 #2f9e5b88}
+.nb-text{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px;line-height:1.35;color:var(--text-muted)}
+.nb-text strong{font-size:15px;color:var(--text-primary)}
+.nb-cta{margin-left:auto;flex:none;padding:9px 14px;border-radius:999px;background:var(--cta);color:var(--cta-ink);font-weight:700;font-size:13px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.nb-pulse{animation:nb-pulse 2.2s ease-out infinite}}
+@keyframes nb-pulse{0%{box-shadow:0 0 0 0 #2f9e5b88}80%,100%{box-shadow:0 0 0 10px #2f9e5b00}}
+html.motion-paused .nb-pulse{animation-play-state:paused}
+@media (max-width:420px){.next-batch-chip{flex-wrap:wrap}.nb-cta{margin-left:22px}}
+.mobile-contact-bar{display:none}
+@media (max-width:767px){
+  .mobile-contact-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:8px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 40px #0d172033}
+  .mobile-contact-bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;font-weight:700;font-size:14px;text-decoration:none;color:var(--text-primary);background:var(--paper)}
+  .mobile-contact-bar a[hidden]{display:none}
+  .mobile-contact-bar .mcb-wa{background:#18733f;color:#fff}
+  .mobile-contact-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-contact-bar a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+  body{padding-bottom:84px}
+  .wa-fab{display:none!important}
+  body:has(dialog[open]) .mobile-contact-bar{display:none}
+}
+
+/* ===== UI upgrade, Dec 2026: expressive motion (Material 3 Expressive inspired). All motion respects reduced motion and the pause button. ===== */
+:root{--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--ease-out-expo:cubic-bezier(.16,1,.3,1)}
+/* Staggered reveals */
+.js-enhanced [data-reveal]{transition-delay:calc(var(--i,0) * 90ms)}
+/* Reading progress line */
+.scroll-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:80;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f26522,#1e6f7a)}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){.scroll-progress{animation:progress-grow linear both;animation-timeline:scroll(root)}}
+}
+@keyframes progress-grow{to{transform:scaleX(1)}}
+@supports not (animation-timeline: scroll()){.scroll-progress{display:none}}
+@media (prefers-reduced-motion:reduce){.scroll-progress{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  /* Hero: headline lines rise in, the arch photo opens like a window, then drifts as you scroll away */
+  .hero h1>span{display:inline-block;animation:line-rise .9s var(--ease-out-expo) both}
+  .hero h1>span:nth-child(2){animation-delay:.08s}
+  .hero h1>span:nth-child(3){animation-delay:.16s}
+  .hero-description,.hero-facts,.next-batch-chip,.hero-ctas{animation:fade-up .8s var(--ease-out-expo) both}
+  .hero-facts{animation-delay:.25s}.next-batch-chip{animation-delay:.32s}.hero-ctas{animation-delay:.4s}
+  .hero-art{animation:arch-open 1.2s var(--ease-out-expo) .1s both}
+  .hero-ticket{animation:fade-up .9s var(--spring) .55s both}
+  @supports (animation-timeline: view()){
+    .hero-art img{animation:hero-drift linear both;animation-timeline:view();animation-range:exit 0% 100%}
+    .trip-image img,.memory-card img{animation:img-settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+  /* Expressive shape morph on trip photos */
+  .trip-image{transition:border-radius .7s var(--spring)}
+  .trip-image img{transition:scale .8s var(--ease-out-expo)}
+  .trip-card:hover .trip-image,.trip-card:focus-within .trip-image{border-radius:28px 28px 72px 28px}
+  .trip-card:hover .trip-image img,.trip-card:focus-within .trip-image img{scale:1.06}
+  .how-steps li>span{transition:border-radius .6s var(--spring),scale .6s var(--spring)}
+  .how-steps li:hover>span{border-radius:38% 62% 55% 45%/50% 40% 60% 50%;scale:1.12}
+  /* Springy press on buttons */
+  .button,.nb-cta,.mobile-contact-bar a{transition:scale .45s var(--spring),background-color .25s,box-shadow .25s}
+  .button:active,.mobile-contact-bar a:active{scale:.96}
+  /* Section heading accent draws an underline once revealed */
+  .section-heading h2 em{background:linear-gradient(90deg,#f26522,#f9a070) no-repeat 0 92%/0% .12em;transition:background-size 1s var(--ease-out-expo) .25s}
+  .section-heading.is-visible h2 em{background-size:100% .12em}
+}
+@keyframes line-rise{from{opacity:0;translate:0 .45em;filter:blur(6px)}to{opacity:1;translate:0 0;filter:none}}
+@keyframes fade-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes arch-open{from{clip-path:inset(38% 14% 0 14% round 220px 220px 8px 8px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes hero-drift{from{scale:1}to{scale:1.14;translate:0 6%}}
+@keyframes img-settle{from{scale:1.14}to{scale:1}}
+/* Pointer light on cards (desktop only; position set by app.js) */
+@media (hover:hover) and (pointer:fine){
+  .trip-card,.memory-card,.contact-card{position:relative}
+  .trip-card::after,.memory-card::after,.contact-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#f2652214,transparent 60%)}
+  .trip-card:hover::after,.memory-card:hover::after,.contact-card:hover::after{opacity:1}
+  html[data-theme="dark"] .trip-card::after,html[data-theme="dark"] .memory-card::after,html[data-theme="dark"] .contact-card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#389ba826,transparent 60%)}
+}
+/* Theme switch: circular reveal (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:theme-reveal .75s var(--ease-out-expo)}
+@keyframes theme-reveal{from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,0))}to{clip-path:circle(150vmax at var(--vt-x,50%) var(--vt-y,0))}}
+/* The pause button also freezes the new motion */
+html.motion-paused .hero-art img,html.motion-paused .trip-image img,html.motion-paused .memory-card img{animation-play-state:paused}
+.header-actions .demo-tag b{font-weight:700;color:var(--text-primary)}
+@media (max-width:1180px){.header-actions .demo-tag{display:none}}

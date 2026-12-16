@@ -103,7 +103,7 @@
       mealSummary: '5 breakfasts + 5 dinners',
       staySummary: '3 nights Srinagar + 2 nights Pahalgam',
       activitySummary: 'Lake time · gardens · mountain & valley outings',
-      bonfire: 'An optional bonfire can be requested at the Pahalgam stay. Availability, permission and any extra charge must be confirmed; it is not included in this sample price.',
+      bonfire: 'An optional bonfire can be requested at the Pahalgam stay. Availability, permission and any extra charge must be confirmed; it is not included in this price.',
       accessNote: 'Route access and activities depend on season and local conditions. Gondola rides and extra valley excursions are optional and subject to separate tickets and availability.',
       packages: {
         standard: { label: 'Standard', pricePaise: 1899900, stay: 'Local hotels · twin/triple sharing', description: 'Comfortable local stays and all proposed package inclusions.' },
@@ -391,10 +391,10 @@
     const por = Boolean(window.TRIPPY_TRIPS[currentTrip]?.priceOnRequest);
     $('#trip-dialog .dialog-note').textContent = por
       ? 'A day-by-day outline of this trip. Final timings are confirmed with your group.'
-      : 'This is a sample route for the demo, not a confirmed Trippy Trail package.';
+      : 'Dates for this trip are announced soon. The itinerary can change with weather and road conditions.';
     $('#trip-dialog .details-enquiry p').textContent = por
       ? 'Prices for this trip are shared on request. Message us and the team will reply with the price for your dates and group.'
-      : 'Explore the sample price and group discount. The team will need to confirm real dates, rates and availability.';
+      : 'See the price for your group, including 5% off for 8 or more. The team confirms dates, rates and availability before you pay.';
     $('#trip-plan-button').firstChild.textContent = por ? 'Ask price on WhatsApp ' : 'Check price & book ';
     updateDialogPhoto(currentTrip);
     openDialog(tripDialog, button);
@@ -591,7 +591,7 @@
     const created = new Date();
     documentPdf.setTitle(itineraryOnly ? `Trippy Trail - ${trip.title} - Sample itinerary` : `Trippy Trail - ${trip.title} - Sample estimate ${reference}`);
     documentPdf.setAuthor('Trippy Trail');
-    documentPdf.setSubject(itineraryOnly ? 'Illustrative proposed itinerary. Dates, prices and availability are not confirmed.' : 'Illustrative trip estimate. No payment taken and no reservation made.');
+    documentPdf.setSubject(itineraryOnly ? 'Itinerary may change with weather and road conditions. Dates, prices and seats are confirmed by the team.' : 'Trip estimate. No payment taken and no reservation made.');
     documentPdf.setCreator('Trippy Trail estimate builder');
     documentPdf.setCreationDate(created);
     documentPdf.setModificationDate(created);
@@ -633,7 +633,7 @@
       text('trippy.trail_', 83, 36, { size: 21, font: heading });
       text('Good vibes. Great trails.', 83, 63, { size: 8.5, fill: C.muted });
       rect(W - M - 140, 41, 140, 25, C.pale);
-      text(itineraryOnly ? 'SAMPLE ITINERARY' : 'SAMPLE TRIP ESTIMATE', W - M - 128, 48, { size: 8.1, font: semibold });
+      text(itineraryOnly ? 'TRIP ITINERARY' : 'TRIP ESTIMATE', W - M - 128, 48, { size: 8.1, font: semibold });
       rule(92);
       text(title, M, 112, { size: 29, font: heading });
       y = paragraph(subtitle, M, 154, CW, { size: 10, fill: C.muted }) + 20;
@@ -680,7 +680,7 @@
     y += 34;
     const col = (CW - 30) / 2, col2 = M + col + 30;
     y = Math.max(
-      pair('DEPARTURE DATE', formatDate(draft.preferredArrival), M, y, col, 'Sample departure - the team confirms seats'),
+      pair('DEPARTURE DATE', formatDate(draft.preferredArrival), M, y, col, 'Departure - the team confirms seats'),
       pair('YOUR GROUP', `${draft.people} traveller${draft.people === 1 ? '' : 's'}`, col2, y, col, trip.mealSummary)
     ) + 20;
     y = Math.max(
@@ -722,7 +722,7 @@
     const boxTop = y, edge = W - M - 20;
     const offerRow = 0;
     rect(M, boxTop, CW, 190 + offerRow, C.pale);
-    text('YOUR SAMPLE PRICE', M + 20, boxTop + 17, { size: 9, font: semibold, fill: C.muted });
+    text('YOUR ESTIMATED PRICE', M + 20, boxTop + 17, { size: 9, font: semibold, fill: C.muted });
     text(`${formatMoney(price.unitPaise)} × ${draft.people} traveller${draft.people === 1 ? '' : 's'}`, M + 20, boxTop + 43);
     right(formatMoney(price.subtotalPaise), boxTop + 43, 11, semibold, edge);
     text(`Group saving (${price.discountPercent}%)`, M + 20, boxTop + 69);
@@ -732,18 +732,18 @@
       right(`-${formatMoney(price.offerPaise)}`, boxTop + 95, 11, semibold, edge);
     }
     rule(boxTop + 98 + offerRow, M + 20, CW - 40);
-    text('Sample total', M + 20, boxTop + 115 + offerRow, { size: 12, font: semibold });
+    text('Estimated total', M + 20, boxTop + 115 + offerRow, { size: 12, font: semibold });
     right(formatMoney(price.totalPaise), boxTop + 108 + offerRow, 26, heading, edge);
     text('Before applicable taxes. Extras excluded.', M + 20, boxTop + 151 + offerRow, { size: 8.7, fill: C.muted });
     right(`${formatMoney(price.perPersonPaise)} per person`, boxTop + 151 + offerRow, 9, regular, edge);
     y = boxTop + 210 + offerRow;
     text('No payment taken. No reservation made.', M, y, { font: semibold, size: 11 });
-    y = paragraph('This is a sample estimate, not an invoice or booking confirmation. Final rates, taxes, availability and arrangements must be confirmed with Trippy Trail.', M, y + 21, CW, { size: 9.5, fill: C.muted, leading: 14 }) + 15;
+    y = paragraph('This is an estimate, not an invoice or booking confirmation. Final rates, taxes, availability and arrangements are confirmed with Trippy Trail.', M, y + 21, CW, { size: 9.5, fill: C.muted, leading: 14 }) + 15;
     paragraph(`Sample group offer: ${window.TRIPPY_BOOKING_POLICY?.discountPercent || 5}% off for ${window.TRIPPY_BOOKING_POLICY?.minimumPeople || 8}+ travellers. Your proposed itinerary and package details follow.`, M, y, CW, { size: 9, fill: C.muted, leading: 13 });
 
     }
 
-    newPage('Your proposed journey.', `${trip.title}  |  ${trip.duration}  |  Stops and arrangements need confirmation.`);
+    newPage('Your journey, day by day.', `${trip.title}  |  ${trip.duration}  |  Stops and arrangements need confirmation.`);
     for (const [index, day] of trip.itinerary.entries()) {
       const bodyX = M + 55, bodyWidth = CW - 55;
       const title = linesFor(day.title, bodyWidth, 12, semibold);
@@ -784,7 +784,7 @@
       section(label);
       y = linesAt(lines, M, y, { size: 9.5, fill: C.muted, leading: 14 }) + 18;
     }
-    list('IN THE SAMPLE PACKAGE', trip.inclusions);
+    list('IN THE PACKAGE', trip.inclusions);
     list('BUDGET SEPARATELY FOR', trip.exclusions);
     note('ABOUT THE BONFIRE', trip.bonfire);
     note('BEFORE YOU SET OFF', trip.accessNote);
@@ -868,7 +868,7 @@
         <div class="trip-detail-intro"><p class="eyebrow">A PROPOSED JOURNEY</p><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul>${por ? `<div class="trip-detail-rate"><span>Next batch · ${safe(trip.startCity)} to ${safe(trip.startCity)}</span><strong>${safe(batch || 'Dates announced soon')}</strong><p>Price on request · ask on WhatsApp</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Ask for the price ${arrow}</button>` : `<div class="trip-detail-rate"><span>Sample range · per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort · before applicable taxes</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Build my trip estimate ${arrow}</button>`}</div>
       </div>
       <div class="trip-essential-grid"><div><span class="trip-essential-icon" aria-hidden="true">☾</span><div><span>THE STAY</span><strong>${safe(trip.staySummary)}</strong><p>Standard: ${safe(trip.packages.standard.stay)}. Comfort: ${safe(trip.packages.comfort.stay)}.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">☀</span><div><span>AT THE TABLE</span><strong>${safe(trip.mealSummary)}</strong><p>Meal days are listed below. Share any dietary needs with the team before confirming.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">↗</span><div><span>START &amp; FINISH</span><strong>${safe(trip.start)}</strong><p>${safe(trip.transferNote)}</p></div></div></div>
-      <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><span>01</span><h3>A day-by-day kind of escape.</h3></div><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">DAY ${String(index + 1).padStart(2, '0')}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><span>02</span><h3>In the sample package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div></div></div>
+      <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><span>01</span><h3>A day-by-day kind of escape.</h3></div><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">DAY ${String(index + 1).padStart(2, '0')}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><span>02</span><h3>In the package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div></div></div>
       <div class="trip-good-to-know"><div><span class="trip-fire-mark" aria-hidden="true"><svg class="logo-inline" viewBox="0 0 48 48" focusable="false" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#f26522"/><g transform="translate(6.14 6.14) scale(.744)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 14c2 0 2 22 11 22s10-22 11-22M8 15c3-4 8-4 11-3m10 0c4-1 8 0 11 3"/></g></svg></span><h4>About the bonfire</h4><p>${safe(trip.bonfire)}</p></div><div><span class="trip-fire-mark" aria-hidden="true">↗</span><h4>Before you set off</h4><p>${safe(trip.accessNote)}</p></div></div>
       <div class="trip-details-bottom"><p>Like the sound of this one?<br><strong>See what it looks like for your group.</strong></p><div class="trip-details-actions"><button type="button" class="button button-outline" data-itinerary-pdf="${safe(key)}"><span>Download itinerary PDF</span> ${arrow}</button>${por ? '' : `<button type="button" class="button button-dark" data-book="${safe(key)}">Explore sample pricing ${arrow}</button>`}<a class="button button-outline contact-btn" data-contact="whatsapp" data-source="trip" data-trip-title="${safe(trip.title)}" href="#" target="_blank" rel="noopener noreferrer" hidden>Ask on WhatsApp</a><a class="button button-outline contact-btn" data-contact="call" href="#" hidden>Call us</a></div></div><p class="trip-itinerary-status" id="trip-itinerary-status" role="status" aria-live="polite"></p>`;
     document.dispatchEvent(new CustomEvent('trippy:trip-details', { detail: { key } }));
@@ -966,7 +966,7 @@
     $('.booking-saving-line').classList.toggle('offer-applied', valid && result.discountPercent > 0);
     const groupStatus = $('#booking-group-status');
     groupStatus.classList.toggle('unlocked', valid && result.discountPercent > 0);
-    $('p', groupStatus).textContent = !valid ? 'Your group saving will update once the traveller count is valid.' : result.discountPercent > 0 ? `Group offer applied: ${result.discountPercent}% off. Your group saves ${money(result.discountPaise)}.` : people === policy.minimumPeople - 1 ? 'Add 1 more traveller to unlock the sample 5% group saving.' : 'Bring 8 or more travellers to unlock the sample 5% group saving.';
+    $('p', groupStatus).textContent = !valid ? 'Your group saving will update once the traveller count is valid.' : result.discountPercent > 0 ? `Group offer applied: ${result.discountPercent}% off. Your group saves ${money(result.discountPaise)}.` : people === policy.minimumPeople - 1 ? 'Add 1 more traveller to unlock the 5% group saving.' : 'Bring 8 or more travellers to unlock the 5% group saving.';
   }
 
   $('#booking-date').addEventListener('change', () => { $('#booking-date-error').hidden = true; $('#booking-date').removeAttribute('aria-invalid'); });
@@ -1269,7 +1269,7 @@
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
       const live = $('#trip-itinerary-status');
-      if (live) live.textContent = 'Itinerary PDF download started. It is a sample plan, not a confirmed departure.';
+      if (live) live.textContent = 'Itinerary PDF download started. Message us to confirm dates and seats.';
     } catch (error) {
       console.error('Itinerary PDF could not be created:', error);
       const live = $('#trip-itinerary-status');
@@ -2474,7 +2474,9 @@
   $$('[data-hero-scene]').forEach(button => button.addEventListener('click', () => setScene(button.dataset.heroScene)));
   document.addEventListener('trippy:photos-reset', () => setScene(currentScene, false));
 
-  const revealElements = $$('.section-heading, .trip-card, .custom-trail, .feeling-statement, .feeling-details, .journal-tile, .journal-quote, .collaboration-section, .plan-banner');
+  const revealElements = $$('.section-heading, .trip-card, .custom-trail, .feeling-statement, .feeling-details, .journal-tile, .journal-quote, .collaboration-section, .plan-banner, .how-steps li, .memory-card, .faq-list details, .contact-card, .group-offer-card');
+  // Stagger siblings so cards and steps arrive one after another.
+  revealElements.forEach(el => { const sibs = [...el.parentElement.children].filter(c => c.tagName === el.tagName); el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6)); });
   revealElements.forEach(el => el.setAttribute('data-reveal', ''));
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
@@ -2714,7 +2716,10 @@
   function apply(value, save = false, announce = false) {
     preference = Object.hasOwn(labels, value) ? value : 'light';
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    root.dataset.theme = theme;
+    // Theme switch: a circular reveal from the click point where View Transitions are supported.
+    const flip = () => { root.dataset.theme = theme; };
+    if (save && root.dataset.theme !== theme && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(flip); vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
+    else flip();
     root.dataset.themePreference = preference;
     root.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1720' : '#f4f7f8');
@@ -2795,7 +2800,7 @@
     section.querySelector('#memory-description').textContent = moments[key].caption;
     section.querySelector('#memory-gallery-label').textContent = `See ${moments[key].title} moments`;
     section.querySelector('#memory-photo-note').textContent = key === 'kashmir'
-      ? 'Gadsar Lake is shown for inspiration; it is not on the sample route.'
+      ? 'Gadsar Lake is shown for inspiration; it is not on this route.'
       : 'Destination inspiration · Photo credits in the gallery.';
     if (announce) section.querySelector('#memory-selection-status').textContent = `${moments[key].title} selected. ${moments[key].caption}`;
   }
@@ -2909,16 +2914,16 @@
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const policies = {
     cancellation: { name: 'Cancellation and refunds', status: 'Pending owner approval',
-      lead: 'Trippy Trail has not approved cancellation or refund terms yet. Nothing can be booked or paid on this demo, so nothing can be cancelled or refunded here.',
+      lead: 'No payment is taken on this website, so nothing can be cancelled or refunded here. Ask the team for the cancellation and refund terms before you pay.',
       topics: ['Who can cancel, and until when', 'How refunds are calculated', 'Refund timeline and method', 'What happens if Trippy Trail changes or cancels a departure', 'Weather and road-closure changes', 'Costs that cannot be refunded, if any'] },
     rescheduling: { name: 'Rescheduling', status: 'Pending owner approval',
       lead: 'Rules for changing a booking have not been approved yet. They will be published before real bookings open.',
       topics: ['Changing dates or the number of travellers', 'Deadlines and any change fees', 'Moving to another departure', 'Passing a booking to another person'] },
     payments: { name: 'Prices, taxes and payments', status: 'Pending owner approval',
-      lead: 'Prices on this site are samples. Estimates exclude taxes and extras, which still need to be confirmed by the team.',
+      lead: 'Prices on this site are indicative. Estimates exclude taxes and extras, which are confirmed by the team.',
       topics: ['Whether prices include GST and other taxes', 'Deposit and balance due dates', 'Accepted payment methods', 'Optional costs paid during the trip', 'Invoice details'] },
     terms: { name: 'Booking terms', status: 'Pending owner approval',
-      lead: 'Booking terms have not been approved yet. A sample estimate is not a confirmed booking.',
+      lead: 'An estimate is not a confirmed booking. The team confirms your booking terms before you pay.',
       topics: ['What a booking confirmation means', 'Group size and departure conditions', 'Stay, meals and transport as agreed', 'Safety, conduct and fitness expectations', 'Weather, permissions and local rules, including bonfires', 'Support contact during a trip'] },
     privacy: { name: 'Privacy', status: 'Summary',
       lead: 'We only ask for what we need to plan your trip: your name, how to reach you, travel dates and group size. Saved trips, reviews and photos you add on this site stay in your own browser. We never sell your details.',
@@ -2993,7 +2998,11 @@
     }
     if (src === 'booking') {
       const parts = [text('#receipt-trip'), text('#receipt-date') && 'arrival ' + text('#receipt-date'), text('#receipt-people')].filter(Boolean);
-      return 'Hi Trippy Trail! I was looking at a sample estimate' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + ' and would like to talk about it.';
+      return 'Hi Trippy Trail! I would like to book. My estimate' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + ': please confirm seats and the final price.';
+    }
+    if (src === 'batch') {
+      const b = nextBatch();
+      return b ? `Hi Trippy Trail! I'm interested in the ${b.label} batch (${b.trips}). We are __ people. Please share the price and seats.` : 'Hi Trippy Trail! I would like to know about your next trips.';
     }
     if (src === 'trip' && el.dataset.tripTitle) return 'Hi Trippy Trail! I would like to know more about the ' + el.dataset.tripTitle + ' trip.';
     return 'Hi Trippy Trail! I would like to know more about your trips.';
@@ -3054,6 +3063,8 @@
   const panel = document.getElementById('trip-detail-panel');
   if (panel) new MutationObserver(() => apply(panel)).observe(panel, { childList: true, subtree: true });
   apply();
+  // Some contact buttons (mobile bar, floating WhatsApp) sit after this script in the page: wire them once it has loaded.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => apply());
 })();
 ;
 (() => {
@@ -3102,4 +3113,45 @@
     set(paused);
     try { localStorage.setItem(KEY, paused ? 'paused' : 'playing'); } catch { /* storage unavailable */ }
   });
+})();
+
+/* Next departure: the earliest real date in config.js (India time, from tomorrow), shown in the hero chip and header. */
+function nextBatch() {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const deps = window.TRIPPY_DEPARTURES || {};
+  let first = '';
+  Object.values(deps).forEach(list => (list || []).forEach(d => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > today && (!first || d < first)) first = d; }));
+  if (!first) return null;
+  const ids = Object.keys(deps).filter(id => (deps[id] || []).includes(first) && window.TRIPPY_TRIPS?.[id]);
+  const label = window.TRIPPY_NEXT_BATCH ? window.TRIPPY_NEXT_BATCH(ids[0]) : first;
+  const days = Math.round((Date.parse(first) - Date.parse(today)) / 86400000);
+  return { date: first, label, days, trips: ids.map(id => window.TRIPPY_TRIPS[id].title).join(' or ') };
+}
+(() => {
+  const b = nextBatch();
+  const chip = document.getElementById('next-batch-chip');
+  const pill = document.getElementById('header-batch');
+  if (!b) { if (chip) chip.remove(); if (pill) pill.remove(); return; }
+  document.querySelectorAll('[data-next-batch]').forEach(n => { n.textContent = b.label; });
+  document.querySelectorAll('[data-batch-countdown]').forEach(n => { n.textContent = b.days === 1 ? ' · leaves tomorrow' : ` · ${b.days} days to go`; });
+  if (pill) pill.hidden = false;
+  // The chip is a WhatsApp link: the contact wiring unhides it when a number is set.
+})();
+
+/* Expressive touches: remember the last click for the theme reveal, and a soft light that follows the pointer on cards. */
+(() => {
+  const root = document.documentElement;
+  addEventListener('pointerdown', e => { root.style.setProperty('--vt-x', e.clientX + 'px'); root.style.setProperty('--vt-y', e.clientY + 'px'); }, { passive: true });
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let frame = 0;
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.trip-card, .memory-card, .contact-card');
+    if (!card || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }, { passive: true });
 })();
