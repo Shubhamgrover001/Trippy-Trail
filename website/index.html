@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f4f7f8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">
   <script>
     (() => {
       let preference = 'light';
@@ -12,7 +12,7 @@
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.themePreference = preference;
       document.documentElement.style.colorScheme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f211d' : '#faf8f5';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d1720' : '#f4f7f8';
     })();
   </script>
   <meta name="description" content="Plan a trip to Shangarh, Jibhi, Shoja &amp; Tirthan, Manali &amp; Sissu or Kashmir with Trippy Trail. Read day-by-day itineraries, compare sample stays and meals, and send an enquiry.">
@@ -260,7 +260,7 @@
               <linearGradient id="scenic-sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8d396"/><stop offset="1" stop-color="#efa871"/></linearGradient>
               <linearGradient id="scenic-haze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8eddd"/><stop offset="1" stop-color="#d2dec5"/></linearGradient>
               <linearGradient id="scenic-ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2d5742"/><stop offset="1" stop-color="#163e2e"/></linearGradient>
-              <linearGradient id="scenic-edge-fade"><stop stop-color="#faf8f5"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#faf8f5"/></linearGradient>
+              <linearGradient id="scenic-edge-fade"><stop stop-color="#f4f7f8"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#f4f7f8"/></linearGradient>
               <clipPath id="scenic-crop"><rect width="600" height="180" rx="2"/></clipPath>
               <path id="scenic-pine" d="M0 0-7 13h4l-9 14h6l-10 16h13v8h6v-8h13L6 27h6L3 13h4Z"/>
             </defs>
@@ -363,7 +363,7 @@
           </button>
           <div class="trip-meta"><span><svg class="icon"><use href="#icon-mountain"/></svg>Forest &amp; village</span><span>01</span></div>
           <h3><button type="button" data-trip="jibhi">Jibhi, Shoja &amp; Tirthan</button></h3><p>Waterfalls, the Jalori trail and a riverside day in Tirthan. Price on request.</p>
-          <div class="trip-price"><div><span>Next batch · from Delhi</span><strong data-next-batch="jibhi">24–28 Dec</strong></div><span class="trip-duration" data-trip-duration="jibhi">5 days · 4 nights</span></div><div class="trip-footer"><button type="button" data-trip-details="jibhi">Trip details <svg class="icon"><use href="#icon-arrow"/></svg></button><button class="card-book-button" type="button" data-book="jibhi">Ask price <svg class="icon"><use href="#icon-diagonal"/></svg></button></div>
+          <div class="trip-price"><div><span>Next batch · from Delhi</span><strong data-next-batch="jibhi">24–28 Dec</strong></div><span class="trip-duration" data-trip-duration="jibhi">5 days · 4 nights</span></div><div class="trip-footer"><button type="button" data-trip-details="jibhi">Trip details <svg class="icon"><use href="#icon-arrow"/></svg></button><button class="card-book-button card-ask-price" type="button" data-book="jibhi">Ask price <svg class="icon"><use href="#icon-diagonal"/></svg></button></div>
         </article>
         <article class="trip-card" data-category="views" data-trip-card="manali">
           <button class="save-trip" type="button" data-save="manali" aria-pressed="false" aria-label="Save Manali and Sissu to your shortlist"><svg class="icon"><use href="#icon-heart"/></svg></button>
@@ -372,7 +372,7 @@
           </button>
           <div class="trip-meta"><span><svg class="icon"><use href="#icon-mountain"/></svg>Snow &amp; views</span><span>02</span></div>
           <h3><button type="button" data-trip="manali">Manali &amp; Sissu</button></h3><p>Old Manali cafés, a snow day in Sissu and Solang Valley. Price on request.</p>
-          <div class="trip-price"><div><span>Next batch · from Delhi</span><strong data-next-batch="manali">24–28 Dec</strong></div><span class="trip-duration" data-trip-duration="manali">5 days · 4 nights</span></div><div class="trip-footer"><button type="button" data-trip-details="manali">Trip details <svg class="icon"><use href="#icon-arrow"/></svg></button><button class="card-book-button" type="button" data-book="manali">Ask price <svg class="icon"><use href="#icon-diagonal"/></svg></button></div>
+          <div class="trip-price"><div><span>Next batch · from Delhi</span><strong data-next-batch="manali">24–28 Dec</strong></div><span class="trip-duration" data-trip-duration="manali">5 days · 4 nights</span></div><div class="trip-footer"><button type="button" data-trip-details="manali">Trip details <svg class="icon"><use href="#icon-arrow"/></svg></button><button class="card-book-button card-ask-price" type="button" data-book="manali">Ask price <svg class="icon"><use href="#icon-diagonal"/></svg></button></div>
         </article>
         <article class="trip-card" data-category="slow" data-trip-card="shangarh">
           <button class="save-trip" type="button" data-save="shangarh" aria-pressed="false" aria-label="Save Shangarh to your shortlist"><svg class="icon"><use href="#icon-heart"/></svg></button>

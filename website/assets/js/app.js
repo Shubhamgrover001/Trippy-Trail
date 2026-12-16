@@ -2698,7 +2698,7 @@
     root.dataset.theme = theme;
     root.dataset.themePreference = preference;
     root.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0f211d' : '#faf8f5');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1720' : '#f4f7f8');
     choices.forEach(input => { input.checked = input.value === preference; });
     triggers.forEach(trigger => {
       trigger.setAttribute('aria-label', `Choose theme, current: ${labels[preference]}${preference === 'system' ? ` (${theme})` : ''}`);
