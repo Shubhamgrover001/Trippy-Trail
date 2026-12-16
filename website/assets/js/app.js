@@ -871,14 +871,43 @@
         <div class="trip-detail-intro"><p class="eyebrow">THE TRIP</p><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul>${por ? `<div class="trip-detail-rate"><span>Next batch · ${safe(trip.startCity)} to ${safe(trip.startCity)}</span><strong>${safe(batch || 'Dates announced soon')}</strong><p>Price on request · ask on WhatsApp</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Ask for the price ${arrow}</button>` : `<div class="trip-detail-rate"><span>Sample range · per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort · before applicable taxes</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Build my trip estimate ${arrow}</button>`}</div>
       </div>
       <div class="trip-essential-grid"><div><span class="trip-essential-icon" aria-hidden="true">☾</span><div><span>THE STAY</span><strong>${safe(trip.staySummary)}</strong><p>Standard: ${safe(trip.packages.standard.stay)}. Comfort: ${safe(trip.packages.comfort.stay)}.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">☀</span><div><span>AT THE TABLE</span><strong>${safe(trip.mealSummary)}</strong><p>Meal days are listed below. Share any dietary needs with the team before confirming.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">↗</span><div><span>START &amp; FINISH</span><strong>${safe(trip.start)}</strong><p>${safe(trip.transferNote)}</p></div></div></div>
-      <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><span>01</span><h3>Day by day.</h3></div><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">DAY ${String(index + 1).padStart(2, '0')}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><span>02</span><h3>In the package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div></div></div>
+      <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><h3>Day by day.</h3></div><nav class="trip-day-jump" aria-label="Go to a day">${trip.itinerary.map((day, index) => `<button type="button" data-day-jump="${index}">Day ${index + 1}</button>`).join('')}</nav><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li id="trip-day-${safe(key)}-${index}"><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">Day ${index + 1}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><h3>In the package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-good-note"><span>GOOD TO KNOW</span><p>Dates, seats and the final price are confirmed by the team before you pay. Plans can change with weather and road conditions.</p></div><div class="side-tip"><strong>Plans move with the weather.</strong><p>In December, snow can shut Jalori Pass or the road past the Atal Tunnel. When that happens we switch to a shorter walk or a nearer snow point and tell you on the day.</p></div></div></div>
       <div class="trip-good-to-know"><div><span class="trip-fire-mark" aria-hidden="true"><svg class="logo-inline" viewBox="0 0 48 48" focusable="false" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#f26522"/><g transform="translate(6.14 6.14) scale(.744)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 14c2 0 2 22 11 22s10-22 11-22M8 15c3-4 8-4 11-3m10 0c4-1 8 0 11 3"/></g></svg></span><h4>About the bonfire</h4><p>${safe(trip.bonfire)}</p></div><div><span class="trip-fire-mark" aria-hidden="true">↗</span><h4>Before you set off</h4><p>${safe(trip.accessNote)}</p></div></div>
       <div class="trip-details-bottom"><p>Like the sound of this one?<br><strong>See what it looks like for your group.</strong></p><div class="trip-details-actions"><button type="button" class="button button-outline" data-itinerary-pdf="${safe(key)}"><span>Download itinerary PDF</span> ${arrow}</button>${por ? '' : `<button type="button" class="button button-dark" data-book="${safe(key)}">Explore sample pricing ${arrow}</button>`}<a class="button button-outline contact-btn" data-contact="whatsapp" data-source="trip" data-trip-title="${safe(trip.title)}" href="#" target="_blank" rel="noopener noreferrer" hidden>Ask on WhatsApp</a><a class="button button-outline contact-btn" data-contact="call" href="#" hidden>Call us</a></div></div><p class="trip-itinerary-status" id="trip-itinerary-status" role="status" aria-live="polite"></p>`;
     document.dispatchEvent(new CustomEvent('trippy:trip-details', { detail: { key } }));
   }
 
+  // Trip details open in a pop-up. The close button sits top right; Esc and a click outside also close it.
+  const itineraryDialog = $('#itinerary-dialog');
+  let itineraryOpener = null;
+  function openItinerary(key, opener) {
+    if (!Object.hasOwn(catalog, key) || !itineraryDialog) return;
+    renderDetails(key);
+    itineraryOpener = opener || document.activeElement;
+    if (!itineraryDialog.open) itineraryDialog.showModal();
+    itineraryDialog.scrollTop = 0;
+    $('.itinerary-close', itineraryDialog).focus({ preventScroll: true });
+  }
+  if (itineraryDialog) {
+    $('.itinerary-close', itineraryDialog).addEventListener('click', () => itineraryDialog.close());
+    itineraryDialog.addEventListener('click', event => { if (event.target === itineraryDialog) itineraryDialog.close(); });
+    itineraryDialog.addEventListener('close', () => { if (itineraryOpener?.isConnected) itineraryOpener.focus({ preventScroll: true }); });
+    // "Day 1 … Day 5" buttons: open that day and scroll to it.
+    itineraryDialog.addEventListener('click', event => {
+      const jump = event.target.closest('[data-day-jump]');
+      if (!jump) return;
+      const item = $(`#trip-day-${selectedTrip}-${jump.dataset.dayJump}`, itineraryDialog);
+      if (!item) return;
+      const details = $('details', item);
+      if (details) details.open = true;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      item.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      $('summary', item)?.focus({ preventScroll: true });
+    });
+  }
+
   $$('[data-trip-select]').forEach(button => {
-    button.addEventListener('click', () => renderDetails(button.dataset.tripSelect));
+    button.addEventListener('click', () => openItinerary(button.dataset.tripSelect, button));
     button.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
@@ -892,11 +921,8 @@
 
   function showTripDetails(key, moveFocus = true) {
     if (!Object.hasOwn(catalog, key)) return;
-    $$('dialog[open]').forEach(other => other.close());
-    renderDetails(key);
-    const reduceMotion = document.documentElement.dataset.motion === 'off' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    if (moveFocus) $(`#details-tab-${key}`).focus({ preventScroll: true });
+    $$('dialog[open]').forEach(other => { if (other !== itineraryDialog) other.close(); });
+    openItinerary(key, moveFocus ? $(`#details-tab-${key}`) : document.activeElement);
   }
 
   function minimumDate() {
@@ -1463,9 +1489,9 @@
   function scrollBehavior() {
     return document.documentElement.dataset.motion === 'off' || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   }
-  $('#gallery-add-photos').addEventListener('click', () => openUploader());
+  $('#gallery-add-photos')?.addEventListener('click', () => openUploader());
   $('#gallery-empty-upload').addEventListener('click', () => openUploader());
-  uploader.addEventListener('toggle', () => $('#gallery-add-photos').setAttribute('aria-expanded', String(uploader.open)));
+  uploader.addEventListener('toggle', () => $('#gallery-add-photos')?.setAttribute('aria-expanded', String(uploader.open)));
   $('#gallery-view-uploads').addEventListener('click', () => {
     uploader.open = false;
     setFilter('uploads');
@@ -1805,7 +1831,7 @@
     if (!$('dialog[open]')) {
       document.body.style.overflow = previousOverflow;
       if (lightboxTrigger?.isConnected && lightboxTrigger.getClientRects().length) lightboxTrigger.focus({ preventScroll: true });
-      else $('#gallery-add-photos').focus({ preventScroll: true });
+      else $('#gallery-add-photos')?.focus({ preventScroll: true });
     }
     if (refreshPending) requestStorageRefresh();
   });
@@ -2441,9 +2467,9 @@
   motionPreference.addEventListener('change', event => setMotion(!event.matches));
 
   const scenes = {
-    shangarh: { name: 'Shangarh', region: 'HIMACHAL PRADESH', mood: 'Two nights by the meadow, from Aut', number: '01', image: 'assets/img/shangarh-green-meadows.webp', alt: 'Green Shangarh meadows beneath forested mountains' },
-    jibhi: { name: 'Jibhi, Shoja & Tirthan', region: 'HIMACHAL PRADESH', mood: 'Overnight Volvo from Delhi, Jalori Pass, Tirthan river', number: '02', image: 'assets/img/jibhi-mist-hills-hero.webp', alt: 'Mist over forested hills and snowy ridges in Jibhi, Himachal Pradesh' },
-    kashmir: { name: 'Kashmir', region: 'KASHMIR', mood: 'Six days in Srinagar, Gulmarg and Pahalgam', number: '03', image: 'assets/img/kashmir-gadsar-lake.webp', alt: 'Turquoise Gadsar Lake beneath rocky peaks in Kashmir' }
+    shangarh: { name: 'Shangarh', region: 'HIMACHAL PRADESH', mood: 'Two nights by the meadow, from Aut', number: '01', thumb: 'assets/img/shangarh-village-sunset-800.webp', image: 'assets/img/shangarh-green-meadows.webp', alt: 'Green Shangarh meadows beneath forested mountains' },
+    jibhi: { name: 'Jibhi, Shoja & Tirthan', region: 'HIMACHAL PRADESH', mood: 'Overnight Volvo from Delhi, Jalori Pass, Tirthan river', number: '02', thumb: 'assets/img/jibhi-mountain-views-800.webp', image: 'assets/img/jibhi-mist-hills-hero.webp', alt: 'Mist over forested hills and snowy ridges in Jibhi, Himachal Pradesh' },
+    kashmir: { name: 'Kashmir', region: 'KASHMIR', mood: 'Six days in Srinagar, Gulmarg and Pahalgam', number: '03', thumb: 'assets/img/kashmir-gadsar-lake-800.webp', image: 'assets/img/kashmir-gadsar-lake.webp', alt: 'Turquoise Gadsar Lake beneath rocky peaks in Kashmir' }
   };
   let currentScene = 'jibhi';
   const sceneAnnouncement = document.createElement('p');
@@ -2456,17 +2482,31 @@
     const scene = scenes[key];
     const image = $('.hero-art>img');
     // A locally selected original stays in place while the visitor explores destinations.
-    if (!image.getAttribute('src').startsWith('blob:')) {
+    if (!image.getAttribute('src').startsWith('blob:') && !image.src.endsWith(scene.image)) {
+      // Cross-fade: a copy of the old photo sits on top, the new one loads underneath, then the copy fades out.
+      const fade = image.cloneNode();
+      fade.className = 'hero-fade';
+      fade.removeAttribute('fetchpriority');
+      fade.alt = '';
+      image.after(fade);
       // srcset wins over src in the browser, so both must change or the photo never switches.
       image.srcset = `${scene.image.replace('.webp', '-800.webp')} 800w, ${scene.image} 1800w`;
       image.src = scene.image;
       image.alt = scene.alt;
-      if (motionEnabled && typeof image.animate === 'function') image.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+      const reveal = () => {
+        if (!motionEnabled || typeof fade.animate !== 'function') { fade.remove(); return; }
+        fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => fade.remove(), () => fade.remove());
+      };
+      (image.decode ? image.decode() : Promise.resolve()).then(reveal, reveal);
+    }
+    const thumb = $('#hero-ticket-thumb');
+    if (thumb && thumb.getAttribute('src') !== scene.thumb) {
+      if (motionEnabled && typeof thumb.animate === 'function') thumb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
+      thumb.src = scene.thumb;
     }
     $('#hero-scene-name').textContent = scene.name;
     $('#hero-scene-region').textContent = scene.region;
     $('#hero-scene-mood').textContent = scene.mood;
-    $('#hero-scene-number').textContent = `${scene.number} / 03`;
     $('#hero-route-button').dataset.trip = key;
     $('#hero-route-button').setAttribute('aria-label', `See the ${scene.name} itinerary`);
     $$('[data-hero-scene]').forEach(button => {
@@ -2476,7 +2516,33 @@
     });
     if (announce) sceneAnnouncement.textContent = `${scene.name} preview selected. Explore its journey with the arrow button.`;
   }
-  $$('[data-hero-scene]').forEach(button => button.addEventListener('click', () => setScene(button.dataset.heroScene)));
+  // The hero moves through the trips by itself. It waits while the visitor points at or tabs into it,
+  // while it is off screen, while the tab is hidden, and never runs for people who ask for reduced motion.
+  const sceneOrder = Object.keys(scenes);
+  const heroVisual = $('#hero-visual');
+  let sceneTimer = 0;
+  let heroHeld = false;
+  let heroVisible = true;
+  Object.values(scenes).forEach(scene => { const preload = new Image(); preload.src = scene.image.replace('.webp', '-800.webp'); });
+  function scheduleScene() {
+    clearTimeout(sceneTimer);
+    if (!motionEnabled || heroHeld || !heroVisible || document.hidden) return;
+    sceneTimer = setTimeout(() => {
+      setScene(sceneOrder[(sceneOrder.indexOf(currentScene) + 1) % sceneOrder.length], false);
+      scheduleScene();
+    }, 5000);
+  }
+  if (heroVisual) {
+    heroVisual.addEventListener('pointerenter', () => { heroHeld = true; scheduleScene(); });
+    heroVisual.addEventListener('pointerleave', () => { heroHeld = false; scheduleScene(); });
+    heroVisual.addEventListener('focusin', () => { heroHeld = true; scheduleScene(); });
+    heroVisual.addEventListener('focusout', () => { heroHeld = false; scheduleScene(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; scheduleScene(); }).observe(heroVisual);
+  }
+  document.addEventListener('visibilitychange', scheduleScene);
+  motionPreference.addEventListener('change', scheduleScene);
+  $$('[data-hero-scene]').forEach(button => button.addEventListener('click', () => { setScene(button.dataset.heroScene); scheduleScene(); }));
+  scheduleScene();
   document.addEventListener('trippy:photos-reset', () => setScene(currentScene, false));
 
   const revealElements = $$('.section-heading, .trip-card, .custom-trail, .feeling-statement, .feeling-details, .journal-tile, .journal-quote, .collaboration-section, .plan-banner, .how-steps li, .memory-card, .faq-list details, .contact-card, .group-offer-card');
@@ -2552,17 +2618,22 @@
   const stage = document.getElementById('scenic-trail');
   if (!stage) return;
   const route = stage.querySelector('[data-walk-route]');
-  const walker = stage.querySelector('[data-walker]');
-  if (!route || !walker) return;
+  // A small group walks together: each walker follows the one ahead a few steps behind, on its own stride.
+  const walkers = Array.from(stage.querySelectorAll('[data-walker]')).map((el, index) => ({
+    el,
+    gap: index * 21,
+    phase: [0, .31, .58, .83][index % 4],
+    body: el.querySelector('[data-walk-body]'),
+    legs: ['far', 'near'].map(side => ({
+      leg: el.querySelector(`[data-walk-leg="${side}"]`),
+      boot: el.querySelector(`[data-walk-boot="${side}"]`),
+      arm: el.querySelector(`[data-walk-arm="${side}"]`)
+    }))
+  }));
+  if (!route || !walkers.length) return;
 
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const body = stage.querySelector('[data-walk-body]');
-  const legs = ['far', 'near'].map(side => ({
-    leg: stage.querySelector(`[data-walk-leg="${side}"]`),
-    boot: stage.querySelector(`[data-walk-boot="${side}"]`),
-    arm: stage.querySelector(`[data-walk-arm="${side}"]`)
-  }));
   const clouds = Array.from(stage.querySelectorAll('[data-walk-cloud]'));
   const birds = Array.from(stage.querySelectorAll('[data-flight-bird]')).map((bird, index) => ({
     bird,
@@ -2619,13 +2690,20 @@
   }
 
   function paint(time) {
+    const span = length + walkers[walkers.length - 1].gap;
+    walkers.forEach(walker => paintWalker(walker, time, span));
+    paintScenery(time);
+  }
+
+  function paintWalker({ el: walker, gap, phase: stepPhase, body, legs }, time, span) {
     const progress = (time % duration) / duration;
-    const distance = progress * length;
+    const distance = progress * span - gap;
     const position = pointAt(distance);
-    const gait = (time / cycle) % 1;
+    const local = Math.max(0, Math.min(1, distance / length));
+    const gait = (time / cycle + stepPhase) % 1;
     const bob = Math.cos(gait * Math.PI * 4) * .65;
     walker.setAttribute('transform', `translate(${fixed(position.x)} ${fixed(position.y)})`);
-    walker.setAttribute('opacity', fixed(ease(progress / .045) * ease((1 - progress) / .045)));
+    walker.setAttribute('opacity', distance < 0 || distance > length ? '0' : fixed(ease(local / .045) * ease((1 - local) / .045)));
     body?.setAttribute('transform', `translate(0 ${fixed(bob)})`);
 
     legs.forEach((limb, index) => {
@@ -2653,7 +2731,9 @@
       const handX = -Math.cos(phase * Math.PI * 2) * 5.5;
       limb.arm?.setAttribute('d', `M0 -31Q${fixed(handX * .6 - 1)} -24 ${fixed(handX)} ${fixed(-18 - Math.abs(handX) * .15)}`);
     });
+  }
 
+  function paintScenery(time) {
     clouds.forEach((cloud, index) => {
       const drift = Math.sin(time / (index ? 13 : 18) + index) * (index ? 8 : 12);
       cloud.setAttribute('transform', `translate(${fixed(drift)} 0)`);
@@ -2727,7 +2807,11 @@
     else flip();
     root.dataset.themePreference = preference;
     root.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1720' : '#f4f7f8');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0f1f18' : '#eee5d4');
+    document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Dark theme on. Switch to light theme' : 'Light theme on. Switch to dark theme');
+      toggle.setAttribute('title', theme === 'dark' ? 'Dark theme (click for light)' : 'Light theme (click for dark)');
+    });
     choices.forEach(input => { input.checked = input.value === preference; });
     triggers.forEach(trigger => {
       trigger.setAttribute('aria-label', `Choose theme, current: ${labels[preference]}${preference === 'system' ? ` (${theme})` : ''}`);
@@ -2762,6 +2846,7 @@
       apply(event.newValue || 'light', false, dialog.open);
     }
   });
+  document.querySelectorAll('[data-theme-toggle]').forEach(toggle => toggle.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true, true)));
   triggers.forEach(trigger => trigger.addEventListener('click', () => {
     opener = trigger;
     dialog.showModal();
@@ -2788,7 +2873,8 @@
   const moments = {
     shangarh: { title: 'Shangarh', caption: 'Shangarh: three days, a homestay and easy walks. Starts and ends at Aut bus stand.' },
     jibhi: { title: 'Jibhi, Shoja & Tirthan', caption: 'Jibhi, Shoja and Tirthan: five days Delhi to Delhi, with one proper walking day at Jalori Pass.' },
-    kashmir: { title: 'Kashmir', caption: 'Kashmir: six days from Srinagar airport, with Dal Lake, Gulmarg and Pahalgam.' }
+    kashmir: { title: 'Kashmir', caption: 'Kashmir: six days from Srinagar airport, with Dal Lake, Gulmarg and Pahalgam.' },
+    manali: { title: 'Manali & Sissu', caption: 'Manali and Sissu: five days Delhi to Delhi, with a snow day in Sissu through the Atal Tunnel.', noPhotos: true }
   };
   const cards = Array.from(section.querySelectorAll('[data-memory]'));
   let selected = 'shangarh';
@@ -2803,13 +2889,30 @@
       else card.removeAttribute('aria-describedby');
     });
     section.querySelector('#memory-description').textContent = moments[key].caption;
-    section.querySelector('#memory-gallery-label').textContent = `See ${moments[key].title} photos`;
+    section.querySelector('#memory-gallery-label').textContent = moments[key].noPhotos ? 'See the gallery' : `See ${moments[key].title} photos`;
     section.querySelector('#memory-photo-note').textContent = key === 'kashmir'
       ? 'Gadsar Lake is shown for inspiration; it is not on this route.'
-      : 'Destination inspiration · Photo credits in the gallery.';
+      : key === 'manali' ? 'Illustration · Manali photos coming soon.' : 'Destination inspiration · Photo credits in the gallery.';
     if (announce) section.querySelector('#memory-selection-status').textContent = `${moments[key].title} selected. ${moments[key].caption}`;
   }
-  cards.forEach(card => card.addEventListener('click', () => selectMoment(card.dataset.memory, true)));
+  // The cards move on by themselves every few seconds; they wait while pointed at, focused, off screen or with reduced motion.
+  const order = cards.map(card => card.dataset.memory);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let slideTimer = 0;
+  let held = false;
+  let visible = false;
+  function scheduleSlide() {
+    clearTimeout(slideTimer);
+    if (reducedMotion.matches || held || !visible || document.hidden) return;
+    slideTimer = setTimeout(() => { selectMoment(order[(order.indexOf(selected) + 1) % order.length]); scheduleSlide(); }, 4000);
+  }
+  section.addEventListener('pointerenter', () => { held = true; scheduleSlide(); });
+  section.addEventListener('pointerleave', () => { held = false; scheduleSlide(); });
+  section.addEventListener('focusin', () => { held = true; scheduleSlide(); });
+  section.addEventListener('focusout', () => { held = false; scheduleSlide(); });
+  document.addEventListener('visibilitychange', scheduleSlide);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; scheduleSlide(); }, { threshold: .3 }).observe(section);
+  cards.forEach(card => card.addEventListener('click', () => { selectMoment(card.dataset.memory, true); scheduleSlide(); }));
   // Keep the initial story in step with whichever itinerary the visitor just viewed.
   document.addEventListener('trippy:trip-details', event => selectMoment(event.detail?.key));
   selectMoment(document.querySelector('[data-trip-select][aria-selected="true"]')?.dataset.tripSelect || selected);
@@ -3020,6 +3123,8 @@
       const b = nextBatch();
       return b ? `Hi Trippy Trail, I’m interested in the ${b.label} batch (${b.trips}). We are __ people. Please share the price and how many seats are left.` : 'Hi Trippy Trail, when are your next trips?';
     }
+    if (src === 'plan') return 'Hi Trippy Trail, I have a trip idea. Can we plan it together?';
+    if (src === 'photos') return 'Hi Trippy Trail, I travelled with you and would like to share my trip photos for the gallery.';
     if (src === 'trip' && el.dataset.tripTitle) return 'Hi Trippy Trail, can you tell me more about the ' + el.dataset.tripTitle + ' trip?';
     return 'Hi Trippy Trail, I’d like to know more about your trips.';
   }
@@ -3092,24 +3197,11 @@
   observer.observe(el);
 })();
 
-/* Pause / play for looping decorative animations. The choice is remembered on this device. */
+/* The pause button is gone: decorative motion always runs, except for people who ask their device for reduced motion.
+   Clear a "paused" choice saved by the old button so the strip does not stay frozen for those visitors. */
 (() => {
-  const button = document.getElementById('motion-toggle');
-  if (!button) return;
-  const KEY = 'trippy-trail:motion:v1';
-  const set = paused => {
-    document.documentElement.classList.toggle('motion-paused', paused);
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', paused ? 'Play moving animations' : 'Pause moving animations');
-  };
-  let saved = false;
-  try { saved = localStorage.getItem(KEY) === 'paused'; } catch { /* storage unavailable */ }
-  set(saved);
-  button.addEventListener('click', () => {
-    const paused = !document.documentElement.classList.contains('motion-paused');
-    set(paused);
-    try { localStorage.setItem(KEY, paused ? 'paused' : 'playing'); } catch { /* storage unavailable */ }
-  });
+  try { localStorage.removeItem('trippy-trail:motion:v1'); } catch { /* storage unavailable */ }
+  document.documentElement.classList.remove('motion-paused');
 })();
 
 /* Next departure: the earliest real date in config.js (India time, from tomorrow), shown in the hero chip and header. */
