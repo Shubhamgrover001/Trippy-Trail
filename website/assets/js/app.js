@@ -688,7 +688,7 @@
     ) + 18;
 
     const methodTop = y;
-    const methodEnd = pair('SIMULATED PAYMENT METHOD', methodLabel, col2, methodTop, col);
+    const methodEnd = methodLabel ? pair('SIMULATED PAYMENT METHOD', methodLabel, col2, methodTop, col) : methodTop;
     let nameEnd = methodTop;
     if (draft.leadName) {
       text('LEAD TRAVELLER', M, methodTop, { size: 8.5, fill: C.muted });
@@ -969,6 +969,11 @@
 
   $('#booking-date').addEventListener('change', () => { $('#booking-date-error').hidden = true; $('#booking-date').removeAttribute('aria-invalid'); });
 
+  const paymentsOn = Boolean((window.TRIPPY_PAYMENTS || {}).enabled);
+  if (!paymentsOn) {
+    $('#booking-details-form .booking-continue').firstChild.textContent = 'See my estimate ';
+    $('#receipt-lead').innerHTML = '<strong>No charge. No reservation.</strong><br>To book, message the team on WhatsApp or call. They confirm your date and tell you how to pay.';
+  }
   function setStep(step, focus = true) {
     $$('[data-booking-step]', dialog).forEach(element => { element.hidden = element.dataset.bookingStep !== step; });
     const steps = ['details', 'payment', 'receipt'];
@@ -1139,6 +1144,8 @@
       $('#pay-submit').firstChild.textContent = liveData?.payments?.enabled ? `Pay ${money(draft.quote.totalPaise)} ` : 'Hold my seats ';
       $('#booking-pay-error').hidden = true;
     }
+    // Payment gateway hidden by the owner switch in config.js: skip the payment step.
+    if (!paymentsOn && !live) { showDemoReceipt(''); return; }
     setStep('payment');
   });
   $('#booking-back-details').addEventListener('click', () => { liveBooking = null; setStep('details'); });
@@ -1192,15 +1199,18 @@
     if (live) { submitLive(); return; }
     const method = $('input[name="payment-method"]:checked', dialog)?.value;
     if (!Object.hasOwn(methods, method)) return;
+    showDemoReceipt(method);
+  });
+  function showDemoReceipt(method) {
     draft.method = method;
     demoReference = `DEMO-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     $('#receipt-trip').textContent = `${draft.tripTitle} · ${catalog[draft.tripId].duration}`;
     $('#receipt-date').textContent = `${displayDate(draft.preferredArrival)} · sample departure`;
     $('#receipt-people').textContent = `${draft.people} traveller${draft.people === 1 ? '' : 's'} · ${catalog[draft.tripId].packages[draft.packageKey].label}`;
-    $('#receipt-method').textContent = methods[method];
+    $('#receipt-method').textContent = method ? methods[method] : '';
     $('#receipt-reference').textContent = demoReference;
     setStep('receipt');
-  });
+  }
 
   $('#download-booking-estimate').addEventListener('click', async event => {
     if (!draft || !demoReference) return;
@@ -2910,7 +2920,7 @@
       topics: ['What a booking confirmation means', 'Group size and departure conditions', 'Stay, meals and transport as agreed', 'Safety, conduct and fitness expectations', 'Weather, permissions and local rules, including bonfires', 'Support contact during a trip'] },
     privacy: { name: 'Privacy', status: 'Summary',
       lead: 'We only ask for what we need to plan your trip: your name, how to reach you, travel dates and group size. Saved trips, reviews and photos you add on this site stay in your own browser. We never sell your details.',
-      topics: ['What we collect: name, phone, email, dates, group size and notes you choose to send', 'Why: to answer you, plan and confirm your trip, and handle payments', 'Payments are handled by the payment provider; we never see or store card details', 'Shared only with the stays, drivers and partners needed to run your trip', 'You can ask us to correct or delete your details at any time', 'Questions: Trippytrail.in@gmail.com or +91 89209 33972'] }
+      topics: ['What we collect: name, phone, email, dates, group size and notes you choose to send', 'Why: to answer you, plan and confirm your trip, and handle payments', ((window.TRIPPY_PAYMENTS || {}).enabled ? 'Payments are handled by the payment provider; we never see or store card details' : 'This website takes no payments; you pay the team directly and we never see or store card details'), 'Shared only with the stays, drivers and partners needed to run your trip', 'You can ask us to correct or delete your details at any time', 'Questions: Trippytrail.in@gmail.com or +91 89209 33972'] }
   };
   const $ = selector => dialog.querySelector(selector);
   const switcher = $('.policy-switch');

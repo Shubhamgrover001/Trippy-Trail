@@ -30,7 +30,9 @@
   async function load(force = false) {
     if (!force && cache && Date.now() - cacheAt < 60000) return cache;
     const [t, p] = await Promise.all([request('/trips'), request('/payments/config').catch(() => ({ enabled: false, mode: 'off' }))]);
-    cache = { trips: Object.fromEntries(t.trips.map(trip => [trip.id, trip])), payments: p };
+    // The owner switch in config.js wins: while payments are hidden, act as if the gateway is off.
+    const paymentsAllowed = Boolean((window.TRIPPY_PAYMENTS || {}).enabled);
+    cache = { trips: Object.fromEntries(t.trips.map(trip => [trip.id, trip])), payments: paymentsAllowed ? p : { enabled: false, mode: 'off' } };
     cacheAt = Date.now();
     return cache;
   }
@@ -55,6 +57,7 @@
    * or { cancelled: true } if the window is closed first. Rejects with a readable Error on real failures.
    */
   async function pay(reference, { description, name, phone, email }) {
+    if (!(window.TRIPPY_PAYMENTS || {}).enabled) throw new Error('Online payment is not available. Please contact the team to pay.');
     const order = await request(`/bookings/${encodeURIComponent(reference)}/pay`, { method: 'POST' });
     const Razorpay = await loadCheckout();
     return new Promise((resolve, reject) => {

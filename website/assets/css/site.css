@@ -2229,3 +2229,6 @@ html[data-theme="dark"] .review-avatar{color:#f9a070}
 .trip-meta>span:last-child{color:#5f6d78}
 html[data-theme="dark"] .trip-meta>span,html[data-theme="dark"] .trip-card>p,html[data-theme="dark"] .trip-price>div>span{color:#9bb0c1}
 html[data-theme="dark"] .contact-card b{color:#7cc9d3}
+/* Payment gateway switch (config.js TRIPPY_PAYMENTS). Hidden parts stay in the page for later. */
+html.payments-off [data-payments="on"]{display:none!important}
+html:not(.payments-off) [data-payments="off"]{display:none!important}
