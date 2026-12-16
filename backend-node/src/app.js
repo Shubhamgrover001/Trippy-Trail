@@ -34,6 +34,8 @@ function createApp(db, cfg) {
     login: { max: 5, windowMs: 15 * 60 * 1000 },
     write: { max: 20, windowMs: 60 * 60 * 1000 },
     read: { max: 600, windowMs: 60 * 1000 },
+    // Per-account: failed logins for one email, whatever IP they come from.
+    lockout: { max: 3, windowMs: 15 * 60 * 1000 },
     ...(cfg.limits || {}),
   };
   const loginLimit = auth.rateLimiter({ name: 'login', ...limits.login });
@@ -247,13 +249,38 @@ function createApp(db, cfg) {
   // ---- admin auth ------------------------------------------------------
   const cookieFlags = `Path=/; HttpOnly; SameSite=Strict${cfg.production ? '; Secure' : ''}`;
 
+  // Failed logins per email. The IP limit above can be dodged by an attacker using many addresses
+  // (or a spoofed X-Forwarded-For when TRUST_PROXY is set without a real proxy); this cannot.
+  // Unknown emails are counted too, so a lockout does not reveal which emails are admins.
+  const loginFailures = new Map();
+  const lockedFor = (email, now) => {
+    const f = loginFailures.get(email);
+    return f && f.reset > now && f.count >= limits.lockout.max ? f.reset - now : 0;
+  };
+  function recordFailure(email, now) {
+    let f = loginFailures.get(email);
+    if (!f || f.reset <= now) { f = { count: 0, reset: now + limits.lockout.windowMs }; loginFailures.set(email, f); }
+    f.count += 1;
+    if (loginFailures.size > 5000) for (const [k, x] of loginFailures) if (x.reset <= now) loginFailures.delete(k);
+  }
+
   app.post('/api/admin/login', loginLimit, (req, res) => {
     const b = req.body ?? {};
     const email = typeof b.email === 'string' ? b.email.trim().toLowerCase().slice(0, 120) : '';
     const password = typeof b.password === 'string' ? b.password.slice(0, 200) : '';
+    const now = Date.now();
+    const wait = email ? lockedFor(email, now) : 0;
+    if (wait) {
+      res.set('Retry-After', String(Math.ceil(wait / 1000)));
+      return res.status(429).json({ error: 'Too many failed sign-ins for this account. Please try again later.' });
+    }
     const row = email ? db.prepare('SELECT id, email, password_hash FROM admins WHERE email = ?').get(email) : null;
     const ok = auth.verifyPassword(password, row?.password_hash); // always runs scrypt, so timing does not reveal valid emails
-    if (!row || !ok) return res.status(401).json({ error: 'Email or password is not correct.' });
+    if (!row || !ok) {
+      if (email) recordFailure(email, now);
+      return res.status(401).json({ error: 'Email or password is not correct.' });
+    }
+    loginFailures.delete(email);
     const token = auth.signToken({ aid: row.id, email: row.email, exp: Date.now() + SESSION_MS }, secret);
     res.set('Set-Cookie', `${COOKIE}=${encodeURIComponent(token)}; Max-Age=${SESSION_MS / 1000}; ${cookieFlags}`);
     res.json({ email: row.email, csrfToken: auth.csrfFor(token, secret) });

@@ -11,7 +11,7 @@ function check(env, { siteDir, dbInfo, today = new Date().toISOString().slice(0,
 
   (env.NODE_ENV === 'production' ? add.bind(null, 'PASS', 'NODE_ENV=production') : add.bind(null, 'FAIL', 'NODE_ENV is not "production"', 'Set NODE_ENV=production on the host.'))();
   (String(env.SESSION_SECRET || '').length >= 32 ? add.bind(null, 'PASS', 'SESSION_SECRET is set (32+ characters)') : add.bind(null, 'FAIL', 'SESSION_SECRET missing or shorter than 32 characters', 'Generate one: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"'))();
-  (env.TRUST_PROXY === '1' ? add.bind(null, 'PASS', 'TRUST_PROXY=1') : add.bind(null, 'WARN', 'TRUST_PROXY is not 1', 'Set TRUST_PROXY=1 if the host puts a proxy in front (almost all do), or rate limiting sees one shared address.'))();
+  (env.TRUST_PROXY === '1' ? add.bind(null, 'PASS', 'TRUST_PROXY=1') : add.bind(null, 'WARN', 'TRUST_PROXY is not 1', 'Set TRUST_PROXY=1 only when a proxy (nginx, the host) sits in front and overwrites X-Forwarded-For. Without a real proxy, leave it 0: otherwise visitors can fake their IP and dodge rate limits.'))();
 
   const keyId = env.RAZORPAY_KEY_ID || '';
   if (!keyId || !env.RAZORPAY_KEY_SECRET) add('WARN', 'Razorpay keys not set: online payment is off', 'Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.');
