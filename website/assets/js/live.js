@@ -50,7 +50,38 @@
     return checkoutPromise;
   }
 
-  const book = input => request('/bookings', { method: 'POST', body: input });
+  // Optional Cloudflare Turnstile: set TRIPPY_API.turnstileSiteKey in config.js together with TURNSTILE_SECRET_KEY on the server.
+  const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  let turnstilePromise = null;
+  function turnstileToken() {
+    const siteKey = String(cfg.turnstileSiteKey || '');
+    if (!siteKey) return Promise.resolve('');
+    turnstilePromise ||= new Promise((resolve, reject) => {
+      if (window.turnstile) return resolve(window.turnstile);
+      const s = document.createElement('script');
+      s.src = TURNSTILE_SRC; s.async = true;
+      s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile')));
+      s.onerror = () => reject(new Error('turnstile'));
+      document.head.append(s);
+    }).catch(() => { turnstilePromise = null; throw new Error('The security check could not load. Please check your connection or WhatsApp us.'); });
+    return turnstilePromise.then(ts => new Promise((resolve, reject) => {
+      const box = document.createElement('div');
+      box.className = 'turnstile-box';
+      (document.querySelector('dialog[open]') || document.body).append(box);
+      const id = ts.render(box, {
+        sitekey: siteKey, appearance: 'interaction-only',
+        callback: token => { resolve(token); setTimeout(() => { try { ts.remove(id); } catch { /* gone */ } box.remove(); }, 0); },
+        'error-callback': () => { box.remove(); reject(new Error('The security check failed. Please try again or WhatsApp us.')); },
+      });
+    }));
+  }
+
+  // "company" is a honeypot: hidden from people, so only bots fill it in. The server quietly drops those requests.
+  const book = async input => request('/bookings', { method: 'POST', body: {
+    ...input,
+    company: document.getElementById('booking-company')?.value || '',
+    turnstileToken: await turnstileToken(),
+  } });
 
   /**
    * Open Razorpay Checkout for a held booking. Resolves { status, note } once the server has verified the payment,

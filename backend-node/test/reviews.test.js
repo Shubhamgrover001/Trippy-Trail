@@ -9,7 +9,7 @@ let db, srv, base;
 const big = { max: 1000, windowMs: 1000 };
 before(async () => {
   db = openDatabase(':memory:'); seed(db);
-  const app = createApp(db, { sessionSecret: 'r'.repeat(48), production: false, limits: { login: big, write: big, read: big, pay: big } });
+  const app = createApp(db, { sessionSecret: 'r'.repeat(48), production: false, limits: { login: big, write: big, read: big, pay: big, holdsPerPhone: 1000 } });
   srv = await new Promise((r) => { const s = app.listen(0, () => r(s)); }); base = `http://127.0.0.1:${srv.address().port}`;
 });
 after(() => srv.close());

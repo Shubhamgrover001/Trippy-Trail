@@ -84,6 +84,10 @@ function openDatabase(file) {
   // Older databases: link a review to the booking it came from (set only after the booking is checked).
   if (!db.prepare('PRAGMA table_info(reviews)').all().some((c) => c.name === 'booking_id')) db.exec('ALTER TABLE reviews ADD COLUMN booking_id INTEGER REFERENCES bookings(id)');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_reviews_booking ON reviews(booking_id) WHERE booking_id IS NOT NULL');
+  // Trips whose price is shared on request: the public API hides their prices and refuses online bookings.
+  if (!db.prepare('PRAGMA table_info(trips)').all().some((c) => c.name === 'price_on_request')) db.exec('ALTER TABLE trips ADD COLUMN price_on_request INTEGER NOT NULL DEFAULT 0 CHECK (price_on_request IN (0,1))');
+  db.exec("CREATE INDEX IF NOT EXISTS idx_bookings_pending_phone ON bookings(status, phone)");
+  db.exec('CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status, id)');
   return db;
 }
 

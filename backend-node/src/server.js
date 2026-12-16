@@ -26,6 +26,7 @@ const app = createApp(db, {
     keySecret: process.env.RAZORPAY_KEY_SECRET || '',
     webhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
   },
+  botCheck: { turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '' },
 });
 if (production && /^rzp_test_/.test(process.env.RAZORPAY_KEY_ID || '')) console.warn('[payments] Razorpay TEST keys are active in production.');
 

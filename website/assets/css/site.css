@@ -2340,3 +2340,5 @@ html.hero-in-view .wa-fab{opacity:0;visibility:hidden;pointer-events:none;transf
 /* QA: disabled date select must look disabled; scene picker fits at 320; mobile bar label on one line */
 select:disabled{opacity:.55;cursor:not-allowed;background-image:none!important}
 @media (max-width:360px){.scene-picker button{white-space:normal;min-width:0;line-height:1.15;text-align:center}.mobile-contact-bar a{font-size:13px;gap:5px;white-space:nowrap}}
+/* Honeypot field for bots: off-screen, never shown to people */
+.hp-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}

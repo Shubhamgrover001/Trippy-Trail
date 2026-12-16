@@ -1,6 +1,7 @@
 # Works on Netlify and Cloudflare Pages. Other hosts: set the same cache rules in the host settings.
+# Photo file names are not fingerprinted: a replaced photo must show up within a week, so no "immutable".
 /assets/img/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/icons/*

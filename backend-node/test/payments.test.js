@@ -27,7 +27,7 @@ async function call(base, p, { method = 'GET', body, headers = {}, raw } = {}) {
 
 before(async () => {
   orderCalls = [];
-  const limits = { login: { max: 50, windowMs: 1000 }, write: { max: 1000, windowMs: 1000 }, pay: { max: 1000, windowMs: 1000 } };
+  const limits = { login: { max: 50, windowMs: 1000 }, write: { max: 1000, windowMs: 1000 }, pay: { max: 1000, windowMs: 1000 }, holdsPerPhone: 1000 };
   dbOn = openDatabase(':memory:'); seed(dbOn);
   appOn = createApp(dbOn, {
     sessionSecret: SECRET, production: false, limits,
@@ -155,7 +155,7 @@ test('paying after the hold ended: seats re-taken if free, otherwise flagged for
 test('provider failure gives a clear error and leaves the booking payable', async () => {
   const { ref } = await book(baseOn, dbOn);
   const orig = orderCalls.push.bind(orderCalls);
-  const failing = createApp(dbOn, { sessionSecret: SECRET, production: false, limits: { write: { max: 1000, windowMs: 1000 }, pay: { max: 1000, windowMs: 1000 } },
+  const failing = createApp(dbOn, { sessionSecret: SECRET, production: false, limits: { write: { max: 1000, windowMs: 1000 }, pay: { max: 1000, windowMs: 1000 }, holdsPerPhone: 1000 },
     razorpay: { keyId: KEY_ID, keySecret: KEY_SECRET, client: { async createOrder() { throw Object.assign(new Error('Payment provider refused the order.'), { status: 502 }); } } } });
   const s = await listen(failing);
   try {

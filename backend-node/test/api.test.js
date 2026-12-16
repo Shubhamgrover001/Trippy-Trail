@@ -32,7 +32,7 @@ before(async () => {
   db = openDatabase(':memory:');
   seed(db);
   db.prepare('INSERT INTO admins (email, password_hash) VALUES (?, ?)').run('owner@example.com', hashPassword('correct horse battery'));
-  app = createApp(db, { sessionSecret: SECRET, production: false, limits: { login: { max: 50, windowMs: 1000 }, write: { max: 1000, windowMs: 1000 } } });
+  app = createApp(db, { sessionSecret: SECRET, production: false, limits: { login: { max: 50, windowMs: 1000 }, write: { max: 1000, windowMs: 1000 }, holdsPerPhone: 1000 } });
   await new Promise((resolve) => { server = app.listen(0, resolve); });
   base = `http://127.0.0.1:${server.address().port}`;
 });

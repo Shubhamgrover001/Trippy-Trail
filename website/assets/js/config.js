@@ -12,7 +12,7 @@ window.TRIPPY_CONTACT = { whatsapp: "918920933972", phone: "+918920933972", emai
 window.TRIPPY_BUSINESS = { registeredName: "", gstNumber: "", tourismRegistration: "" };
 /* Live booking. Off =the site stays a demo. Turn on (enabled: true) only when the API is running and the owner inputs are in.
    base: leave "" when the website is served by the Trippy Trail server itself (same address); otherwise the API address, e.g. "https://api.example.com". */
-window.TRIPPY_API = { enabled: false, base: "" };
+window.TRIPPY_API = { enabled: false, base: "", turnstileSiteKey: "" };
 /* OWNER SWITCH: online payment gateway (Razorpay). Hidden for now: the client does not want online payments,
    so visitors contact the team on WhatsApp or by phone to confirm and pay.
    Nothing is deleted: set enabled: true to show the payment step, payment wording and Razorpay checkout again. */

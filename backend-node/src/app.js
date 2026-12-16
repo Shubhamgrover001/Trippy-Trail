@@ -8,6 +8,7 @@ const { quote, MAX_TRAVELLERS } = require('./pricing');
 const auth = require('./auth');
 const v = require('./validate');
 const { createRazorpay } = require('./razorpay');
+const { createBotCheck } = require('./botcheck');
 
 const COOKIE = 'tt_admin';
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -36,6 +37,8 @@ function createApp(db, cfg) {
     read: { max: 600, windowMs: 60 * 1000 },
     // Per-account: failed logins for one email, whatever IP they come from.
     lockout: { max: 3, windowMs: 15 * 60 * 1000 },
+    // Unpaid seat holds one phone number may have at the same time (stops one person or bot holding every seat).
+    holdsPerPhone: 3,
     ...(cfg.limits || {}),
   };
   const loginLimit = auth.rateLimiter({ name: 'login', ...limits.login });
@@ -43,6 +46,7 @@ function createApp(db, cfg) {
   const readLimit = auth.rateLimiter({ name: 'read', ...limits.read });
   const payLimit = auth.rateLimiter({ name: 'pay', ...(limits.pay || { max: 30, windowMs: 60 * 60 * 1000 }) });
   const rzp = createRazorpay(cfg.razorpay || {});
+  const bots = createBotCheck(cfg.botCheck || {});
 
   // ---- shared helpers -------------------------------------------------
   const nowISO = () => new Date().toISOString();
@@ -58,7 +62,19 @@ function createApp(db, cfg) {
       return rows.length;
     });
   }
+  // Reads call this often under traffic; each call takes the database write lock, so run it at most every 15 s.
+  // Writes (bookings, payments) still call releaseExpired() directly, and server.js runs it every minute.
+  let lastRelease = 0;
+  function releaseExpiredSoon() {
+    const now = Date.now();
+    if (now - lastRelease < 15000) return 0;
+    lastRelease = now;
+    return releaseExpired();
+  }
   const tripExists = (id) => !!db.prepare('SELECT 1 FROM trips WHERE id = ? AND active = 1').get(id);
+  const digitsOf = (x) => String(x).replace(/\D/g, '').slice(-10);
+  // Cursor pagination for admin lists: ?before=<id> returns the next page of older rows.
+  const beforeId = (req) => (req.query.before === undefined ? 2147483647 : v.integer(String(req.query.before), 'before', { min: 1, max: 2147483647 }));
 
   // ---- security headers + body parsing ---------------------------------
   app.use('/api', (req, res, next) => {
@@ -77,13 +93,15 @@ function createApp(db, cfg) {
   app.get('/api/health', (req, res) => res.json({ ok: true }));
 
   app.get('/api/trips', readLimit, (req, res) => {
-    releaseExpired();
-    const trips = db.prepare('SELECT id, title, duration, standard_paise, comfort_paise FROM trips WHERE active = 1 ORDER BY rowid').all();
+    releaseExpiredSoon();
+    const trips = db.prepare('SELECT id, title, duration, standard_paise, comfort_paise, price_on_request FROM trips WHERE active = 1 ORDER BY rowid').all();
     const departures = db.prepare("SELECT id, trip_id, start_date, capacity, booked FROM departures WHERE status = 'open' AND start_date > ? ORDER BY start_date").all(todayISO());
     res.json({
       trips: trips.map((t) => ({
         id: t.id, title: t.title, duration: t.duration,
-        standardPaise: t.standard_paise, comfortPaise: t.comfort_paise,
+        // Price-on-request trips never expose their stored prices to the public.
+        priceOnRequest: !!t.price_on_request,
+        standardPaise: t.price_on_request ? null : t.standard_paise, comfortPaise: t.price_on_request ? null : t.comfort_paise,
         departures: departures.filter((d) => d.trip_id === t.id).map((d) => ({
           id: d.id, startDate: d.start_date, seatsLeft: d.capacity - d.booked,
         })),
@@ -91,8 +109,9 @@ function createApp(db, cfg) {
     });
   });
 
-  app.post('/api/bookings', writeLimit, (req, res) => {
+  app.post('/api/bookings', writeLimit, async (req, res) => {
     const b = req.body ?? {};
+    if (bots.isBot(b)) return res.status(201).json({ status: 'pending' });
     const input = {
       departureId: v.integer(b.departureId, 'Departure', { min: 1, max: 2147483647 }),
       pkg: v.oneOf(b.package, 'Package', ['standard', 'comfort']),
@@ -101,11 +120,16 @@ function createApp(db, cfg) {
       phone: v.phone(b.phone),
       email: v.email(b.email),
     };
+    await bots.require(b, req.ip);
     releaseExpired();
     const result = transaction(db, () => {
-      const dep = db.prepare(`SELECT d.id, d.start_date, d.capacity, d.booked, d.status, t.standard_paise, t.comfort_paise, t.active
+      const dep = db.prepare(`SELECT d.id, d.start_date, d.capacity, d.booked, d.status, t.standard_paise, t.comfort_paise, t.active, t.price_on_request
         FROM departures d JOIN trips t ON t.id = d.trip_id WHERE d.id = ?`).get(input.departureId);
       if (!dep || !dep.active || dep.status !== 'open' || dep.start_date <= todayISO()) throw httpError(409, 'This departure is not available.');
+      if (dep.price_on_request) throw httpError(409, 'The price for this trip is shared on request. Please message the team.');
+      const phoneKey = digitsOf(input.phone);
+      const held = db.prepare("SELECT phone FROM bookings WHERE status = 'pending'").all().filter((r) => digitsOf(r.phone) === phoneKey).length;
+      if (held >= limits.holdsPerPhone) throw httpError(429, 'This phone number already has seats on hold. Please finish or wait for those bookings first.');
       const left = dep.capacity - dep.booked;
       if (input.travellers > left) throw httpError(409, left > 0 ? `Only ${left} seat${left === 1 ? '' : 's'} left on this departure.` : 'This departure is full.');
       const q = quote({ unitPaise: input.pkg === 'standard' ? dep.standard_paise : dep.comfort_paise, travellers: input.travellers });
@@ -206,8 +230,10 @@ function createApp(db, cfg) {
     res.json({ reviews: rows.map((r) => ({ id: r.id, tripId: r.trip_id, name: r.name, rating: r.rating, title: r.title, body: r.body, createdAt: r.created_at, verified: !!r.verified })) });
   });
 
-  app.post('/api/reviews', writeLimit, (req, res) => {
+  app.post('/api/reviews', writeLimit, async (req, res) => {
     const b = req.body ?? {};
+    if (bots.isBot(b)) return res.status(201).json({ status: 'pending', verified: false });
+    await bots.require(b, req.ip);
     const tripId = v.text(b.tripId, 'Trip', { max: 40 });
     if (!tripExists(tripId)) throw new v.ValidationError('Trip is not valid.');
     const review = {
@@ -233,15 +259,17 @@ function createApp(db, cfg) {
     res.status(201).json({ status: 'pending', verified: bookingId !== null, note: 'Thanks. Your review appears after the team approves it.' });
   });
 
-  app.post('/api/enquiries', writeLimit, (req, res) => {
+  app.post('/api/enquiries', writeLimit, async (req, res) => {
     const b = req.body ?? {};
+    if (bots.isBot(b)) return res.status(201).json({ status: 'received' });
     const tripId = v.text(b.tripId, 'Trip', { optional: true, max: 40 });
     if (tripId && !tripExists(tripId)) throw new v.ValidationError('Trip is not valid.');
     const e = {
       name: v.text(b.name, 'Name', { min: 2, max: 80 }),
-      contact: v.text(b.contact, 'Phone or email', { min: 5, max: 120 }),
+      contact: v.contact(b.contact),
       message: v.text(b.message, 'Message', { min: 5, max: 1200, multiline: true }),
     };
+    await bots.require(b, req.ip);
     db.prepare("INSERT INTO enquiries (trip_id, name, contact, message) VALUES (?,?,?,?)").run(tripId || null, e.name, e.contact, e.message);
     res.status(201).json({ status: 'received' });
   });
@@ -334,7 +362,7 @@ function createApp(db, cfg) {
   });
 
   admin.get('/trips', (req, res) => {
-    res.json({ trips: db.prepare('SELECT id, title, duration, standard_paise AS standardPaise, comfort_paise AS comfortPaise, active FROM trips ORDER BY rowid').all() });
+    res.json({ trips: db.prepare('SELECT id, title, duration, standard_paise AS standardPaise, comfort_paise AS comfortPaise, active, price_on_request AS priceOnRequest FROM trips ORDER BY rowid').all() });
   });
   admin.patch('/trips/:id', (req, res) => {
     const b = req.body ?? {};
@@ -343,6 +371,7 @@ function createApp(db, cfg) {
     if (b.standardPaise !== undefined) db.prepare('UPDATE trips SET standard_paise = ? WHERE id = ?').run(v.integer(b.standardPaise, 'Standard price', { min: 100, max: 100000000 }), t.id);
     if (b.comfortPaise !== undefined) db.prepare('UPDATE trips SET comfort_paise = ? WHERE id = ?').run(v.integer(b.comfortPaise, 'Comfort price', { min: 100, max: 100000000 }), t.id);
     if (b.active !== undefined) db.prepare('UPDATE trips SET active = ? WHERE id = ?').run(v.oneOf(b.active, 'Active', [0, 1, true, false]) ? 1 : 0, t.id);
+    if (b.priceOnRequest !== undefined) db.prepare('UPDATE trips SET price_on_request = ? WHERE id = ?').run(v.oneOf(b.priceOnRequest, 'Price on request', [0, 1, true, false]) ? 1 : 0, t.id);
     res.json({ ok: true });
   });
 
@@ -385,8 +414,8 @@ function createApp(db, cfg) {
       b.razorpay_payment_id AS paymentId,
       d.start_date AS startDate, t.title AS tripTitle
       FROM bookings b JOIN departures d ON d.id = b.departure_id JOIN trips t ON t.id = d.trip_id
-      ${status ? 'WHERE b.status = ?' : ''} ORDER BY b.id DESC LIMIT 300`;
-    res.json({ bookings: status ? db.prepare(sql).all(status) : db.prepare(sql).all() });
+      WHERE b.id < ? ${status ? 'AND b.status = ?' : ''} ORDER BY b.id DESC LIMIT 300`;
+    res.json({ bookings: status ? db.prepare(sql).all(beforeId(req), status) : db.prepare(sql).all(beforeId(req)) });
   });
   admin.patch('/bookings/:id', (req, res) => {
     const id = idParam(req);
@@ -406,7 +435,7 @@ function createApp(db, cfg) {
   admin.get('/reviews', (req, res) => {
     const status = ['pending', 'approved', 'rejected'].includes(req.query.status) ? req.query.status : 'pending';
     res.json({ reviews: db.prepare(`SELECT r.id, r.trip_id AS tripId, t.title AS tripTitle, r.name, r.rating, r.title, r.body, r.status, r.created_at AS createdAt, r.booking_id IS NOT NULL AS verified
-      FROM reviews r JOIN trips t ON t.id = r.trip_id WHERE r.status = ? ORDER BY r.id DESC LIMIT 300`).all(status) });
+      FROM reviews r JOIN trips t ON t.id = r.trip_id WHERE r.status = ? AND r.id < ? ORDER BY r.id DESC LIMIT 300`).all(status, beforeId(req)) });
   });
   admin.patch('/reviews/:id', (req, res) => {
     const id = idParam(req);
@@ -418,8 +447,8 @@ function createApp(db, cfg) {
 
   admin.get('/enquiries', (req, res) => {
     const status = ['new', 'handled'].includes(req.query.status) ? req.query.status : null;
-    const sql = `SELECT id, trip_id AS tripId, name, contact, message, status, created_at AS createdAt FROM enquiries ${status ? 'WHERE status = ?' : ''} ORDER BY id DESC LIMIT 300`;
-    res.json({ enquiries: status ? db.prepare(sql).all(status) : db.prepare(sql).all() });
+    const sql = `SELECT id, trip_id AS tripId, name, contact, message, status, created_at AS createdAt FROM enquiries WHERE id < ? ${status ? 'AND status = ?' : ''} ORDER BY id DESC LIMIT 300`;
+    res.json({ enquiries: status ? db.prepare(sql).all(beforeId(req), status) : db.prepare(sql).all(beforeId(req)) });
   });
   admin.patch('/enquiries/:id', (req, res) => {
     const id = idParam(req);
@@ -451,7 +480,10 @@ function createApp(db, cfg) {
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(self)',
       });
       if (cfg.production) res.set('Strict-Transport-Security', 'max-age=15552000');
-      if (/sw\.js$|index\.html$/.test(file)) res.set('Cache-Control', 'no-cache');
+      // File names are not fingerprinted, so HTML/CSS/JS revalidate every time (cheap 304s);
+      // photos, fonts and icons are cached for a week so a replaced photo still shows up within days.
+      if (/\.(html|js|css|webmanifest)$/.test(file)) res.set('Cache-Control', 'no-cache');
+      else if (/[\\/]assets[\\/](img|fonts|icons)[\\/]/.test(file)) res.set('Cache-Control', 'public, max-age=604800');
     } }));
   }
 

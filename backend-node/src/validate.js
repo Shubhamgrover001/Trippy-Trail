@@ -42,6 +42,15 @@ function email(value) {
   return v;
 }
 
+/** Enquiry contact: a phone number or an email address, nothing else. */
+function contact(value) {
+  const v = text(value, 'Phone or email', { min: 5, max: 120 });
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const isPhone = /^\+?[0-9][0-9 \-]{6,18}$/.test(v);
+  if (!isEmail && !isPhone) throw new ValidationError('Please give a phone number or an email address.');
+  return v;
+}
+
 function isoDate(value, label = 'Date') {
   const v = text(value, label, { min: 10, max: 10 });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(`${v}T00:00:00Z`)) || new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) !== v) {
@@ -50,4 +59,4 @@ function isoDate(value, label = 'Date') {
   return v;
 }
 
-module.exports = { ValidationError, text, integer, oneOf, phone, email, isoDate };
+module.exports = { ValidationError, text, integer, oneOf, phone, email, contact, isoDate };
