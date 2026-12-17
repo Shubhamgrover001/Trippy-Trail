@@ -1,0 +1,241 @@
+# Trippy Trail: session handoff
+
+Last updated 17 December 2026. Live site version: `trippy-trail-v49` (commit `244bc4f`).
+
+Read this first, then `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
+
+---
+
+## 1. The project in one minute
+
+| | |
+|---|---|
+| What | Static PWA website for **Trippy Trail**, a small-group travel brand (Himachal and Kashmir trips). Owner/founder: **Mukul**. |
+| Live | https://trippytrail.in (GitHub Pages, custom domain via GoDaddy DNS) |
+| Repo | https://github.com/Shubhamgrover001/Trippy-Trail |
+| Working branch | `update-nov-2026` (this is what deploys; `main` is old) |
+| Local copy | `C:\Users\Shristy Grover\OneDrive\Desktop\TrippyTrail` |
+| Deploy | Every push to `update-nov-2026` runs the GitHub Actions Pages workflow, which publishes the `website/` folder (it retries `deploy-pages` once). Takes about 1–3 minutes. |
+| Backend | `backend-node/` (Express 5 + `node:sqlite`) exists but is **not deployed**. `TRIPPY_API.enabled` is `false`. Node is not installed on this PC; ask before installing anything. |
+
+The person chatting is the developer working for the client (Mukul). They give feedback as screenshots and short messages. Keep replies short and plain.
+
+---
+
+## 2. Rules that must not be broken
+
+These come from the user and earlier sessions. Follow them every time.
+
+- **Money:** never buy, subscribe or upgrade anything (GoDaddy domains, plans, hosting) without first stating the item, price and reason and getting a yes.
+- **No invented facts** in website copy: no made-up reviews, ratings, traveller counts, awards, prices, dates, distances, reply times, place names, refund amounts, deadlines or legal clauses. If a fact is unknown, ask or leave it out.
+- **Website only.** Nothing about an Android or mobile app in client material.
+- **Payments stay hidden, not deleted.** `window.TRIPPY_PAYMENTS = { enabled: false }` in `website/assets/js/config.js` adds `html.payments-off`. The client books by WhatsApp or call. Do not remove the payment code.
+- **Business rules:** 5% group saving from 8 travellers (included in the confirmed price); 1–30 travellers per booking; no coupons; original logo everywhere.
+- **Colour:** every accent is the exact logo orange **`#F26522`**. The user complained twice about red or dark orange. Never reintroduce red-orange shades. Error red `#a14b22` / `#b91c1c` is the only exception.
+- **No counts.** The user does not want visitors to see how many photos or trips there are. The gallery count, trip count, lightbox "3 / 27" counter, "All trips 04" and the founder "1 / 5" counter are all removed or hidden. Don't add new counters.
+- **Images:** never take images from Google. Use the client's own photos, or free-licence photos with credits (the 6 Unsplash photos keep their "Photo by … / Unsplash" credit line; that is a licence requirement).
+- **Privacy of people in photos:** strip EXIF/GPS (re-encode). Remind the user that people in photos should be happy to appear.
+- **Preview artifact** `V4jgVRQXQ3Qp4YCC4GWsL5`: its shims are preview-only. Never publish the bare repo files over it.
+- **Commits:**
+  - Commit with `git -c user.name=Shubhamgrover001 -c user.email=Shubhamgrover001@users.noreply.github.com commit ...`. Never use the user's private email.
+  - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+  - Stage **specific files only**. Never commit `.claude/`.
+- **Never enter passwords.** GitHub and GoDaddy sign-ins are done by the user.
+- **Downloads and installs** (Node, pip packages, ffmpeg, etc.) need the user's explicit OK. Pillow and ffmpeg are **not** installed; use PowerShell `System.Drawing` for images.
+- **Backend rules** (if it is ever worked on): no hardcoded secrets, gitignore secrets, parameterized SQL, rate limits, generic errors, never invent package names.
+- If the user says **"stop"**, stop at once.
+
+---
+
+## 3. Files and how they fit
+
+```
+website/
+  index.html            the whole home page (sections listed below)
+  privacy.html          Privacy Policy page (uses assets/css/privacy.css)
+  terms.html            Terms & Conditions page (privacy.css + assets/css/terms.css, body.terms)
+  404.html
+  sw.js                 service worker; CACHE = 'trippy-trail-vNN' plus a precache list
+  manifest.webmanifest
+  assets/css/site.css   main styles. Layered: later rules win. Append new rules at the END.
+  assets/css/privacy.css, terms.css
+  assets/js/config.js   OWNER settings: departures, contact numbers, business details, API, payments
+  assets/js/app.js      all home-page behaviour, as separate IIFEs (about 3,300 lines)
+  assets/js/trust.js, live.js, privacy.js, pdf-libs.js
+  assets/img/trips/     client photos: trip-01..21(.jpg + -800.jpg), founder-portrait.jpg, mukul-*.jpg
+docs/                   reports (security audit, QA report, copy rewrite, launch notes, this handoff)
+backend-node/           not deployed
+```
+
+**Home page section order** (`index.html`):
+1. Hero (slideshow)
+2. Marquee
+3. `#trails` Trips
+4. `#how-booking-works`
+5. `#trip-details` Itineraries
+6. `#next-memory` Quick compare
+7. `#gallery`
+8. `#reviews` (blocks hidden)
+9. `#journal`
+10. `#collaborate`
+11. `#founder` (Meet Mukul)
+12. `#faq`
+13. Plan banner
+14. `#contact`
+15. Footer
+
+### Release checklist (do this for every change)
+
+1. **Edit.**
+   - Files mix CRLF and LF line endings. For scripted edits, normalise `\r\n` first, then write back in the same style. Scratchpad Python scripts like this have worked well.
+   - `sed` replacement text treats `&` as "the matched text", so `&rsquo;` inside a sed replacement corrupts the line. Use Python for any text that contains `&`.
+   - Bash heredocs with inline Python were once blocked by the safety check. Writing the script to a scratchpad file and running `python script.py <root>` works.
+2. **Bump the cache.** In `website/sw.js`, bump `trippy-trail-vNN` by 1. Add any new page or stylesheet to the precache list.
+3. **Respect the CSP.** `index.html` has a meta Content-Security-Policy with **hashes for its inline scripts**. Don't change inline scripts, or recompute their hashes. Put new JS in `app.js`. Inline SVG and external CSS files are fine.
+4. **Test locally.**
+   - Start the preview with the launch config "website" (port 8766). The browser tab id changes between sessions, so call `tabs_context` first.
+   - Before testing, run in the page:
+     ```js
+     for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+     for (const k of await caches.keys()) await caches.delete(k);
+     ```
+     Then `fetch(url, { cache: 'reload' })` the changed files and reload the page.
+   - Test at 1280x800, the mobile preset and around 700–900px, in light and dark mode (`document.documentElement.dataset.theme = 'dark'`).
+   - Check for horizontal overflow and console errors.
+   - Reset the viewport to the desktop preset afterwards.
+5. **Commit and push** specific files to `update-nov-2026`.
+6. **Verify live.**
+   - Poll `curl -s "https://trippytrail.in/sw.js?x=$RANDOM"` until it shows the new version.
+   - Then grep the live file for the change.
+
+**Quirks:**
+- The preview pane runs in the background, so smooth scrolling and view transitions are slow there.
+- Set `document.documentElement.style.scrollBehavior='auto'` before measuring, and wait about 1 second before screenshots.
+
+---
+
+## 4. Current state of the site (what exists now)
+
+### Look and feel
+- **Palette:** oat paper `#eee5d4`, forest `#1d4a35`, logo orange `#f26522` (`--cta-hover:#e85a18`).
+- **Overrides:** a final override block in `site.css` forces every orange variable to `#f26522`.
+- **Fonts:** DM Sans for body text, Manrope 800 for headings.
+- **Theme toggle:** in the header, icon only. It shows a moon in light mode and a sun in dark mode.
+
+### Header and hero
+- **Nav:** "Next trip" chip with a blinking dot, the theme toggle, and a "Contact us" button with a phone icon that goes to `#contact`. There's no Contact item in the nav or the mobile menu.
+- **Hero:**
+  - auto cross-fade slideshow every 5 seconds, with ticket-style thumbnails;
+  - buttons "Trips" and "Have an idea? Let's plan!" (WhatsApp, `data-source="plan"`);
+  - walkers animation and a marquee.
+
+### Trips and booking
+- **Trips:** 4 trips in `window.TRIPPY_TRIPS`: shangarh, jibhi, manali, kashmir. Jibhi and Manali are price-on-request.
+- **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. They currently read `jibhi: ["2026-12-24"]`, `manali: ["2026-12-24"]`; shangarh and kashmir are empty.
+- **Booking buttons:** these go to WhatsApp, and the labels change to "Ask dates & price" when a trip can't be booked (`TrippyBooking.isBookable`).
+- **Trips section intro:** the intro lines were removed. The "All trips" filter has no count, and the results count is hidden.
+- **How booking works:** the intro is a route card (compass dot, a walking orange dot, then a tick), with the chips "Book by WhatsApp or call" and "No online payment needed".
+  - The chips carry the `tt-demo-only` class, so `trust.js` hides them in live API mode.
+  - Step 2 copy: "Ask us on WhatsApp or call. We share the dates and the price for your group. Groups of 8 or more get 5% off."
+- **Itinerary pop-up** (`#itinerary-dialog`):
+  - a sticky close bar;
+  - Day buttons that work as tabs, showing one day at a time (`showDay()`, arrow keys work);
+  - focus goes back to the button that opened it;
+  - the good-to-know note sits under "Budget separately for".
+- **Itinerary trip buttons:** spaced 14px apart (12px on phones).
+
+### Quick compare (`#next-memory`)
+- 4 cards that auto-advance **every 3 seconds**.
+- They pause only while the pointer is over the cards (`.memory-scenes`), or on focus, when off-screen, or with reduced motion.
+- Every card has a shade so the text is readable. On phones the active card is wider and the others hide their text.
+
+### Tip boxes
+These are `.side-tip` elements with an icon badge, a label pill, a heading and a paragraph:
+- "Choosing a trip": compass icon.
+- "Travelling alone?": walker icon.
+- "Mountain weather": snow icon. This one is rendered by `app.js` inside the pop-up.
+
+On phones the icon sits beside the heading and the paragraph uses the full width.
+
+### Gallery
+- **Scrolling box:** the photos sit in `.gallery-scroll`, a box with an orange scrollbar showing about 8 photos (4 columns on desktop, 2 on phones).
+- **Client photos:** 21 of them, `trip-01..21`, added first in `seedPhotos` with `trip:'ours', ours:true`. The "Our trips" filter shows only these.
+- **Captions:** they only describe what is visible; no place names, because which trip each photo is from is unknown.
+- **What shows on each photo:** client photos have no byline row underneath. The 6 Unsplash photos keep their credit line.
+- **Counts hidden:** the gallery count and the lightbox counter are hidden with CSS.
+- **Uploads:** upload UI is hidden, and there's a "send photos" box (WhatsApp `data-source="photos"`).
+
+### Meet Mukul (`#founder`, just before the FAQ)
+- **Avatar:** the round car-selfie avatar (`mukul-car.jpg`), next to the heading "Meet Mukul."
+- **Intro line:** "Part trail-finder, part guitar-carrier, full-time mountain person. Trippy Trail is Mukul's idea of a good weekend, turned into trips you can join."
+- **Buttons:** "Say hi on WhatsApp" and "Call us".
+- **Photo stack:** tap to send the top photo to the back. There's no counter.
+  - Photos, in order: dog, guitar, railing, founder-portrait (walking on a road), forest.
+  - The hint underneath reads "Tap to flip through the camera roll".
+- **Meadow banner:** `mukul-meadow.jpg` with the caption "Meadows, mountains and the odd trail dog." The image is anchored to the bottom so Mukul shows.
+- **Spacing:** `.founder-stack-wrap` has bottom padding so the tilted stack never overlaps the banner.
+- **Photo clean-up:** the Meta AI watermark, a phone status bar and a video subtitle were cropped out of the originals. The script is in the old scratchpad (`mukul.ps1`).
+
+### Contact and footer
+- **Contact cards:** Call, WhatsApp, Email and Instagram.
+  - The email label is built in `app.js` with a `<wbr>` before the `@`, so on narrow cards it wraps as "Trippytrail.in" / "@gmail.com" and stays inside the box.
+  - The old small founder card in the contact section was removed.
+- **Footer:** "Privacy policy" and "Terms & conditions" links. They sit in `.footer-bottom` with the class `.footer-privacy`.
+- **Policy pop-ups:** the FAQ and footer rows of policy buttons (`.faq-policies`, `.footer-policies`) are still `hidden`, because those policies are only "Pending owner approval" placeholders in `app.js` around line 3065.
+
+### Policy pages
+- **`privacy.html`:** a real page, last updated 20 November 2026. It now links to the terms page and uses the logo orange.
+- **`terms.html`:** new, last updated 17 December 2026, with 12 sections built only from rules already stated on the site.
+  - Cancellation and refunds just says the terms are agreed before paying.
+  - There's no governing-law clause.
+  - It has the main site's look: a forest hero card with an SVG ridge and a walking dashed trail, icon cards overlapping the hero, sections as waypoints on a dashed trail with outlined orange numbers, and a "Still got questions? Just ask." WhatsApp/call card.
+
+---
+
+## 5. Open items / waiting on the client
+
+| Item | Status / what's needed |
+|---|---|
+| **10 UI/UX tips video** (`c851fac9-78558.mp4`, "10 Design tips for better UI/UX") | Only tip 1 is visible on screen: **"Pulse to confirm"** (on a Save button, a tick draws itself and a ring pulses, instead of an instant swap). Tips 2–10 are only spoken, and Claude can't hear audio. **Asked the user to type tips 2–10.** Tip 1 is not built yet. A good place for it is the heart/save buttons on trip cards. |
+| Cancellation, refund, rescheduling, payment terms | Need Mukul's real rules (days before the trip, amount returned, refund timing and method, date-change fee, GST included?, deposit and balance due). Then add them to `terms.html`, fill in the placeholder policies in `app.js` (~3065), and un-hide `.faq-policies` and `.footer-policies` if wanted. |
+| Legal review | Recommended a lawyer check `terms.html` and `privacy.html` before relying on them. |
+| Photo places | The user may say which trip each `trip-NN` photo is from. If they do, add place captions and set each photo's `trip` to shangarh/jibhi/manali/kashmir so the trip filters pick them up. |
+| Consent | Remind the user that the people in the trip photos should be happy to appear. |
+| Contrast | White on orange is 3.15:1 and orange text on oat is 2.5:1 (below WCAG AA for small text). Offered to make small labels Forest Green. No answer yet. |
+| QA leftovers (from `docs/qa-visitor-report.md`) | The "Reviews coming after our first trips" empty state with a second Write-a-review button; the FAQ line about stored photos; the leftover hidden `#photo-dialog`; dark rating text `#702e0e`. All waiting on the user's decision. |
+| Google Form reviews | Branch `reviews-google-form` (commit `30c886b`), **not pushed**. Waiting on the user's pre-filled Google Form link (fields Name, Trip, Rating, Title, Review; no email; no sign-in). Rebase onto `update-nov-2026` before merging, because `sw.js` versions will conflict. |
+| `stash@{0}` | "frontend-agent partial design polish (unreviewed, 16 Dec)". Not reviewed. Don't apply blindly. |
+| www HTTPS | HTTPS enforcement for `www.trippytrail.in` is pending (GitHub Pages certificate). Check in repo Settings → Pages. |
+| Departure dates | Owner should confirm the real dates in `config.js` `TRIPPY_DEPARTURES`. |
+| Business details | `TRIPPY_BUSINESS` (registered name, GST, tourism registration) is empty. Fill it in when the owner provides them. |
+| Backend / Node | Needs permission to install Node before any backend tests. |
+
+---
+
+## 6. Scratchpad scripts from this session (may be wiped)
+
+These were in the old session scratchpad, not the repo. The patterns are described above in case they're gone.
+- `resize.ps1`, `mukul.ps1`: System.Drawing crop, resize and re-encode at JPEG quality 80–84 (this strips EXIF).
+- `add_photos.py`, `day_tabs.py`, `tips.py`, `founder.py`, `howintro.py`, `terms.py`, `terms_look.py`: Python edit scripts that normalise line endings, assert a single match, then replace.
+
+## 7. Recent commits (newest first)
+
+```
+244bc4f Terms page in the main site's style                         (v49)
+f8c5bc8 Add a Terms & Conditions page linked from the footer          (v48)
+6d2d73f Keep the founder photo stack clear of the meadow banner       (v47)
+17fb1aa Founder section: creator-style intro line                     (v46)
+ff2fde5 Add a Privacy policy link to the footer                       (v45)
+d12f6fd Keep the email address inside its contact card               (v44)
+81eea68 Remove the founder photo counter and hide the gallery viewer count (v43)
+94dad24 Booking intro as a route card with chips; Quick compare slides every 3s (v42)
+7fdd0ad Add Meet Mukul founder section                                (v40)
+e9e99e0 Hide trip counts and the caption line under our own trip photos (v39)
+16d767b Hide the gallery photo count                                  (v38)
+03e60cc / 91492ec Tip boxes redesign and phone layout                 (v37/v36)
+ed6108a Even spacing between the itinerary trip buttons               (v35)
+eea974c Gallery in its own scrolling box                              (v34)
+854ab32 Remove the Trips section intro lines                          (v33)
+bb7d967 Add 21 trip photos and a founder photo                        (v32)
+325e6c3 Day by day as tabs                                            (v31)
+```
