@@ -2446,3 +2446,9 @@ html[data-theme="dark"]{--orange:#f26522;--display-orange:#f26522;--orange-text:
 @media(max-width:700px){.memory-card:not(.is-active) .memory-card-copy{opacity:0}.memory-card .memory-card-copy{transition:opacity .3s}}
 .itinerary-dialog .trip-day-list>li{scroll-margin-top:78px}
 @media(max-width:700px){.memory-scenes .memory-card{flex:1 1 0;min-width:0}.memory-scenes .memory-card.is-active{flex:2.6 1 0}}
+/* Day by day as tabs: one day shows at a time under the Day buttons. */
+.itinerary-dialog .trip-day-list>li[hidden]{display:none}
+.itinerary-dialog .trip-itinerary-day summary{cursor:default}
+.itinerary-dialog .trip-day-expand{display:none}
+.trip-day-jump button.is-active{background:var(--forest);color:var(--paper)}
+@media(max-width:700px){.trip-day-jump{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.trip-day-jump button{padding:8px 0;font-size:11.5px;white-space:nowrap}}

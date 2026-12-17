@@ -882,9 +882,21 @@
   // Trip details open in a pop-up. The close button sits top right; Esc and a click outside also close it.
   const itineraryDialog = $('#itinerary-dialog');
   let itineraryOpener = null;
+  function showDay(index) {
+    $$('[data-day-jump]', itineraryDialog).forEach((button, i) => {
+      button.classList.toggle('is-active', i === index);
+      button.setAttribute('aria-pressed', String(i === index));
+    });
+    $$('.trip-day-list > li', itineraryDialog).forEach((item, i) => {
+      item.hidden = i !== index;
+      const details = $('details', item);
+      if (details) details.open = true;
+    });
+  }
   function openItinerary(key, opener) {
     if (!Object.hasOwn(catalog, key) || !itineraryDialog) return;
     renderDetails(key);
+    showDay(0);
     itineraryOpener = opener || document.activeElement;
     if (!itineraryDialog.open) itineraryDialog.showModal();
     itineraryDialog.scrollTop = 0;
@@ -894,20 +906,20 @@
     $('.itinerary-close', itineraryDialog).addEventListener('click', () => itineraryDialog.close());
     itineraryDialog.addEventListener('click', event => { if (event.target === itineraryDialog) itineraryDialog.close(); });
     itineraryDialog.addEventListener('close', () => { if (itineraryOpener?.isConnected) itineraryOpener.focus({ preventScroll: true }); });
-    // "Day 1 … Day 5" buttons: open that day and scroll to it.
+    // "Day 1 … Day 5" buttons work like tabs: only the chosen day's details show under them.
     itineraryDialog.addEventListener('click', event => {
       const jump = event.target.closest('[data-day-jump]');
-      if (!jump) return;
-      const item = $$('.trip-day-list > li', itineraryDialog)[Number(jump.dataset.dayJump)];
-      if (!item) return;
-      const details = $('details', item);
-      if (details) details.open = true;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Scroll the pop-up itself so the day sits just under the close bar.
-      const barHeight = $('.itinerary-bar', itineraryDialog)?.offsetHeight || 0;
-      const top = itineraryDialog.scrollTop + item.getBoundingClientRect().top - itineraryDialog.getBoundingClientRect().top - barHeight - 10;
-      itineraryDialog.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-      $('summary', item)?.focus({ preventScroll: true });
+      if (jump) { showDay(Number(jump.dataset.dayJump)); return; }
+      // The shown day stays open; its heading is not a collapse toggle here.
+      if (event.target.closest('.trip-day-list summary')) event.preventDefault();
+    });
+    itineraryDialog.addEventListener('keydown', event => {
+      const jump = event.target.closest('[data-day-jump]');
+      if (!jump || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+      const all = $$('[data-day-jump]', itineraryDialog);
+      const next = (all.indexOf(jump) + (event.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length;
+      showDay(next);
+      all[next].focus();
     });
   }
 
