@@ -2458,3 +2458,13 @@ html[data-theme="dark"]{--orange:#f26522;--display-orange:#f26522;--orange-text:
 .founder-card img{width:120px;height:160px;object-fit:cover;object-position:center top;border-radius:14px;flex:none}
 .founder-card small{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--forest);margin-bottom:4px}
 .founder-card strong{font-size:18px;line-height:1.25;color:var(--forest)}
+/* Gallery sits in its own scrolling box: about 8-9 photos show at a time. */
+.gallery-scroll{max-height:clamp(520px,calc(100vh - 170px),900px);overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 4px 2px;border-radius:18px;scrollbar-width:thin;scrollbar-color:#f26522 #e2d6bf}
+.gallery-scroll:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.gallery-scroll::-webkit-scrollbar{width:10px}
+.gallery-scroll::-webkit-scrollbar-track{background:#e2d6bf;border-radius:10px}
+.gallery-scroll::-webkit-scrollbar-thumb{background:#f26522;border-radius:10px}
+@media(min-width:1101px){.gallery-scroll .gallery-grid{columns:4;column-gap:16px}}
+@media(max-width:700px){.gallery-scroll{max-height:72vh;padding-right:6px}.gallery-scroll .gallery-grid{columns:2;column-gap:10px}.gallery-scroll .gallery-photo-caption strong{font-size:13px}}
+html[data-theme="dark"] .gallery-scroll{scrollbar-color:#f26522 #1c3a2b}
+html[data-theme="dark"] .gallery-scroll::-webkit-scrollbar-track{background:#1c3a2b}
