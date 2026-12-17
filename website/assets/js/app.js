@@ -2945,10 +2945,10 @@
   function scheduleSlide() {
     clearTimeout(slideTimer);
     if (reducedMotion.matches || held || !visible || document.hidden) return;
-    slideTimer = setTimeout(() => { selectMoment(order[(order.indexOf(selected) + 1) % order.length]); scheduleSlide(); }, 4000);
+    slideTimer = setTimeout(() => { selectMoment(order[(order.indexOf(selected) + 1) % order.length]); scheduleSlide(); }, 3000);
   }
-  section.addEventListener('pointerenter', () => { held = true; scheduleSlide(); });
-  section.addEventListener('pointerleave', () => { held = false; scheduleSlide(); });
+  (section.querySelector('.memory-scenes') || section).addEventListener('pointerenter', () => { held = true; scheduleSlide(); });
+  (section.querySelector('.memory-scenes') || section).addEventListener('pointerleave', () => { held = false; scheduleSlide(); });
   section.addEventListener('focusin', () => { held = true; scheduleSlide(); });
   section.addEventListener('focusout', () => { held = false; scheduleSlide(); });
   document.addEventListener('visibilitychange', scheduleSlide);
