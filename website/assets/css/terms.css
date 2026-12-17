@@ -1,0 +1,63 @@
+/* Terms page: the main site's look (oat paper, forest green, logo orange) on top of privacy.css. */
+body.terms{--paper:#eee5d4;--card:#fbf6ec;--ink:#1d4a35;--muted:#4d5f55;--line:#dccdb2;--soft:#e4d8c2;--orange:#f26522;--lime:#fbd9c4;background:var(--paper)}
+html[data-theme=dark] body.terms{--paper:#0d2017;--card:#17352a;--ink:#eee5d4;--muted:#b8c2b6;--line:#2c5240;--soft:#1c3a2b;--lime:#f2652240}
+body.terms .bar{background:color-mix(in srgb,var(--paper) 86%,transparent)}
+
+/* Hero: a forest-green card with a walking trail and mountains, like the site's contact strip. */
+body.terms .hero{padding:24px 0 10px;overflow:visible}
+body.terms .hero::before{display:none}
+body.terms .hero>.wrap:first-child{position:relative;overflow:hidden;padding:clamp(34px,6vw,70px) clamp(22px,5vw,60px) clamp(130px,16vw,180px);border-radius:32px;background:radial-gradient(circle at 88% 12%,#f2652247,transparent 38%),linear-gradient(160deg,#1d4a35 0%,#143826 100%);color:#eee5d4;box-shadow:0 30px 60px #1d4a3533}
+body.terms .hero .eyebrow{color:#f9b48f}
+body.terms .hero h1{color:#eee5d4}
+body.terms .hero .lead{color:#d9d2c0}
+body.terms .hero .meta span{background:#ffffff14;color:#eee5d4;border:1px solid #ffffff1f}
+body.terms .hero .meta button{border-color:#eee5d4;color:#eee5d4}
+body.terms .hero .meta button:hover{background:#eee5d4;color:#1d4a35}
+.terms-ridge{position:absolute;left:0;right:0;bottom:0;height:clamp(90px,12vw,140px);pointer-events:none}
+.terms-ridge svg{width:100%;height:100%;display:block}
+.terms-trail{stroke-dasharray:6 9;animation:terms-walk 14s linear infinite}
+@keyframes terms-walk{to{stroke-dashoffset:-300}}
+.terms-sun{animation:terms-glow 4s ease-in-out infinite alternate}
+@keyframes terms-glow{to{opacity:.65;transform:translateY(4px)}}
+
+/* At-a-glance cards: tilted orange icon badges, like the tip boxes on the home page. */
+body.terms .glance{position:relative;z-index:2;margin:-70px clamp(10px,3vw,30px) 0}
+body.terms .glance li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:18px;border-radius:20px;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--card) 70%,#fbe1c9));border-color:var(--line);box-shadow:0 14px 30px #1d4a3517}
+body.terms .glance li:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 20px 40px #1d4a3526}
+body.terms .glance .g-icon{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--orange);color:#fff;transform:rotate(-5deg);box-shadow:0 8px 16px #f2652240}
+body.terms .glance li:nth-child(even) .g-icon{transform:rotate(5deg);background:#1d4a35;color:#eee5d4;box-shadow:0 8px 16px #1d4a3540}
+body.terms .glance .g-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.terms .glance b{color:var(--ink)}
+html[data-theme=dark] body.terms .glance li:nth-child(even) .g-icon{background:#eee5d4;color:#1d4a35}
+
+/* Sections as waypoints along a dashed trail. */
+body.terms .layout{padding-top:44px}
+body.terms .doc{position:relative;padding-left:34px}
+body.terms .doc::before{content:"";position:absolute;left:10px;top:20px;bottom:120px;border-left:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+body.terms .p-section{border-radius:24px;background:var(--card);border-color:var(--line);box-shadow:0 10px 24px #1d4a350d}
+body.terms .p-section::before{content:"";position:absolute;left:-31px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--orange);box-shadow:0 0 0 4px var(--paper)}
+body.terms .p-section.in::before{background:var(--orange)}
+body.terms .p-num{color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--orange) 55%,transparent);font-size:58px;top:10px}
+body.terms .p-section h2{color:var(--ink)}
+body.terms .p-section p{color:color-mix(in srgb,var(--ink) 82%,var(--muted))}
+body.terms .p-section a{color:var(--orange)}
+body.terms #weather{background:linear-gradient(135deg,var(--card) 55%,color-mix(in srgb,var(--card) 60%,#cfe0d6))}
+body.terms #group{background:linear-gradient(135deg,var(--card) 55%,color-mix(in srgb,var(--card) 65%,#fbd9c4))}
+body.terms .toc a.on{background:var(--card);color:var(--ink);border-left-color:var(--orange)}
+
+/* Closing card: talk to us. */
+.terms-cta{display:grid;gap:14px;justify-items:start;margin-top:26px;padding:clamp(24px,4vw,36px);border-radius:26px;background:radial-gradient(circle at 90% 10%,#f2652240,transparent 45%),#1d4a35;color:#eee5d4}
+.terms-cta h2{margin:0;font:800 clamp(26px,3.4vw,36px)/1.05 var(--head);letter-spacing:-.045em;color:#eee5d4}
+.terms-cta h2 span{color:#f9b48f}
+.terms-cta p{margin:0;color:#d9d2c0}
+.terms-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.terms-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s}
+.terms-cta a:hover{transform:translateY(-3px)}
+.terms-cta .cta-main{background:var(--orange);color:#fff}
+.terms-cta .cta-alt{border:1.5px solid #eee5d4;color:#eee5d4}
+body.terms .end{margin-top:22px}
+
+@media(max-width:860px){body.terms .doc{padding-left:26px}body.terms .doc::before{left:6px}body.terms .p-section::before{left:-27px}body.terms .glance{margin:-60px 8px 0}}
+@media(max-width:560px){body.terms .hero>.wrap:first-child{border-radius:24px}body.terms .glance{grid-template-columns:1fr}body.terms .p-num{font-size:44px}}
+@media print{body.terms .hero>.wrap:first-child{background:none;color:#000;box-shadow:none;padding:0}body.terms .hero h1,body.terms .hero .lead{color:#000}.terms-ridge,.terms-cta,body.terms .doc::before,body.terms .p-section::before{display:none}body.terms .glance{margin:20px 0 0}}
+@media(prefers-reduced-motion:reduce){.terms-trail,.terms-sun{animation:none}}
