@@ -3316,12 +3316,30 @@ function nextBatch() {
     });
     if (counter) counter.textContent = String(top + 1);
   };
-  stack.addEventListener('click', () => {
+  const next = () => {
     const leaving = cards[top];
     leaving.classList.add('is-leaving');
     window.setTimeout(() => leaving.classList.remove('is-leaving'), 420);
     top = (top + 1) % cards.length;
     layout();
-  });
+  };
+  /* Auto-flip every 3 seconds. Pauses while hovered or focused, off-screen,
+     in a hidden tab, or when the visitor prefers reduced motion. */
+  const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let hovered = false, focused = false, onScreen = true, timer = 0;
+  const canRun = () => cards.length > 1 && !hovered && !focused && onScreen && !document.hidden && !(reduce && reduce.matches);
+  const stop = () => { window.clearInterval(timer); timer = 0; };
+  const sync = () => { stop(); if (canRun()) timer = window.setInterval(next, 3000); };
+  stack.addEventListener('click', () => { next(); sync(); });
+  stack.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
+  stack.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  stack.addEventListener('focusin', () => { focused = true; sync(); });
+  stack.addEventListener('focusout', () => { focused = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }, { threshold: 0.3 }).observe(stack);
+  }
   layout();
+  sync();
 })();
