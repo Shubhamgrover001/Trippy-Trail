@@ -2468,3 +2468,7 @@ html[data-theme="dark"]{--orange:#f26522;--display-orange:#f26522;--orange-text:
 @media(max-width:700px){.gallery-scroll{max-height:72vh;padding-right:6px}.gallery-scroll .gallery-grid{columns:2;column-gap:10px}.gallery-scroll .gallery-photo-caption strong{font-size:13px}}
 html[data-theme="dark"] .gallery-scroll{scrollbar-color:#f26522 #1c3a2b}
 html[data-theme="dark"] .gallery-scroll::-webkit-scrollbar-track{background:#1c3a2b}
+/* Itinerary trip buttons: even spacing so the cards and their focus ring never touch. */
+.trip-detail-tabs{gap:14px}
+.trip-detail-tabs button:focus-visible{outline-offset:3px}
+@media(max-width:700px){.trip-detail-tabs{gap:12px}}
