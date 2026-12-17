@@ -1,8 +1,8 @@
 # Trippy Trail: session handoff
 
-Last updated 17 December 2026. Live site version: `trippy-trail-v49` (commit `244bc4f`).
+Last updated 17 December 2026. Live site version: `trippy-trail-v58` (commit `d53f5ec`).
 
-Read this first, then `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
+Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
 ---
 
@@ -57,13 +57,15 @@ website/
   404.html
   sw.js                 service worker; CACHE = 'trippy-trail-vNN' plus a precache list
   manifest.webmanifest
-  assets/css/site.css   main styles. Layered: later rules win. Append new rules at the END.
+  assets/css/site.css   main styles (~14,800 lines, pretty-printed). Header has a table of contents and
+                        14 PART dividers. Layered: later rules win. Append new rules at the END.
   assets/css/privacy.css, terms.css
   assets/js/config.js   OWNER settings: departures, contact numbers, business details, API, payments
-  assets/js/app.js      all home-page behaviour, as separate IIFEs (about 3,300 lines)
+  assets/js/app.js      all home-page behaviour, as separate labelled IIFEs (about 3,450 lines).
+                        The file header has a module index.
   assets/js/trust.js, live.js, privacy.js, pdf-libs.js
   assets/img/trips/     client photos: trip-01..21(.jpg + -800.jpg), founder-portrait.jpg, mukul-*.jpg
-docs/                   reports (security audit, QA report, copy rewrite, launch notes, this handoff)
+docs/                   DEVELOPER-GUIDE.md, reports (security audit, QA, copy rewrite, launch notes), this handoff
 backend-node/           not deployed
 ```
 
@@ -120,6 +122,7 @@ backend-node/           not deployed
 - **Palette:** oat paper `#eee5d4`, forest `#1d4a35`, logo orange `#f26522` (`--cta-hover:#e85a18`).
 - **Overrides:** a final override block in `site.css` forces every orange variable to `#f26522`.
 - **Fonts:** DM Sans for body text, Manrope 800 for headings.
+- **Contrast (v50):** text on orange buttons uses dark ink `--cta-ink:#0d2017` (5.4:1). In light mode, small orange labels (`.trip-day-number`, `.founder-hint`, how-steps numbers, journal quote) use forest or dark ink. A scan found no small text below 4.5:1.
 - **Theme toggle:** in the header, icon only. It shows a moon in light mode and a sun in dark mode.
 
 ### Header and hero
@@ -127,11 +130,15 @@ backend-node/           not deployed
 - **Hero:**
   - auto cross-fade slideshow every 5 seconds, with ticket-style thumbnails;
   - buttons "Trips" and "Have an idea? Let's plan!" (WhatsApp, `data-source="plan"`);
-  - walkers animation and a marquee.
+  - walkers animation and a marquee;
+  - **Next departure chip** (`#next-batch-chip`, v57): shows each upcoming departure in turn (one trip + date), a new one every **4 seconds**, with a short fade. Built by `upcomingDepartures()` in `app.js`. The route ("Delhi to Delhi", "Aut bus stand to Aut bus stand") comes from each trip's `start`/`end`. It pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. The WhatsApp message names the departure on screen. The header "Next trip" pill always shows the earliest date.
+  - Past dates drop off by themselves: only dates **after today (India time)** are shown anywhere. When none are left, the chip and pill are removed. Old dates can stay in `config.js`.
 
 ### Trips and booking
 - **Trips:** 4 trips in `window.TRIPPY_TRIPS`: shangarh, jibhi, manali, kashmir. Jibhi and Manali are price-on-request.
-- **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. They currently read `jibhi: ["2026-12-24"]`, `manali: ["2026-12-24"]`; shangarh and kashmir are empty.
+- **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. Currently: jibhi 18 and 24 Dec, manali 24 Dec, kashmir 24 and 30 Dec; shangarh empty.
+  - `TRIPPY_DEPARTURE_ENDS` (v58) sets a batch's last day when it differs from the trip length. Kashmir uses it: 24–31 Dec and 30 Dec – 7 Jan (from the Instagram post).
+  - Date labels use `window.TRIPPY_BATCH_RANGE(date, days, tripId)`. The itinerary trip buttons now read their dates from config (`data-next-batch`).
 - **Booking buttons:** these go to WhatsApp, and the labels change to "Ask dates & price" when a trip can't be booked (`TrippyBooking.isBookable`).
 - **Trips section intro:** the intro lines were removed. The "All trips" filter has no count, and the results count is hidden.
 - **How booking works:** the intro is a route card (compass dot, a walking orange dot, then a tick), with the chips "Book by WhatsApp or call" and "No online payment needed".
@@ -145,9 +152,9 @@ backend-node/           not deployed
 - **Itinerary trip buttons:** spaced 14px apart (12px on phones).
 
 ### Quick compare (`#next-memory`)
-- 4 cards that auto-advance **every 3 seconds**.
-- They pause only while the pointer is over the cards (`.memory-scenes`), or on focus, when off-screen, or with reduced motion.
-- Every card has a shade so the text is readable. On phones the active card is wider and the others hide their text.
+- **Stacked card deck** (v54): the 4 cards sit on top of each other like a hand of cards (`--depth` set per card in `selectMoment`), 270px wide (240px on phones).
+- The top card deals to the back **every 4 seconds**. Clicking the top card advances; clicking a back card brings it to the top.
+- Pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. Back cards hide their text.
 
 ### Tip boxes
 These are `.side-tip` elements with an icon badge, a label pill, a heading and a paragraph:
@@ -169,7 +176,7 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 - **Avatar:** the round car-selfie avatar (`mukul-car.jpg`), next to the heading "Meet Mukul."
 - **Intro line:** "Part trail-finder, part guitar-carrier, full-time mountain person. Trippy Trail is Mukul's idea of a good weekend, turned into trips you can join."
 - **Buttons:** "Say hi on WhatsApp" and "Call us".
-- **Photo stack:** tap to send the top photo to the back. There's no counter.
+- **Photo stack:** flips on its own **every 3 seconds** (v53), and a tap sends the top photo to the back. Pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. There's no counter.
   - Photos, in order: dog, guitar, railing, founder-portrait (walking on a road), forest.
   - The hint underneath reads "Tap to flip through the camera roll".
 - **Meadow banner:** `mukul-meadow.jpg` with the caption "Meadows, mountains and the odd trail dog." The image is anchored to the bottom so Mukul shows.
@@ -184,7 +191,9 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 - **Policy pop-ups:** the FAQ and footer rows of policy buttons (`.faq-policies`, `.footer-policies`) are still `hidden`, because those policies are only "Pending owner approval" placeholders in `app.js` around line 3065.
 
 ### Policy pages
-- **`privacy.html`:** a real page, last updated 20 November 2026. It now links to the terms page and uses the logo orange.
+- **`privacy.html`:** last updated **17 December 2026**. Uses `terms.css` too (`body class="terms privacy-page"`), so it matches the terms page: hero ridge, glance cards (Minimal data, No selling, No card details, Your choice) and a "Questions about your data? Just ask." card.
+  - **DPDP check (17 Dec, v56):** checked against the DPDP Act 2023 + DPDP Rules 2025 (most duties enforceable from **13 May 2027**) and the IT (SPDI) Rules 2011. Added: complaint route to the Data Protection Board of India, withdraw consent by WhatsApp/call/email, breach notice line, the offline copy kept on the device, Unsplash in linked services. Removed the paused-animations line (that button is gone).
+  - Still needed from Mukul: a named **Grievance Officer** (name + designation) and OK to promise a reply **within 30 days**. Later: registered business name, GST number, an exact retention period for enquiries.
 - **`terms.html`:** new, last updated 17 December 2026, with 12 sections built only from rules already stated on the site.
   - Cancellation and refunds just says the terms are agreed before paying.
   - There's no governing-law clause.
@@ -199,14 +208,16 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 | **10 UI/UX tips video** (`c851fac9-78558.mp4`, "10 Design tips for better UI/UX") | Only tip 1 is visible on screen: **"Pulse to confirm"** (on a Save button, a tick draws itself and a ring pulses, instead of an instant swap). Tips 2–10 are only spoken, and Claude can't hear audio. **Asked the user to type tips 2–10.** Tip 1 is not built yet. A good place for it is the heart/save buttons on trip cards. |
 | Cancellation, refund, rescheduling, payment terms | Need Mukul's real rules (days before the trip, amount returned, refund timing and method, date-change fee, GST included?, deposit and balance due). Then add them to `terms.html`, fill in the placeholder policies in `app.js` (~3065), and un-hide `.faq-policies` and `.footer-policies` if wanted. |
 | Legal review | Recommended a lawyer check `terms.html` and `privacy.html` before relying on them. |
+| Privacy policy | Need from Mukul: Grievance Officer name + designation, and OK for a 30-day reply promise. Then add both to `privacy.html` sections 9 and 13. |
 | Photo places | The user may say which trip each `trip-NN` photo is from. If they do, add place captions and set each photo's `trip` to shangarh/jibhi/manali/kashmir so the trip filters pick them up. |
 | Consent | Remind the user that the people in the trip photos should be happy to appear. |
-| Contrast | White on orange is 3.15:1 and orange text on oat is 2.5:1 (below WCAG AA for small text). Offered to make small labels Forest Green. No answer yet. |
 | QA leftovers (from `docs/qa-visitor-report.md`) | The "Reviews coming after our first trips" empty state with a second Write-a-review button; the FAQ line about stored photos; the leftover hidden `#photo-dialog`; dark rating text `#702e0e`. All waiting on the user's decision. |
 | Google Form reviews | Branch `reviews-google-form` (commit `30c886b`), **not pushed**. Waiting on the user's pre-filled Google Form link (fields Name, Trip, Rating, Title, Review; no email; no sign-in). Rebase onto `update-nov-2026` before merging, because `sw.js` versions will conflict. |
 | `stash@{0}` | "frontend-agent partial design polish (unreviewed, 16 Dec)". Not reviewed. Don't apply blindly. |
 | www HTTPS | HTTPS enforcement for `www.trippytrail.in` is pending (GitHub Pages certificate). Check in repo Settings → Pages. |
-| Departure dates | Owner should confirm the real dates in `config.js` `TRIPPY_DEPARTURES`. |
+| Departure dates | Owner should keep `config.js` `TRIPPY_DEPARTURES` current. Past dates are ignored automatically. |
+| Past trips section | Idea only, user said "not now". If built, list only trips Mukul confirms actually ran (a planned date is not proof). |
+| Hosting | Repo is **public**; GitHub Pages is free for it (site ~11 MB of 1 GB). Making the repo private needs GitHub Pro (~US$4/month), or split the repo, or move to Cloudflare Pages / Netlify. If online payments are ever switched on, move off GitHub Pages (its terms bar sites mainly for commercial transactions). No decision yet. |
 | Business details | `TRIPPY_BUSINESS` (registered name, GST, tourism registration) is empty. Fill it in when the owner provides them. |
 | Backend / Node | Needs permission to install Node before any backend tests. |
 
@@ -217,10 +228,21 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 These were in the old session scratchpad, not the repo. The patterns are described above in case they're gone.
 - `resize.ps1`, `mukul.ps1`: System.Drawing crop, resize and re-encode at JPEG quality 80–84 (this strips EXIF).
 - `add_photos.py`, `day_tabs.py`, `tips.py`, `founder.py`, `howintro.py`, `terms.py`, `terms_look.py`: Python edit scripts that normalise line endings, assert a single match, then replace.
+- 17 Dec session: `csstool.py` (finds dead selectors and overridden declarations in site.css, then pretty-prints), `css_parts.py` (adds the PART dividers), `snap.js` (computed-style snapshot/A-B compare used to prove the cleanup changed nothing visible).
 
 ## 7. Recent commits (newest first)
 
 ```
+d53f5ec Add Dec-Jan departures; Kashmir end dates via TRIPPY_DEPARTURE_ENDS (v58)
+f424b43 Next departure chip cycles through every upcoming departure  (v57)
+ca0449e Privacy policy: DPDP fixes                                    (v56)
+32b066e Code cleanup: remove unused CSS and JS, organise and document (v55)
+462ab0e Quick compare as a stacked card deck, dealing every 4 seconds (v54)
+63142c0 Founder photo stack flips on its own every 3 seconds          (v53)
+e9fdada Tighten the gap between Trips and How booking works           (v52)
+1bd5e12 Privacy page in the main site's style                         (v51)
+b7c082c Fix text contrast on orange buttons and small orange labels   (v50)
+9fc0748 Add session handoff notes
 244bc4f Terms page in the main site's style                         (v49)
 f8c5bc8 Add a Terms & Conditions page linked from the footer          (v48)
 6d2d73f Keep the founder photo stack clear of the meadow banner       (v47)
