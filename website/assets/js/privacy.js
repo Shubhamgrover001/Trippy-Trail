@@ -1,3 +1,4 @@
+/* Policy pages (privacy.html, terms.html): reading progress bar, theme toggle, print button and copy toast. */
 (() => {
   const root = document.documentElement;
   const bar = document.querySelector('.progress');

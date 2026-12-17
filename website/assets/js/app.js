@@ -1,3 +1,29 @@
+/*
+ * Trippy Trail: home page behaviour (index.html)
+ * ------------------------------------------------
+ * Plain JavaScript, no build step. Each feature is a self-contained IIFE (an "(() => { ... })();" block)
+ * that finds its own section and returns early if the section is not on the page.
+ *
+ * MODULES (in file order)
+ *   - Trip catalogue (window.TRIPPY_TRIPS): trips, day-by-day plans, packages and prices
+ *   - Home page core: mobile menu, filters, saved trips, dialogs, toasts
+ *   - PDF export (loads assets/js/pdf-libs.js only when a visitor downloads an itinerary)
+ *   - Itineraries and booking (payments switched off by config.js, code kept)
+ *   - Gallery (uploader hidden on the live site)
+ *   - Reviews (section hidden on the live site, kept for the planned Google Form)
+ *   - Hero slideshow, reveals and scroll effects
+ *   - Walking group illustration
+ *   - Theme (light / dark / system)
+ *   - Quick compare card deck (#next-memory)
+ *   - Sky: sun, meteors and day/night light
+ *   - Policy pop-ups, contact links, collaborate photo, next-departure chip
+ *   - Pointer light and theme reveal, floating chat button, Meet Mukul photo stack
+ *
+ * SETTINGS live in assets/js/config.js (contact numbers, departures, payments and API switches).
+ * Do not add inline <script> to index.html: its Content-Security-Policy only allows the hashed inline scripts.
+ * After any change, bump CACHE in sw.js so visitors get the new file.
+ */
+
 /* Illustrative packages for the demo. Replace with operator-approved rates before taking bookings. */
 (() => {
   'use strict';
@@ -124,6 +150,7 @@
   };
 })();
 
+/* Home page core: mobile menu, trip filters, saved trips, trip/plan dialogs and toasts. */
 (() => {
   'use strict';
 
@@ -808,6 +835,8 @@
   window.TrippyEstimatePDF = Object.freeze({ create });
 })();
 
+/* Itineraries and booking: day-by-day pop-up, departures from config.js, price estimate and the booking dialog
+   (online payment is switched off in config.js; the code is kept for later). */
 (() => {
   'use strict';
   const catalog = window.TRIPPY_TRIPS || {};
@@ -1342,6 +1371,7 @@
   updateQuote();
 })();
 
+/* Gallery: photo grid, filters, lightbox, and the browser-only uploader (upload UI is hidden on the live site). */
 (() => {
   'use strict';
   const section = document.querySelector('#gallery');
@@ -2483,6 +2513,7 @@
   updateCharacters();
 })();
 
+/* Hero slideshow, reduced-motion handling, staggered reveals and scroll effects. */
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
@@ -2586,7 +2617,7 @@
   scheduleScene();
   document.addEventListener('trippy:photos-reset', () => setScene(currentScene, false));
 
-  const revealElements = $$('.section-heading, .trip-card, .custom-trail, .feeling-statement, .feeling-details, .journal-tile, .journal-quote, .collaboration-section, .plan-banner, .how-steps li, .memory-card, .faq-list details, .contact-card, .group-offer-card');
+  const revealElements = $$('.section-heading, .trip-card, .custom-trail, .journal-tile, .journal-quote, .collaboration-section, .plan-banner, .how-steps li, .memory-card, .faq-list details, .contact-card, .group-offer-card');
   // Stagger siblings so cards and steps arrive one after another.
   revealElements.forEach(el => { const sibs = [...el.parentElement.children].filter(c => c.tagName === el.tagName); el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6)); });
   revealElements.forEach(el => el.setAttribute('data-reveal', ''));
@@ -2654,6 +2685,7 @@
   });
 })();
 
+/* Walking group illustration (hero strip): walkers, birds and scenery animated with requestAnimationFrame. */
 (() => {
   'use strict';
   const stage = document.getElementById('scenic-trail');
@@ -3069,7 +3101,8 @@
   window.addEventListener('pageshow', () => { pageHidden = false; needsMeasure = true; sync(); });
   sync();
 })();
-;
+
+/* Policy pop-ups (cancellation, refunds...). Text is 'Pending owner approval'; the buttons are hidden until the owner confirms. */
 (() => {
   const dialog = document.querySelector('#policy-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -3142,7 +3175,9 @@
     opener = null;
   });
 })();
-;
+
+/* Contact links: builds every WhatsApp / call / email link from TRIPPY_CONTACT in config.js,
+   with a pre-filled WhatsApp message based on where the visitor clicked (data-source). */
 (() => {
   const clean = v => String(v || '').trim();
   function cfg() {
@@ -3245,7 +3280,8 @@
   // Some contact buttons (mobile bar, floating WhatsApp) sit after this script in the page: wire them once it has loaded.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => apply());
 })();
-;
+
+/* Collaborate section: load its background photo only when it scrolls near the screen. */
 (() => {
   const el = document.querySelector('.collaboration-visual');
   if (!el) return;
@@ -3274,6 +3310,7 @@ function nextBatch() {
   const days = Math.round((Date.parse(first) - Date.parse(today)) / 86400000);
   return { date: first, label, days, trips: ids.map(id => window.TRIPPY_TRIPS[id].title).join(' or ') };
 }
+/* Show the next departure in the hero chip and the header pill (removed when there are no dates). */
 (() => {
   const b = nextBatch();
   const chip = document.getElementById('next-batch-chip');
@@ -3311,12 +3348,11 @@ function nextBatch() {
   new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('hero-in-view', entry.isIntersecting), { threshold: 0.35 }).observe(hero);
 })();
 
-/* Meet Mukul: tap the photo stack to send the top photo to the back. */
+/* Meet Mukul: the photo stack flips every 3 seconds; a tap sends the top photo to the back. */
 (() => {
   const stack = document.querySelector('.founder-stack');
   if (!stack) return;
   const cards = [...stack.querySelectorAll('.mukul-polaroid')];
-  const counter = document.querySelector('[data-founder-index]');
   let top = 0;
   const layout = () => {
     cards.forEach((card, i) => {
@@ -3326,7 +3362,6 @@ function nextBatch() {
       card.classList.toggle('is-top', depth === 0);
       card.setAttribute('aria-hidden', String(depth !== 0));
     });
-    if (counter) counter.textContent = String(top + 1);
   };
   const next = () => {
     const leaving = cards[top];
