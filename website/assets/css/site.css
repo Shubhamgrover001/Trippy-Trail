@@ -14761,3 +14761,80 @@ html:not([data-theme="dark"]) .journal-quote .quote-foot {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   PART 15. Palette v2 (client brief, 17 Dec 2026), light mode only:
+   Cream 60% #FFD8A8 (page), Sage green 30% #9BB7A6 (section bands), logo orange 10% #F26522 (accents).
+   Text stays dark green so it is readable on both. Dark mode is unchanged.
+   ========================================================================== */
+html:not([data-theme="dark"]) {
+  --cream: #ffd8a8;
+  --green: #9bb7a6;
+  --paper: #ffd8a8;
+  --line: #e7bd8a;
+  --surface-raised: #fff1de;
+  --sage: #fff1de;
+  --sage-hover: #ffe6c7;
+  --teal-soft: #fff1de;
+  --teal-hover: #ffe6c7;
+}
+
+/* Page sky behind everything: flat cream. */
+html:not([data-theme="dark"]) .sky-light-dawn,
+html:not([data-theme="dark"]) .sky-light-noon {
+  background: #ffd8a8;
+}
+
+html:not([data-theme="dark"]) .sky-light-dusk {
+  background: none;
+}
+
+/* Sage green bands: the marquee strip and these sections. */
+html:not([data-theme="dark"]) .trail-strip,
+html:not([data-theme="dark"]) :is(#how-booking-works, #next-memory, #collaborate, #faq, #contact, .site-footer) {
+  --muted: #1f3b2d;
+  --text-muted: #1f3b2d;
+  --line: #83a291;
+  background: #9bb7a6;
+}
+
+html:not([data-theme="dark"]) :is(#how-booking-works, #next-memory, #collaborate, #faq, .site-footer) {
+  border-radius: 28px;
+  padding-inline: clamp(18px,3.5vw,44px);
+}
+
+/* Contact panel: was dark forest with light text; now sage with dark text. */
+html:not([data-theme="dark"]) #contact {
+  color: #1d4a35;
+}
+
+html:not([data-theme="dark"]) #contact :is(h2, .eyebrow, .contact-strip-head>p:last-child) {
+  color: #1d4a35;
+}
+
+/* Readable text on cream and sage: small grey-green labels become dark green. */
+html:not([data-theme="dark"]) :is(.eyebrow, .memory-photo-note, .gallery-card-meta, .gallery-card-meta a, .gallery-source-note, .gallery-source-note a, .section-intro p, .journal-note, .journal-note a, .collaboration-description, .collaboration-note, .site-footer li, .site-footer li span) {
+  color: #1f3b2d;
+}
+
+html:not([data-theme="dark"]) .trail-strip span {
+  color: #1d4a35;
+}
+
+/* Orange accent words on sage: an orange highlighter stroke under dark text (orange text on sage is unreadable). */
+html:not([data-theme="dark"]) :is(#how-booking-works, #next-memory, #collaborate, #faq, #contact, .site-footer) :is(h2, h3) em {
+  color: #1d4a35;
+  background: linear-gradient(transparent 60%, #f26522 60%, #f26522 92%, transparent 92%);
+  padding-inline: 2px;
+}
+
+/* Contact cards: cream cards on the sage panel. */
+html:not([data-theme="dark"]) #contact .contact-card {
+  background: #fff1de;
+  border-color: #83a291;
+  color: #1d4a35;
+}
+
+html:not([data-theme="dark"]) #contact .contact-card :is(small, b) {
+  color: #1d4a35;
+}
