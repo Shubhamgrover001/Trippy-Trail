@@ -3179,7 +3179,12 @@
     });
     root.querySelectorAll('[data-contact-row]').forEach(row => { row.hidden = !row.querySelector('[data-contact]:not([hidden])'); });
     const nice = v => '+91 ' + String(v).replace(/^\+?91/, '').replace(/(\d{5})(\d{5})/, '$1 $2');
-    root.querySelectorAll('[data-contact-label]').forEach(el => { el.textContent = el.dataset.contactLabel === 'email' ? c.email : nice(c.phone || c.whatsapp); });
+    root.querySelectorAll('[data-contact-label]').forEach(el => {
+      if (el.dataset.contactLabel !== 'email') { el.textContent = nice(c.phone || c.whatsapp); return; }
+      // Let a long address wrap neatly before the @ instead of mid-word.
+      const at = String(c.email).indexOf('@');
+      el.replaceChildren(...(at > 0 ? [c.email.slice(0, at), document.createElement('wbr'), c.email.slice(at)] : [c.email]));
+    });
     const f = document.getElementById('footer-support');
     if (f) {
       f.textContent = '';

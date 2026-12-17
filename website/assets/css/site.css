@@ -2561,3 +2561,8 @@ html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 @media(max-width:700px){.section-intro.how-intro p.how-lead{font-size:16px}}
 /* No photo totals anywhere (client request). */
 #gallery-lightbox-counter{display:none!important}
+/* Contact cards: long text (the email address) stays inside its box. */
+.contact-card{min-width:0;overflow:hidden}
+.contact-card>span:last-child{min-width:0;flex:1 1 auto}
+.contact-card b{display:block;overflow-wrap:break-word}
+.contact-card[data-contact="email"] b{font-size:14px;letter-spacing:-.1px}
