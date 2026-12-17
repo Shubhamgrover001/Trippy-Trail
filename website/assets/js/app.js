@@ -1478,7 +1478,7 @@
       const byline = element('span');
       byline.append(photo.uploaded ? document.createTextNode('Your trip photo') : photo.ours ? document.createTextNode('Trippy Trail') : sourceLink(photo));
       meta.append(byline, element('span', '', photo.uploaded ? (photo.saved ? 'Saved on this device' : 'This session only') : photo.ours ? 'From our trips' : 'Destination inspiration'));
-      card.append(open, meta);
+      if (photo.ours) card.append(open); else card.append(open, meta);
       if (photo.uploaded) {
         const remove = element('button', 'gallery-remove-photo');
         remove.type = 'button';
