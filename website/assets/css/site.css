@@ -2582,3 +2582,14 @@ html:not([data-theme="dark"]) .how-steps li>span:first-child,html:not([data-them
 .trails-section.section-space{padding-bottom:36px}
 .how-section.section-space{padding-top:36px}
 .how-section .section-heading{align-items:flex-start}
+
+/* Quick compare as a stacked deck of cards that deals a new trip every 4 seconds (v54) */
+#next-memory .memory-scenes{display:grid;grid-template-columns:minmax(0,270px);justify-content:center;align-items:center;height:auto;gap:0;padding:12px 58px 22px 10px}
+#next-memory .memory-scenes .memory-card,#next-memory .memory-scenes .memory-card.is-active{grid-area:1/1;flex:none;width:100%;height:auto;aspect-ratio:4/5;border-radius:20px;transform:translate(calc(var(--depth,0)*15px),calc(var(--depth,0)*5px)) rotate(calc(-2deg + var(--depth,0)*2.6deg)) scale(calc(1 - var(--depth,0)*.045));transition:transform .55s cubic-bezier(.22,.7,.2,1),border-color .2s,box-shadow .3s}
+#next-memory .memory-scenes .memory-card:not(.is-active){box-shadow:0 6px 14px #1b42301f}
+#next-memory .memory-scenes .memory-card:not(.is-active) .memory-card-copy,#next-memory .memory-scenes .memory-card:not(.is-active) .memory-number{opacity:0}
+#next-memory .memory-scenes .memory-card .memory-card-copy{transition:opacity .3s;left:18px;right:16px;bottom:20px}
+#next-memory .memory-scenes .memory-card .memory-card-copy strong{font-size:26px}
+#next-memory .memory-scenes .memory-card .memory-card-copy small{font-size:12px}
+@media(max-width:700px){#next-memory .memory-scenes{grid-template-columns:minmax(0,240px);padding:8px 52px 18px 6px}#next-memory .memory-scenes .memory-card .memory-card-copy strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#next-memory .memory-scenes .memory-card{transition:none}}

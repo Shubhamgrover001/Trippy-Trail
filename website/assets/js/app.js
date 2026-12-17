@@ -2929,6 +2929,13 @@
       if (active) card.setAttribute('aria-describedby', 'memory-description');
       else card.removeAttribute('aria-describedby');
     });
+    // Stack the cards like a deck: the chosen trip on top, the next ones peeking out behind it.
+    const start = cards.findIndex(card => card.dataset.memory === key);
+    cards.forEach((card, i) => {
+      const depth = (i - start + cards.length) % cards.length;
+      card.style.setProperty('--depth', depth);
+      card.style.zIndex = String(cards.length - depth);
+    });
     section.querySelector('#memory-description').textContent = moments[key].caption;
     section.querySelector('#memory-gallery-label').textContent = moments[key].noPhotos ? 'See the gallery' : `See ${moments[key].title} photos`;
     section.querySelector('#memory-photo-note').textContent = key === 'kashmir'
@@ -2945,7 +2952,7 @@
   function scheduleSlide() {
     clearTimeout(slideTimer);
     if (reducedMotion.matches || held || !visible || document.hidden) return;
-    slideTimer = setTimeout(() => { selectMoment(order[(order.indexOf(selected) + 1) % order.length]); scheduleSlide(); }, 3000);
+    slideTimer = setTimeout(() => { selectMoment(order[(order.indexOf(selected) + 1) % order.length]); scheduleSlide(); }, 4000);
   }
   (section.querySelector('.memory-scenes') || section).addEventListener('pointerenter', () => { held = true; scheduleSlide(); });
   (section.querySelector('.memory-scenes') || section).addEventListener('pointerleave', () => { held = false; scheduleSlide(); });
@@ -2953,7 +2960,12 @@
   section.addEventListener('focusout', () => { held = false; scheduleSlide(); });
   document.addEventListener('visibilitychange', scheduleSlide);
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; scheduleSlide(); }, { threshold: .3 }).observe(section);
-  cards.forEach(card => card.addEventListener('click', () => { selectMoment(card.dataset.memory, true); scheduleSlide(); }));
+  cards.forEach(card => card.addEventListener('click', () => {
+    // Tapping the top card deals the next one; tapping a card behind brings it to the top.
+    const key = card.dataset.memory === selected ? order[(order.indexOf(selected) + 1) % order.length] : card.dataset.memory;
+    selectMoment(key, true);
+    scheduleSlide();
+  }));
   // Keep the initial story in step with whichever itinerary the visitor just viewed.
   document.addEventListener('trippy:trip-details', event => selectMoment(event.detail?.key));
   selectMoment(document.querySelector('[data-trip-select][aria-selected="true"]')?.dataset.tripSelect || selected);
