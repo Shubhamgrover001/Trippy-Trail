@@ -2559,3 +2559,5 @@ html[data-theme="dark"] .how-chip-alt{background:transparent;color:#eee5d4;borde
 .section-intro.how-intro p.how-lead{font-size:17px;line-height:1.45;font-weight:700;color:var(--forest);margin:0}
 html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 @media(max-width:700px){.section-intro.how-intro p.how-lead{font-size:16px}}
+/* No photo totals anywhere (client request). */
+#gallery-lightbox-counter{display:none!important}
