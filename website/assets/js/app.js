@@ -163,6 +163,14 @@
     tagline: trip.headline, itinerary: trip.itinerary.map(day => [day.title, day.description])
   }]));
   const formatRupees = amount => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount / 100);
+  // A departure date and trip length as a short range, e.g. ("2026-12-24", 5) -> "24–28 Dec".
+  window.TRIPPY_BATCH_RANGE = (date, days) => {
+    const start = new Date(`${date}T00:00:00Z`);
+    const end = new Date(start); end.setUTCDate(start.getUTCDate() + days - 1);
+    const day = d => d.getUTCDate();
+    const mon = d => new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'UTC' }).format(d);
+    return start.getUTCMonth() === end.getUTCMonth() ? `${day(start)}–${day(end)} ${mon(end)}` : `${day(start)} ${mon(start)} – ${day(end)} ${mon(end)}`;
+  };
   // Next batch label from config.js departures, e.g. "24–28 Dec".
   window.TRIPPY_NEXT_BATCH = tripId => {
     const trip = window.TRIPPY_TRIPS[tripId];
@@ -170,12 +178,7 @@
     // India date (not UTC), and only batches from tomorrow on: the same rule as the booking form.
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v > today).sort()[0];
-    if (!next) return '';
-    const start = new Date(`${next}T00:00:00Z`);
-    const end = new Date(start); end.setUTCDate(start.getUTCDate() + trip.days - 1);
-    const day = d => d.getUTCDate();
-    const mon = d => new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'UTC' }).format(d);
-    return start.getUTCMonth() === end.getUTCMonth() ? `${day(start)}–${day(end)} ${mon(end)}` : `${day(start)} ${mon(start)} – ${day(end)} ${mon(end)}`;
+    return next ? window.TRIPPY_BATCH_RANGE(next, trip.days) : '';
   };
   $$('[data-next-batch]').forEach(node => { node.textContent = window.TRIPPY_NEXT_BATCH(node.dataset.nextBatch) || 'Dates announced soon'; });
   $$('[data-price-range]').forEach(node => {
@@ -3208,7 +3211,7 @@
       return lines.join('\n');
     }
     if (src === 'batch') {
-      const b = nextBatch();
+      const b = el.dataset.batchLabel ? { label: el.dataset.batchLabel, trips: el.dataset.batchTrip } : nextBatch();
       return b ? `Hi Trippy Trail, I’m interested in the ${b.label} batch (${b.trips}). We are __ people. Please share the price and how many seats are left.` : 'Hi Trippy Trail, when are your next trips?';
     }
     if (src === 'plan') return 'Hi Trippy Trail, I have a trip idea. Can we plan it together?';
@@ -3310,17 +3313,78 @@ function nextBatch() {
   const days = Math.round((Date.parse(first) - Date.parse(today)) / 86400000);
   return { date: first, label, days, trips: ids.map(id => window.TRIPPY_TRIPS[id].title).join(' or ') };
 }
-/* Show the next departure in the hero chip and the header pill (removed when there are no dates). */
+/* Every upcoming departure in config.js (India time, from tomorrow), earliest first: one entry per trip and date. */
+function upcomingDepartures() {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const deps = window.TRIPPY_DEPARTURES || {};
+  const trips = window.TRIPPY_TRIPS || {};
+  const order = Object.keys(trips);
+  const place = text => String(text || '').replace(/\s*\([^)]*\)/g, '').trim();
+  const list = [];
+  Object.keys(deps).forEach(id => {
+    if (!trips[id]) return;
+    (deps[id] || []).forEach(date => { if (/^\d{4}-\d{2}-\d{2}$/.test(date) && date > today) list.push({ id, date }); });
+  });
+  list.sort((a, b) => a.date.localeCompare(b.date) || order.indexOf(a.id) - order.indexOf(b.id));
+  return list.map(({ id, date }) => ({
+    id,
+    date,
+    label: window.TRIPPY_BATCH_RANGE(date, trips[id].days),
+    trip: trips[id].title,
+    route: `${place(trips[id].start)} to ${place(trips[id].end)}`,
+    days: Math.round((Date.parse(date) - Date.parse(today)) / 86400000)
+  }));
+}
+
+/* Next departures: the hero chip shows each upcoming departure in turn, a new one every 4 seconds.
+   It waits while pointed at or focused, off screen, in a hidden tab, or for people who prefer reduced motion.
+   The header pill always shows the earliest date. Both are removed when there are no dates. */
 (() => {
-  const b = nextBatch();
+  const list = upcomingDepartures();
   const chip = document.getElementById('next-batch-chip');
   const pill = document.getElementById('header-batch');
-  if (!b) { if (chip) chip.remove(); if (pill) pill.remove(); return; }
-  document.querySelectorAll('[data-next-batch]').forEach(n => { n.textContent = b.label; });
-  document.querySelectorAll('[data-batch-trips]').forEach(n => { n.textContent = b.trips; });
-  document.querySelectorAll('[data-batch-countdown]').forEach(n => { n.textContent = b.days === 1 ? ' · leaves tomorrow' : ` · ${b.days} days to go`; });
-  if (pill) pill.hidden = false;
+  if (!list.length) { if (chip) chip.remove(); if (pill) pill.remove(); return; }
+  if (pill) {
+    const label = pill.querySelector('[data-next-batch]');
+    if (label) label.textContent = list[0].label;
+    pill.hidden = false;
+  }
+  if (!chip) return;
   // The chip is a WhatsApp link: the contact wiring unhides it when a number is set.
+  const set = (selector, text) => { const node = chip.querySelector(selector); if (node) node.textContent = text; };
+  let index = 0;
+  function show(i) {
+    const d = list[i];
+    set('[data-next-batch]', d.label);
+    set('[data-batch-trips]', d.trip);
+    set('[data-batch-route]', d.route);
+    set('[data-batch-countdown]', d.days === 1 ? ' · leaves tomorrow' : ` · ${d.days} days to go`);
+    // The WhatsApp message names the departure the visitor is looking at.
+    chip.dataset.batchLabel = d.label;
+    chip.dataset.batchTrip = d.trip;
+  }
+  show(0);
+  if (list.length < 2) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let held = false, onScreen = true, timer = 0;
+  function next() {
+    index = (index + 1) % list.length;
+    if (reduce.matches) { show(index); return; }
+    chip.classList.add('nb-fading');
+    setTimeout(() => { show(index); chip.classList.remove('nb-fading'); }, 280);
+  }
+  function sync() {
+    clearInterval(timer); timer = 0;
+    if (!held && onScreen && !document.hidden && !reduce.matches) timer = setInterval(next, 4000);
+  }
+  chip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { held = true; sync(); } });
+  chip.addEventListener('pointerleave', () => { held = false; sync(); });
+  chip.addEventListener('focusin', () => { held = true; sync(); });
+  chip.addEventListener('focusout', () => { held = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(chip);
+  sync();
 })();
 
 /* Expressive touches: remember the last click for the theme reveal, and a soft light that follows the pointer on cards. */
