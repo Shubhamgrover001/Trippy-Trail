@@ -2491,3 +2491,41 @@ html[data-theme="dark"] .side-tip strong{color:#eee5d4}
 #gallery-result-count{display:none!important}
 /* No trip count beside the trip filters (client request). */
 #results-count{display:none!important}
+/* Meet Mukul: founder section with a fanned polaroid stack */
+.founder-section{position:relative}
+.founder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.founder-name-row{display:flex;align-items:center;gap:18px;margin:6px 0 14px}
+.founder-avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:52% 40%;border:4px solid #fff;box-shadow:0 0 0 3px #f26522,0 12px 26px #1d4a3526;flex:none}
+.founder-name-row h2{margin:0;font-size:clamp(44px,6vw,76px);line-height:.95;color:var(--forest)}
+.founder-name-row h2 span{color:var(--orange)}
+.founder-lead{max-width:440px;font-size:18px;line-height:1.6;color:var(--text-muted)}
+.founder-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.founder-ghost{background:transparent;border:1.5px solid var(--forest);color:var(--forest)}
+.founder-ghost:hover{background:var(--forest);color:var(--paper)}
+.founder-hint{margin-top:18px;font-size:13px;font-weight:700;color:var(--orange)}
+.founder-stack-wrap{display:grid;justify-items:center;gap:14px}
+.founder-stack{position:relative;width:min(340px,78vw);aspect-ratio:4/5;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.founder-stack:focus-visible{outline:3px solid var(--ring);outline-offset:14px;border-radius:12px}
+.mukul-polaroid{--depth:0;display:block;position:absolute;inset:0;margin:0;padding:12px 12px 46px;background:#fffdf8;border-radius:6px;box-shadow:0 18px 40px #1d4a3529,0 2px 6px #1d4a351f;transform:translate(calc(var(--depth) * 10px),calc(var(--depth) * 6px)) rotate(calc((var(--depth) * 4deg) - 3deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.mukul-polaroid:nth-child(even){--tilt:-1}
+.mukul-polaroid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+.mukul-polaroid .polaroid-cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:17px;font-weight:700;color:var(--forest);font-style:italic}
+.mukul-polaroid.is-top{transform:rotate(-2deg)}
+.founder-stack:hover .mukul-polaroid.is-top{transform:rotate(0deg) translateY(-6px)}
+.mukul-polaroid:not(.is-top){opacity:calc(1 - var(--depth) * .12)}
+.mukul-polaroid.is-leaving{animation:polaroid-out .42s ease}
+@keyframes polaroid-out{0%{transform:rotate(-2deg)}45%{transform:translate(60%,-8%) rotate(14deg)}100%{transform:translate(calc(var(--depth) * 10px),calc(var(--depth) * 6px)) rotate(calc((var(--depth) * 4deg) - 3deg))}}
+.founder-stack-count{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--text-muted)}
+.founder-wide{position:relative;margin:56px 0 0;border-radius:26px;overflow:hidden;aspect-ratio:21/8;box-shadow:0 20px 44px #1d4a3524}
+.founder-wide img{width:100%;height:100%;object-fit:cover;object-position:center 70%;display:block}
+.founder-wide figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 22px;background:linear-gradient(transparent,#0d2017b3);color:#fff;font-size:clamp(18px,2.4vw,28px);font-weight:800;line-height:1.2}
+html[data-theme="dark"] .mukul-polaroid{background:#eee5d4}
+html[data-theme="dark"] .founder-name-row h2{color:#eee5d4}
+html[data-theme="dark"] .founder-ghost{border-color:#eee5d4;color:#eee5d4}
+html[data-theme="dark"] .founder-ghost:hover{background:#eee5d4;color:#1d4a35}
+@media(max-width:900px){.founder-grid{grid-template-columns:1fr;gap:36px}.founder-wide{aspect-ratio:16/9;margin-top:40px}}
+@media(max-width:700px){.founder-avatar{width:64px;height:64px}.founder-lead{font-size:16px}.founder-actions .button{flex:1 1 auto;justify-content:center}.founder-wide{aspect-ratio:4/3;border-radius:20px}.founder-wide figcaption{padding:40px 18px 16px}}
+@media(prefers-reduced-motion:reduce){.mukul-polaroid{transition:none}.mukul-polaroid.is-leaving{animation:none}}
+.founder-wide img{object-position:center 100%}
+.founder-wide figcaption{top:0;bottom:auto;padding:22px 28px 70px;background:linear-gradient(#0d2017a6,transparent)}
+@media(max-width:700px){.founder-wide img{object-position:32% 100%}.founder-wide figcaption{padding:16px 18px 50px}}

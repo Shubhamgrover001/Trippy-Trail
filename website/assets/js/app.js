@@ -3293,3 +3293,30 @@ function nextBatch() {
   if (!hero || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('hero-in-view', entry.isIntersecting), { threshold: 0.35 }).observe(hero);
 })();
+
+/* Meet Mukul: tap the photo stack to send the top photo to the back. */
+(() => {
+  const stack = document.querySelector('.founder-stack');
+  if (!stack) return;
+  const cards = [...stack.querySelectorAll('.mukul-polaroid')];
+  const counter = document.querySelector('[data-founder-index]');
+  let top = 0;
+  const layout = () => {
+    cards.forEach((card, i) => {
+      const depth = (i - top + cards.length) % cards.length;
+      card.style.setProperty('--depth', depth);
+      card.style.zIndex = String(cards.length - depth);
+      card.classList.toggle('is-top', depth === 0);
+      card.setAttribute('aria-hidden', String(depth !== 0));
+    });
+    if (counter) counter.textContent = String(top + 1);
+  };
+  stack.addEventListener('click', () => {
+    const leaving = cards[top];
+    leaving.classList.add('is-leaving');
+    window.setTimeout(() => leaving.classList.remove('is-leaving'), 420);
+    top = (top + 1) % cards.length;
+    layout();
+  });
+  layout();
+})();
