@@ -371,3 +371,84 @@ body.terms .end {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Palette v2 (client brief, 17 Dec 2026), light mode only, same as the home page:
+   Cream 60% #FFD8A8 (page), Sage green 30% #9BB7A6 (hero card and closing card),
+   logo orange 10% #F26522 (accents). Text stays dark green. Dark mode is unchanged.
+   ========================================================================== */
+html:not([data-theme=dark]) body.terms {
+  --paper: #ffd8a8;
+  --card: #fff1de;
+  --ink: #1d4a35;
+  --muted: #3f5549;
+  --line: #e7bd8a;
+  --soft: #ffe6c7;
+  background: #ffd8a8;
+}
+
+html:not([data-theme=dark]) body.terms .hero>.wrap:first-child {
+  background: radial-gradient(circle at 88% 12%,#f2652233,transparent 38%),#9bb7a6;
+  color: #1d4a35;
+  box-shadow: 0 30px 60px #1d4a3526;
+}
+
+html:not([data-theme=dark]) body.terms .hero :is(.eyebrow, h1, .lead, .meta span) {
+  color: #1d4a35;
+}
+
+html:not([data-theme=dark]) body.terms .hero .meta button {
+  border-color: #1d4a35;
+  color: #1d4a35;
+}
+
+html:not([data-theme=dark]) body.terms .hero .meta button:hover {
+  background: #1d4a35;
+  color: #ffd8a8;
+}
+
+html:not([data-theme=dark]) body.terms .glance li:nth-child(even) .g-icon {
+  background: #9bb7a6;
+  color: #1d4a35;
+  box-shadow: 0 8px 16px #1d4a3526;
+}
+
+html:not([data-theme=dark]) .terms-cta {
+  background: radial-gradient(circle at 90% 10%,#f2652233,transparent 45%),#9bb7a6;
+  color: #1d4a35;
+}
+
+html:not([data-theme=dark]) .terms-cta :is(h2, p) {
+  color: #1d4a35;
+}
+
+/* Orange accent word on sage: highlighter stroke under dark text. */
+html:not([data-theme=dark]) .terms-cta h2 span {
+  color: #1d4a35;
+  background: linear-gradient(transparent 60%,#f26522 60%,#f26522 92%,transparent 92%);
+  padding-inline: 2px;
+}
+
+html:not([data-theme=dark]) .terms-cta .cta-main {
+  color: #0d2017;
+}
+
+html:not([data-theme=dark]) .terms-cta .cta-alt {
+  border-color: #1d4a35;
+  color: #1d4a35;
+}
+
+html:not([data-theme=dark]) body.terms .hero h1 em {
+  color: #1d4a35;
+  background: linear-gradient(transparent 62%,#f26522 62%,#f26522 90%,transparent 90%);
+  padding-inline: 2px;
+}
+
+/* Links in the text: dark green with an orange underline (orange text on cream is too faint). */
+html:not([data-theme=dark]) body.terms .p-section a {
+  color: #1d4a35;
+  text-decoration: underline;
+  text-decoration-color: #f26522;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
