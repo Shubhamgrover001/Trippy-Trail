@@ -896,12 +896,15 @@
     itineraryDialog.addEventListener('click', event => {
       const jump = event.target.closest('[data-day-jump]');
       if (!jump) return;
-      const item = $(`#trip-day-${selectedTrip}-${jump.dataset.dayJump}`, itineraryDialog);
+      const item = $$('.trip-day-list > li', itineraryDialog)[Number(jump.dataset.dayJump)];
       if (!item) return;
       const details = $('details', item);
       if (details) details.open = true;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      item.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      // Scroll the pop-up itself so the day sits just under the close bar.
+      const barHeight = $('.itinerary-bar', itineraryDialog)?.offsetHeight || 0;
+      const top = itineraryDialog.scrollTop + item.getBoundingClientRect().top - itineraryDialog.getBoundingClientRect().top - barHeight - 10;
+      itineraryDialog.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
       $('summary', item)?.focus({ preventScroll: true });
     });
   }
@@ -922,7 +925,7 @@
   function showTripDetails(key, moveFocus = true) {
     if (!Object.hasOwn(catalog, key)) return;
     $$('dialog[open]').forEach(other => { if (other !== itineraryDialog) other.close(); });
-    openItinerary(key, moveFocus ? $(`#details-tab-${key}`) : document.activeElement);
+    openItinerary(key, document.activeElement && document.activeElement !== document.body ? document.activeElement : $(`#details-tab-${key}`));
   }
 
   function minimumDate() {

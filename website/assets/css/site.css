@@ -2419,8 +2419,8 @@ html[data-theme="dark"] .side-tip{background:#ffffff0d}
 .site-header .button-dark{gap:8px}
 /* Manali card: the illustration ends in white snow, so shade the bottom for the white text. */
 .memory-card[data-memory="manali"] img{object-position:center 30%}
-.memory-card[data-memory="manali"] .memory-shade{position:absolute;inset:40% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0f261b00,#0f261bcc)}
-.memory-card[data-memory="manali"] .memory-card-copy{z-index:2}
+.memory-card .memory-shade{position:absolute;inset:40% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0f261b00,#0f261bcc)}
+.memory-card .memory-card-copy{z-index:2;text-shadow:0 1px 8px #0f261b99}
 /* Card numbers removed: itinerary buttons no longer keep a column for them. */
 .trip-detail-tabs button{grid-template-columns:1fr}
 /* Header theme switch shows where a click takes you: moon in light mode, sun in dark mode. */
@@ -2431,3 +2431,18 @@ html[data-theme="dark"] [data-theme-toggle] .theme-moon{display:none}
 /* Accent = the Trippy Trail logo orange everywhere (client request). */
 :root{--orange:#f26522;--display-orange:#f26522;--orange-text:#f26522;--cta:#f26522;--cta-hover:#e85a18;--marquee-accent:#f26522}
 html[data-theme="dark"]{--orange:#f26522;--display-orange:#f26522;--orange-text:#f26522;--cta:#f26522;--cta-hover:#e85a18}
+/* QA fixes */
+.memory-card .memory-shade{inset:30% 0 0}
+/* Itinerary pop-up: the close button sits in its own bar, so it never covers the content. */
+.itinerary-dialog{padding:0 30px 30px}
+.itinerary-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;margin:0 -30px 6px;padding:12px 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+.itinerary-dialog .itinerary-close{position:static;float:none;margin:0}
+@media(max-width:700px){.itinerary-dialog{padding:0 16px 20px}.itinerary-bar{margin:0 -16px 6px;padding:10px}.itinerary-dialog .itinerary-close{margin:0}}
+/* Tablet: "Good to know" and the weather tip run full width under both boxes. */
+@media(max-width:980px){.trip-inclusion-column>.trip-good-note,.trip-inclusion-column>.side-tip{grid-column:1/-1}}
+/* Tablet: the departure box puts its button on its own line instead of squashing the text. */
+@media(min-width:421px) and (max-width:980px){.next-batch-chip{flex-wrap:wrap}.nb-cta{margin-left:0;flex-basis:100%;text-align:center}}
+/* Phones: narrow Quick compare cards show only the photo; the open card shows the text. */
+@media(max-width:700px){.memory-card:not(.is-active) .memory-card-copy{opacity:0}.memory-card .memory-card-copy{transition:opacity .3s}}
+.itinerary-dialog .trip-day-list>li{scroll-margin-top:78px}
+@media(max-width:700px){.memory-scenes .memory-card{flex:1 1 0;min-width:0}.memory-scenes .memory-card.is-active{flex:2.6 1 0}}
