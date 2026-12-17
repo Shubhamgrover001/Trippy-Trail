@@ -2566,3 +2566,6 @@ html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 .contact-card>span:last-child{min-width:0;flex:1 1 auto}
 .contact-card b{display:block;overflow-wrap:break-word}
 .contact-card[data-contact="email"] b{font-size:14px;letter-spacing:-.1px}
+/* Privacy policy link in the footer */
+.footer-privacy{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.footer-privacy:hover{color:var(--orange)}
