@@ -2572,3 +2572,8 @@ html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 /* Room under the tilted photo stack so it never overlaps the meadow banner. */
 .founder-stack-wrap{padding-bottom:48px}
 @media(max-width:900px){.founder-stack-wrap{padding-bottom:40px}}
+
+/* Contrast fix (v50): dark text on logo-orange fills (5.4:1) and Forest Green for small orange labels on light backgrounds */
+:root{--cta-ink:#0d2017}
+html:not([data-theme="dark"]) .trip-day-number,html:not([data-theme="dark"]) .founder-hint{color:var(--forest)}
+html:not([data-theme="dark"]) .how-steps li>span:first-child,html:not([data-theme="dark"]) .journal-quote,html:not([data-theme="dark"]) .journal-quote p,html:not([data-theme="dark"]) .journal-quote em,html:not([data-theme="dark"]) .journal-quote .quote-foot{color:#0d2017}
