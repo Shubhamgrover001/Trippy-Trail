@@ -164,9 +164,12 @@
   }]));
   const formatRupees = amount => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount / 100);
   // A departure date and trip length as a short range, e.g. ("2026-12-24", 5) -> "24–28 Dec".
-  window.TRIPPY_BATCH_RANGE = (date, days) => {
+  // An end date set in config.js (TRIPPY_DEPARTURE_ENDS) wins over the trip length.
+  window.TRIPPY_BATCH_RANGE = (date, days, tripId) => {
     const start = new Date(`${date}T00:00:00Z`);
-    const end = new Date(start); end.setUTCDate(start.getUTCDate() + days - 1);
+    const fixedEnd = (((window.TRIPPY_DEPARTURE_ENDS || {})[tripId]) || {})[date];
+    const end = /^\d{4}-\d{2}-\d{2}$/.test(fixedEnd || '') && fixedEnd >= date ? new Date(`${fixedEnd}T00:00:00Z`) : new Date(start);
+    if (end.getTime() === start.getTime()) end.setUTCDate(start.getUTCDate() + days - 1);
     const day = d => d.getUTCDate();
     const mon = d => new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'UTC' }).format(d);
     return start.getUTCMonth() === end.getUTCMonth() ? `${day(start)}–${day(end)} ${mon(end)}` : `${day(start)} ${mon(start)} – ${day(end)} ${mon(end)}`;
@@ -178,7 +181,7 @@
     // India date (not UTC), and only batches from tomorrow on: the same rule as the booking form.
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v > today).sort()[0];
-    return next ? window.TRIPPY_BATCH_RANGE(next, trip.days) : '';
+    return next ? window.TRIPPY_BATCH_RANGE(next, trip.days, tripId) : '';
   };
   $$('[data-next-batch]').forEach(node => { node.textContent = window.TRIPPY_NEXT_BATCH(node.dataset.nextBatch) || 'Dates announced soon'; });
   $$('[data-price-range]').forEach(node => {
@@ -3329,7 +3332,7 @@ function upcomingDepartures() {
   return list.map(({ id, date }) => ({
     id,
     date,
-    label: window.TRIPPY_BATCH_RANGE(date, trips[id].days),
+    label: window.TRIPPY_BATCH_RANGE(date, trips[id].days, id),
     trip: trips[id].title,
     route: `${place(trips[id].start)} to ${place(trips[id].end)}`,
     days: Math.round((Date.parse(date) - Date.parse(today)) / 86400000)
