@@ -2569,3 +2569,6 @@ html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 /* Privacy policy link in the footer */
 .footer-privacy{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .footer-privacy:hover{color:var(--orange)}
+/* Room under the tilted photo stack so it never overlaps the meadow banner. */
+.founder-stack-wrap{padding-bottom:48px}
+@media(max-width:900px){.founder-stack-wrap{padding-bottom:40px}}
