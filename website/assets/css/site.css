@@ -2577,3 +2577,8 @@ html[data-theme="dark"] .section-intro.how-intro p.how-lead{color:#eee5d4}
 :root{--cta-ink:#0d2017}
 html:not([data-theme="dark"]) .trip-day-number,html:not([data-theme="dark"]) .founder-hint{color:var(--forest)}
 html:not([data-theme="dark"]) .how-steps li>span:first-child,html:not([data-theme="dark"]) .journal-quote,html:not([data-theme="dark"]) .journal-quote p,html:not([data-theme="dark"]) .journal-quote em,html:not([data-theme="dark"]) .journal-quote .quote-foot{color:#0d2017}
+
+/* Tighter gap between Trips and How booking works (v52) */
+.trails-section.section-space{padding-bottom:36px}
+.how-section.section-space{padding-top:36px}
+.how-section .section-heading{align-items:flex-start}
