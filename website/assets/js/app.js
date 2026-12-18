@@ -92,8 +92,8 @@
       priceOnRequest: true, startCity: 'Delhi',
       headline: 'Delhi to Delhi, with a snow day in Sissu',
       description: 'Overnight Volvo from Delhi to Manali, a snow day in Sissu through the Atal Tunnel and an easy day around Solang and Old Manali.',
-      image: 'assets/img/manali-sissu-illustration.svg', imageAlt: 'Illustration of snowy peaks above a pine valley',
-      imageCaption: 'Illustration · trip photos coming soon',
+      image: 'assets/img/manali-sissu-snow.webp', imageAlt: 'Snow-covered mountains and pine trees around the road at Sissu, Lahaul',
+      imageCaption: 'Sissu in winter · destination inspiration',
       places: ['Old Manali', 'Hadimba Temple', 'Atal Tunnel', 'Sissu', 'Solang Valley', 'Vashisht'],
       start: 'Delhi (overnight Volvo)', end: 'Delhi',
       transferNote: 'Proposed Volvo from Delhi to Manali and back, plus shared local sightseeing transport. Pickup point and time to be confirmed with the team.',
@@ -2978,7 +2978,7 @@
     section.querySelector('#memory-gallery-label').textContent = moments[key].noPhotos ? 'See the gallery' : `See ${moments[key].title} photos`;
     section.querySelector('#memory-photo-note').textContent = key === 'kashmir'
       ? 'Gadsar Lake is shown for inspiration; it is not on this route.'
-      : key === 'manali' ? 'Illustration · Manali photos coming soon.' : 'Destination inspiration · Photo credits in the gallery.';
+      : key === 'manali' ? 'Sissu in winter · Photo by Danish Puri / Unsplash (credits at the bottom of the page).' : 'Destination inspiration · Photo credits in the gallery.';
     if (announce) section.querySelector('#memory-selection-status').textContent = `${moments[key].title} selected. ${moments[key].caption}`;
   }
   // The cards move on by themselves every few seconds; they wait while pointed at, focused, off screen or with reduced motion.
