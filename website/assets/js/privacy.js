@@ -16,7 +16,8 @@
   document.getElementById('print').addEventListener('click', () => { secs.forEach(s => s.classList.add('in')); print(); });
   document.getElementById('theme-toggle').addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
+    const flip = () => { root.dataset.theme = next; };
+    if (window.TrippyThemeScene) window.TrippyThemeScene(next, flip); else flip();
     try { localStorage.setItem('trippy-trail:theme:v1', next); } catch (e) { /* storage unavailable */ }
   });
   // mailto: does nothing without a desktop email app, so also copy the address and say so.

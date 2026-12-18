@@ -2880,9 +2880,9 @@
   function apply(value, save = false, announce = false) {
     preference = Object.hasOwn(labels, value) ? value : 'light';
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    // Theme switch: a circular reveal from the click point where View Transitions are supported.
+    // Theme switch: the new theme spills out of the button like ink with a mountain-peak edge (theme-scene.js).
     const flip = () => { root.dataset.theme = theme; };
-    if (save && root.dataset.theme !== theme && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(flip); vt.ready.catch(() => {}); vt.finished.catch(() => {}); }
+    if (save && root.dataset.theme !== theme && window.TrippyThemeScene) window.TrippyThemeScene(theme, flip);
     else flip();
     root.dataset.themePreference = preference;
     root.style.colorScheme = theme;
@@ -3390,10 +3390,9 @@ function upcomingDepartures() {
   sync();
 })();
 
-/* Expressive touches: remember the last click for the theme reveal, and a soft light that follows the pointer on cards. */
+/* Expressive touches: a soft light that follows the pointer on cards. */
 (() => {
   const root = document.documentElement;
-  addEventListener('pointerdown', e => { root.style.setProperty('--vt-x', e.clientX + 'px'); root.style.setProperty('--vt-y', e.clientY + 'px'); }, { passive: true });
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let frame = 0;
   document.addEventListener('pointermove', e => {

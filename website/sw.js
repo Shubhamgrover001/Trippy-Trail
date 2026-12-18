@@ -2,7 +2,7 @@
    - Precache only the small site shell, so a first visit doesn't download every photo and the 1.3 MB PDF tool.
    - Pages, JS, CSS and the manifest: network first (always fresh after a deploy), cached copy only when offline.
    - Photos, fonts and icons: cache first, saved the first time they are actually used. */
-const CACHE = 'trippy-trail-v60';
+const CACHE = 'trippy-trail-v61';
 const PRECACHE = [
  "./",
  "./index.html",
@@ -17,6 +17,7 @@ const PRECACHE = [
  "./assets/js/live.js",
  "./assets/js/trust.js",
  "./assets/js/privacy.js",
+ "./assets/js/theme-scene.js",
  "./assets/fonts/dm-sans-400.woff2",
  "./assets/fonts/dm-sans-600.woff2",
  "./assets/fonts/manrope-800.woff2",
