@@ -14818,3 +14818,47 @@ html:not([data-theme="dark"]) #contact .contact-card {
 html:not([data-theme="dark"]) #contact .contact-card :is(small, b) {
   color: #1d4a35;
 }
+
+/* Keep a gap between the green FAQ band and the "Still deciding" panel below it
+   (same 20px as between that panel and the contact band). */
+#faq + .plan-banner {
+  margin-top: 20px;
+}
+
+/* Smoother scrolling.
+   1. Background blur is re-drawn on every scroll frame. These labels are already 85–97% solid,
+      so the blur behind them doesn't show; the small round arrows on photos get a soft dark tint
+      instead. The header keeps a light blur.
+   2. Looping decorations get their own graphics-card layer, so they don't repaint the page. */
+.gallery-location,
+.hero-ticket,
+.art-coordinate,
+.photo-status {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.gallery-photo-caption>span:not(.gallery-location),
+.card-arrow {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: rgba(10, 28, 20, .28);
+}
+
+.site-header {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.trail-strip>.marquee-track,
+.sky-sun {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before,
+  .hero::after {
+    will-change: transform;
+  }
+}
+

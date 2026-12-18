@@ -2660,7 +2660,7 @@
     const progress = Math.max(0, Math.min(1, window.scrollY / distance));
     $('#reading-progress').style.transform = `scaleX(${progress})`;
     $('.site-header').classList.toggle('is-scrolled', window.scrollY > 30);
-    if (motionEnabled && finePointer.matches && window.scrollY < 850) $('.hero-art').style.setProperty('--hero-shift', `${Math.min(16, window.scrollY * .025)}px`);
+    // (The hero photo's scroll drift is done in CSS with a scroll timeline, so it costs nothing here.)
     if (window.scrollY < 100) $$('.desktop-nav a, .mobile-nav a').forEach(link => link.removeAttribute('aria-current'));
   }
   window.addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll); }, { passive: true });
@@ -3045,6 +3045,7 @@
     if (root.dataset.motion === 'off') return 'paused';
     return 'playing';
   }
+  let lastLight = '';
   function paintDay(force = false) {
     if (needsMeasure) {
       width = window.innerWidth;
@@ -3063,11 +3064,16 @@
     const dusk = clamp((progress - .5) / .5);
     const noon = Math.max(0, 1 - dawn - dusk);
     sun.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
-    layer.style.setProperty('--sky-dawn', dawn.toFixed(3));
-    layer.style.setProperty('--sky-noon', noon.toFixed(3));
-    layer.style.setProperty('--sky-dusk', dusk.toFixed(3));
-    layer.dataset.skyProgress = progress.toFixed(4);
-    layer.dataset.skyPhase = progress < .28 ? 'sunrise' : progress > .72 ? 'sunset' : 'daylight';
+    // The sky colours change slowly, so only touch them (and restyle the sky) when they visibly change.
+    const light = `${dawn.toFixed(2)} ${noon.toFixed(2)} ${dusk.toFixed(2)}`;
+    if (force || light !== lastLight) {
+      lastLight = light;
+      layer.style.setProperty('--sky-dawn', dawn.toFixed(2));
+      layer.style.setProperty('--sky-noon', noon.toFixed(2));
+      layer.style.setProperty('--sky-dusk', dusk.toFixed(2));
+    }
+    const phase = progress < .28 ? 'sunrise' : progress > .72 ? 'sunset' : 'daylight';
+    if (layer.dataset.skyPhase !== phase) layer.dataset.skyPhase = phase;
   }
   function cancelFrame() {
     if (frame) cancelAnimationFrame(frame);
