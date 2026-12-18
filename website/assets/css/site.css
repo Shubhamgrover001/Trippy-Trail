@@ -14296,6 +14296,11 @@ html[data-theme="dark"] .mukul-polaroid {
   background: #eee5d4;
 }
 
+/* The polaroid frame stays cream in dark mode, so its caption stays dark green to be readable. */
+html[data-theme="dark"] .mukul-polaroid .polaroid-cap {
+  color: #1d4a35;
+}
+
 html[data-theme="dark"] .founder-name-row h2 {
   color: #eee5d4;
 }
