@@ -1,7 +1,7 @@
 /* Theme switch: ink spill with mountain peaks. Shared by every page (index, privacy, terms).
    When the theme switcher is pressed, the new theme spills out of the button like ink and spreads
    over the page. The spill's edge is rough and splashy, with mountain peaks along it and droplets
-   flying ahead, and a few orange drops splash out from the button. About 1.4 seconds.
+   flying ahead, and a few orange drops splash out from the button. About 1.9 seconds.
      To dark:  the deep green theme spills over the light page.
      To light: the cream theme spills over the dark page.
 
@@ -14,7 +14,7 @@
 (() => {
   'use strict';
 
-  const DURATION = 1400;
+  const DURATION = 1900;
   const DROP_COLOUR = '#f26522';
   let busy = false;
   let styleReady = false;
@@ -147,7 +147,7 @@
         { transform: 'translate(0,0) scale(.4)', opacity: 1 },
         { transform: `translate(${dx}px,${dy}px) scale(1)`, opacity: 1, offset: 0.6 },
         { transform: `translate(${dx * 1.08}px,${dy * 1.08 + 12}px) scale(.6)`, opacity: 0 }
-      ], { duration: 800 + Math.random() * 400, delay: Math.random() * 150, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+      ], { duration: 1100 + Math.random() * 500, delay: Math.random() * 150, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
     }
     document.body.append(layer);
     return layer;
