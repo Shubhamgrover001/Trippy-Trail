@@ -16,6 +16,7 @@
  *   - Theme (light / dark / system)
  *   - Quick compare card deck and its dotted trail (#next-memory)
  *   - Sky: sun, meteors and day/night light
+ *   - FAQ (one answer open at a time)
  *   - Policy pop-ups, contact links, collaborate photo, next-departure chip
  *   - Pointer light and theme reveal, floating chat button, Meet Mukul photo stack
  *
@@ -3187,6 +3188,21 @@
       if (visible) section.classList.add('trail-seen');
     }, { rootMargin: '-15% 0px' }).observe(inner);
   } else section.classList.add('trail-seen', 'trail-playing');
+})();
+
+/* FAQ: one answer open at a time. Newer browsers do this from name="faq"; this covers older ones too
+   and keeps the tapped question in place when a longer answer above it closes. */
+(() => {
+  const items = Array.from(document.querySelectorAll('.faq-list details'));
+  items.forEach(item => item.querySelector('summary').addEventListener('click', event => {
+    if (item.open) return;
+    const summary = event.currentTarget;
+    const before = summary.getBoundingClientRect().top;
+    items.forEach(other => { if (other !== item) other.open = false; });
+    requestAnimationFrame(() => {
+      window.scrollBy({ top: summary.getBoundingClientRect().top - before, behavior: 'instant' });
+    });
+  }));
 })();
 
 /* Policy pop-ups (cancellation, refunds...). Text is 'Pending owner approval'; the buttons are hidden until the owner confirms. */
