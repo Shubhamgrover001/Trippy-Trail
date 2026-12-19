@@ -374,17 +374,17 @@ body.terms .end {
 
 /* ==========================================================================
    Palette v2 (client brief, 17 Dec 2026), light mode only, same as the home page:
-   Cream 60% #FFD8A8 (page), Sage green 30% #9BB7A6 (hero card and closing card),
+   Pale off-white 60% #F6F7F3 (page), Sage green 30% #9BB7A6 (hero card and closing card),
    logo orange 10% #F26522 (accents). Text stays dark green. Dark mode is unchanged.
    ========================================================================== */
 html:not([data-theme=dark]) body.terms {
-  --paper: #ffd8a8;
-  --card: #fff1de;
+  --paper: #f6f7f3;
+  --card: #ffffff;
   --ink: #1d4a35;
   --muted: #3f5549;
-  --line: #e7bd8a;
-  --soft: #ffe6c7;
-  background: #ffd8a8;
+  --line: #d7dfd7;
+  --soft: #e9efe9;
+  background: #f6f7f3;
 }
 
 html:not([data-theme=dark]) body.terms .hero>.wrap:first-child {
@@ -404,7 +404,7 @@ html:not([data-theme=dark]) body.terms .hero .meta button {
 
 html:not([data-theme=dark]) body.terms .hero .meta button:hover {
   background: #1d4a35;
-  color: #ffd8a8;
+  color: #f6f7f3;
 }
 
 html:not([data-theme=dark]) body.terms .glance li:nth-child(even) .g-icon {

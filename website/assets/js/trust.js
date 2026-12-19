@@ -78,7 +78,7 @@
       if (review.verified) head.append(el('span', 'lr-badge', 'Verified traveller'));
       card.append(head, el('h3', '', review.title), el('p', 'lr-body', review.body));
       const date = String(review.createdAt || '').slice(0, 10);
-      card.append(el('p', 'lr-meta', `${review.name} · ${TRIP_NAMES[review.tripId] || review.tripId}${date ? ` · ${date}` : ''}`));
+      card.append(el('p', 'lr-meta', `${review.name}, ${TRIP_NAMES[review.tripId] || review.tripId}${date ? `, ${date}` : ''}`));
       list.append(card);
     }
     if (window.TrippyCapRows) window.TrippyCapRows(list);

@@ -417,11 +417,6 @@ em {
   pointer-events: none;
 }
 
-.art-coordinate {
-  position: absolute;
-  white-space: nowrap;
-}
-
 .photo-status {
   position: absolute;
   top: 18px;
@@ -450,23 +445,6 @@ em {
 
 .photo-status.small {
   gap: 4px;
-}
-
-.hero-image-caption {
-  position: absolute;
-  align-items: flex-end;
-  justify-content: space-between;
-  color: var(--white);
-}
-
-.hero-image-caption>span {
-  font-family: var(--heading);
-}
-
-.hero-image-caption .icon {
-  width: 44px;
-  height: 44px;
-  stroke-width: 1;
 }
 
 .trail-strip {
@@ -575,11 +553,6 @@ em {
   inset: 65% 0 0;
   background: linear-gradient(transparent,rgba(13,23,32,.35));
   pointer-events: none;
-}
-
-.destination-label {
-  position: absolute;
-  z-index: 2;
 }
 
 .card-arrow {
@@ -1900,18 +1873,6 @@ body {
   isolation: isolate;
 }
 
-.hero:before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -80px -60px auto auto;
-  width: 680px;
-  height: 680px;
-  border-radius: 50%;
-  background: radial-gradient(circle,#faded07a 0,transparent 67%);
-  pointer-events: none;
-}
-
 .hero-copy {
   padding: 0 0 13px;
   position: relative;
@@ -1924,16 +1885,6 @@ body {
   gap: 10px;
   text-transform: uppercase;
   white-space: normal;
-}
-
-.live-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: var(--orange);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5px #f2652212;
-  flex-shrink: 0;
 }
 
 .hero h1 {
@@ -2028,30 +1979,6 @@ body {
   background: linear-gradient(transparent,#0d2017c4);
 }
 
-.art-coordinate {
-  top: 22px;
-  left: 23px;
-  transform: none;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: #fbf8f4d9;
-  border: 1px solid #ffffff8f;
-  backdrop-filter: blur(10px);
-  padding: 8px 12px;
-  border-radius: 30px;
-  color: #183b2b;
-  font-size: 11px;
-  letter-spacing: 1.4px;
-  font-weight: 600;
-}
-
-.art-coordinate .icon {
-  width: 13px;
-  height: 13px;
-  stroke-width: 1.7;
-}
-
 .hero-art>.photo-status {
   left: 23px;
   bottom: 19px;
@@ -2061,35 +1988,6 @@ body {
   border-radius: 20px;
   padding: 7px 10px;
   border-color: #ffffff1f;
-}
-
-.hero-image-caption {
-  bottom: 32px;
-  left: auto;
-  right: 27px;
-  display: block;
-  text-align: right;
-  z-index: 2;
-}
-
-.hero-image-caption>span {
-  font-size: 32px;
-  line-height: 1.08;
-  letter-spacing: -1.5px;
-}
-
-.hero-image-caption em {
-  font-family: var(--heading);
-  font-size: 42px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -2.4px;
-  color: var(--lime);
-  font-style: normal;
-}
-
-.hero-image-caption>.icon {
-  display: none;
 }
 
 .hero-ticket {
@@ -2176,48 +2074,6 @@ body {
 .hero-ticket>button .icon {
   width: 20px;
   height: 20px;
-}
-
-.scene-picker {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #f4eee3;
-  border: 1px solid #ece1ce;
-  border-radius: 50px;
-  padding: 6px;
-  margin-top: 23px;
-  width: 100%;
-}
-
-.scene-picker button {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  padding: 8px 8px;
-  border-radius: 30px;
-  transition: background .25s,color .25s;
-}
-
-.scene-picker button>span {
-  font-size: 11px;
-  opacity: .6;
-}
-
-.scene-picker button.active {
-  background: var(--forest);
-  color: var(--lime);
-  box-shadow: 0 4px 12px #132e2110;
-}
-
-.scene-picker button:not(.active):hover {
-  background: #ece2cf;
 }
 
 .hero-bottom {
@@ -2383,7 +2239,6 @@ body {
   font-style: normal;
   font-size: 1em;
   line-height: 1.12;
-  color: #f26522;
   letter-spacing: -.065em;
 }
 
@@ -2526,24 +2381,6 @@ body {
   border-radius: 20px;
   padding: 6px 8px;
   background: #173728d6;
-}
-
-.destination-label {
-  font-size: 11px;
-  left: 19px;
-  bottom: 22px;
-  letter-spacing: .5px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.destination-label:before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  background: var(--lime);
-  border-radius: 50%;
 }
 
 .card-arrow {
@@ -2725,7 +2562,6 @@ body {
   font-style: normal;
   font-weight: 800;
   letter-spacing: -.07em;
-  color: var(--lime);
 }
 
 .text-link.light {
@@ -3066,7 +2902,6 @@ dialog::backdrop {
   font-family: var(--heading);
   font-weight: 800;
   font-style: normal;
-  color: #f26522;
   font-size: 1em;
   line-height: 1.1;
   letter-spacing: -2.1px;
@@ -3394,37 +3229,6 @@ html[data-motion=off] .hero-art>img {
     width: 34px;
     height: 34px;
   }
-  .hero-image-caption {
-    right: 21px;
-    bottom: 43px;
-  }
-  .hero-image-caption>span {
-    font-size: 25px;
-  }
-  .hero-image-caption em {
-    font-size: 34px;
-  }
-  .scene-picker {
-    gap: 3px;
-    padding: 5px;
-    margin-top: 18px;
-  }
-  .scene-picker button {
-    font-size: 11px;
-    gap: 5px;
-    padding-inline: 4px;
-    min-height: 37px;
-  }
-  .scene-picker button>span {
-    font-size: 11px;
-  }
-  .art-coordinate {
-    font-size: 11px;
-    padding: 7px 9px;
-    top: 18px;
-    left: 18px;
-    letter-spacing: 1px;
-  }
   .hero-art>.photo-status {
     font-size: 11px;
     left: 18px;
@@ -3545,11 +3349,6 @@ html[data-motion=off] .hero-art>img {
     left: 10px;
     top: 12px;
     padding: 5px 7px;
-  }
-  .destination-label {
-    left: 14px;
-    bottom: 19px;
-    font-size: 11px;
   }
   .card-arrow {
     width: 30px;
@@ -3682,10 +3481,6 @@ html[data-motion=off] .hero-art>img {
     gap: 9px;
     line-height: 1.5;
   }
-  .live-dot {
-    width: 6px;
-    height: 6px;
-  }
   .hero h1 {
     font-size: clamp(52px,14.4vw,90px);
     line-height: .98;
@@ -3724,17 +3519,6 @@ html[data-motion=off] .hero-art>img {
     transform: rotate(1deg);
     box-shadow: 0 15px 35px #132e2112;
   }
-  .art-coordinate {
-    left: 18px;
-    top: 19px;
-    font-size: 11px;
-    letter-spacing: 1.1px;
-    padding: 8px 10px;
-  }
-  .art-coordinate .icon {
-    width: 11px;
-    height: 11px;
-  }
   .hero-ticket {
     left: -7px;
     bottom: 122px;
@@ -3761,35 +3545,11 @@ html[data-motion=off] .hero-art>img {
     width: 37px;
     height: 37px;
   }
-  .hero-image-caption {
-    bottom: 47px;
-    right: 23px;
-  }
-  .hero-image-caption>span {
-    font-size: 24px;
-  }
-  .hero-image-caption em {
-    font-size: 34px;
-  }
   .hero-art>.photo-status {
     font-size: 11px;
     bottom: 15px;
     left: 18px;
     padding: 6px 8px;
-  }
-  .scene-picker {
-    margin-top: 18px;
-    padding: 5px;
-    gap: 4px;
-  }
-  .scene-picker button {
-    font-size: 11px;
-    gap: 5px;
-    min-height: 40px;
-    padding: 8px 6px;
-  }
-  .scene-picker button>span {
-    font-size: 11px;
   }
   .hero-bottom {
     margin-top: 25px;
@@ -3934,11 +3694,6 @@ html[data-motion=off] .hero-art>img {
     top: 16px;
     font-size: 11px;
     padding: 6px 8px;
-  }
-  .destination-label {
-    left: 21px;
-    bottom: 23px;
-    font-size: 11px;
   }
   .card-arrow {
     height: 37px;
@@ -4338,9 +4093,6 @@ html[data-motion=off] .hero-art>img {
   }
   .hero-ticket {
     width: 246px;
-  }
-  .scene-picker button {
-    font-size: 11px;
   }
   .trip-image {
     height: 270px;
@@ -8236,7 +7988,6 @@ html[data-motion=off] .gallery-photo-button:hover>img {
 .review-dialog h2 em {
   font: inherit;
   font-style: normal;
-  color: #f26522;
 }
 
 #review-dialog-note {
@@ -8788,254 +8539,8 @@ html[data-motion=off] .gallery-photo-button:hover>img {
   display: none;
 }
 
-.theme-footer-trigger {
-  margin-left: auto;
-  min-height: 38px;
-  white-space: nowrap;
-}
-
 .footer-social {
   margin-left: 0;
-}
-
-.theme-dialog {
-  width: min(600px,calc(100% - 32px));
-  padding: 34px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  overflow-y: auto;
-  color: var(--forest);
-}
-
-.theme-dialog .dialog-close {
-  top: 20px;
-  right: 20px;
-}
-
-.theme-dialog>.eyebrow {
-  color: var(--text-muted);
-  font-size: 11px;
-  margin-bottom: 18px;
-  padding-right: 42px;
-}
-
-.theme-dialog h2 {
-  font-size: 38px;
-  line-height: 1.1;
-  letter-spacing: -1.6px;
-  padding-right: 35px;
-}
-
-.theme-dialog>p.theme-description {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-muted);
-  margin-top: 13px;
-  max-width: 420px;
-}
-
-.theme-choices {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 12px;
-  border: 0;
-  padding: 0;
-  margin: 26px 0 0;
-  min-width: 0;
-}
-
-.theme-choice {
-  position: relative;
-  display: block;
-  min-width: 0;
-  cursor: pointer;
-}
-
-.theme-choice>input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  margin: 0;
-  inset: 0;
-}
-
-.theme-choice-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 9px 9px 14px;
-  height: 100%;
-  background: var(--surface);
-  transition: border-color .18s,box-shadow .18s,transform .18s;
-}
-
-.theme-choice:hover .theme-choice-card {
-  transform: translateY(-2px);
-  border-color: var(--orange);
-}
-
-.theme-choice>input:checked+.theme-choice-card {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 2px var(--orange);
-}
-
-.theme-choice>input:focus-visible+.theme-choice-card {
-  outline: 3px solid var(--forest);
-  outline-offset: 5px;
-}
-
-.theme-choice-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 11px 4px 0;
-  font-size: 13px;
-  font-weight: 600;
-  gap: 6px;
-}
-
-.theme-choice-caption>.icon {
-  width: 16px;
-  height: 16px;
-  color: var(--orange);
-  opacity: 0;
-}
-
-.theme-choice>input:checked+.theme-choice-card .theme-choice-caption>.icon {
-  opacity: 1;
-}
-
-.theme-choice-detail {
-  display: block;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.5;
-  margin: 4px 4px 0;
-}
-
-.theme-swatch {
-  display: block;
-  position: relative;
-  height: 90px;
-  border: 1px solid #e8dcc6;
-  border-radius: 10px;
-  background: #faf7f2;
-  overflow: hidden;
-  padding: 11px;
-}
-
-.theme-swatch:before {
-  content: "";
-  display: block;
-  height: 6px;
-  width: 38%;
-  border-radius: 5px;
-  background: #193c2c;
-  box-shadow: 0 12px 0 #e5d7bd;
-}
-
-.theme-swatch:after {
-  content: "";
-  position: absolute;
-  left: 11px;
-  bottom: 12px;
-  width: 32px;
-  height: 13px;
-  border-radius: 10px;
-  background: #f26522;
-}
-
-.theme-swatch .swatch-mountain {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 66%;
-  height: 70%;
-  background: #8cae9e;
-  clip-path: polygon(0 100%,45% 15%,100% 100%);
-}
-
-.theme-swatch .swatch-sun {
-  position: absolute;
-  right: 21px;
-  top: 20px;
-  width: 16px;
-  height: 16px;
-  background: #eda988;
-  border-radius: 50%;
-}
-
-.theme-swatch-dark {
-  background: #0a1912;
-  border-color: #385145;
-}
-
-.theme-swatch-dark:before {
-  background: #f5f0e7;
-  box-shadow: 0 12px 0 #456456;
-}
-
-.theme-swatch-dark:after {
-  background: #f9d8c9;
-}
-
-.theme-swatch-dark .swatch-mountain {
-  background: #3b5448;
-}
-
-.theme-swatch-dark .swatch-sun {
-  background: #f9d8c9;
-  box-shadow: 0 0 12px #f9d8c936;
-}
-
-.theme-swatch-system {
-  background: linear-gradient(90deg,#faf7f2 50%,#0a1912 50%);
-  border-color: #8ba096;
-}
-
-.theme-swatch-system:before {
-  background: #204d38;
-  box-shadow: 0 12px 0 #88a195;
-}
-
-.theme-swatch-system .swatch-mountain {
-  background: #3b5448;
-}
-
-.theme-swatch-system .swatch-sun {
-  background: #f9d8c9;
-}
-
-.theme-selected-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 25px;
-  padding-top: 21px;
-  border-top: 1px solid var(--line);
-}
-
-.theme-selected-note strong {
-  font-size: 12px;
-  font-weight: 600;
-  display: block;
-}
-
-.theme-selected-note p {
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.theme-done {
-  min-height: 43px;
-  padding: 11px 22px;
-  font-size: 11px;
-  flex-shrink: 0;
 }
 
 .scenic-night-stars,
@@ -9102,14 +8607,6 @@ html[data-theme="dark"] :is(.section-heading .eyebrow,.collaboration-copy>.eyebr
   color: #cec0a5;
 }
 
-html[data-theme="dark"] .hero:before {
-  background: radial-gradient(circle,#4b7c652b 0,transparent 67%);
-}
-
-html[data-theme="dark"] :is(.section-heading h2 em,.collaboration-copy h2 em,.plan-dialog h2 em,.photo-dialog h2 em) {
-  color: var(--orange);
-}
-
 html[data-theme="dark"] :is(.button-orange,.header-actions .button) {
   background: var(--orange);
   color: #10261c;
@@ -9144,7 +8641,7 @@ html[data-theme="dark"] .hero-art {
   border: 1px solid #4962564d;
 }
 
-html[data-theme="dark"] :is(.hero-image-caption,.destination-label,.journal-caption,.trip-dialog-art>div) {
+html[data-theme="dark"] :is(.journal-caption,.trip-dialog-art>div) {
   color: #f9f6f1;
 }
 
@@ -9165,21 +8662,6 @@ html[data-theme="dark"] :is(.hero-ticket small,.hero-ticket>div>span) {
 
 html[data-theme="dark"] .hero-ticket>button {
   color: #0d2017;
-}
-
-html[data-theme="dark"] .scene-picker {
-  background: #10281d;
-  border-color: #23543d;
-}
-
-html[data-theme="dark"] .scene-picker button.active {
-  background: var(--accent-lime);
-  color: var(--accent-ink);
-  box-shadow: 0 4px 18px #f2652212;
-}
-
-html[data-theme="dark"] .scene-picker button:not(.active):hover {
-  background: #1f4b36;
 }
 
 html[data-theme="dark"] .hero-bottom {
@@ -9300,10 +8782,6 @@ html[data-theme="dark"] .plan-banner {
 html[data-theme="dark"] .plan-banner:after {
   border-color: #f2652229;
   box-shadow: 0 0 0 35px #f2652208,0 0 0 70px #f2652205;
-}
-
-html[data-theme="dark"] .plan-banner h2 em {
-  color: var(--accent-lime);
 }
 
 html[data-theme="dark"] :is(.plan-banner-body>div>p,.banner-note) {
@@ -9522,76 +9000,8 @@ html[data-theme="dark"] .scenic-trail figcaption>span:last-child {
     height: 34px;
     min-height: 34px;
   }
-  .theme-footer-trigger {
-    width: auto;
-    padding: 8px 12px;
-  }
-  .theme-footer-trigger>span {
-    display: inline;
-  }
   .footer-top {
     flex-wrap: wrap;
-  }
-  .theme-footer-trigger {
-    margin-left: 0;
-  }
-  .theme-dialog {
-    padding: 29px 22px;
-  }
-  .theme-dialog h2 {
-    font-size: 33px;
-  }
-  .theme-choices {
-    gap: 10px;
-  }
-  .theme-choice-caption {
-    font-size: 12px;
-  }
-  .theme-choice-detail {
-    font-size: 11px;
-  }
-}
-
-@media(max-width:440px) {
-  .theme-choices {
-    grid-template-columns: 1fr;
-    margin-top: 21px;
-    gap: 10px;
-  }
-  .theme-choice-card {
-    display: grid;
-    grid-template-columns: 82px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 13px;
-    padding: 8px;
-    align-items: center;
-    border-radius: 14px;
-  }
-  .theme-swatch {
-    height: 64px;
-    grid-row: 1/3;
-  }
-  .theme-choice-caption {
-    margin: 0 5px 0 0;
-    align-self: end;
-    font-size: 13px;
-  }
-  .theme-choice-detail {
-    margin: 3px 5px 0 0;
-    align-self: start;
-    font-size: 11px;
-  }
-  .theme-selected-note {
-    align-items: flex-start;
-  }
-  .theme-selected-note p {
-    max-width: 190px;
-  }
-  .theme-dialog h2 {
-    font-size: 31px;
-  }
-  .theme-done {
-    padding-inline: 19px;
   }
 }
 
@@ -9609,15 +9019,6 @@ html[data-theme="dark"] .scenic-trail figcaption>span:last-child {
   .theme-trigger {
     height: 32px;
     min-height: 32px;
-  }
-  .theme-footer-trigger {
-    width: auto;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .theme-choice-card {
-    transition: none;
   }
 }
 
@@ -10428,10 +9829,6 @@ html[data-theme="dark"] .review-dialog {
   box-shadow: 0 35px 130px #0000009c;
 }
 
-html[data-theme="dark"] .review-dialog h2 em {
-  color: var(--orange);
-}
-
 html[data-theme="dark"] #review-dialog-note {
   color: var(--text-muted);
 }
@@ -10524,27 +9921,8 @@ html[data-theme="dark"] #review-form-note {
   background: linear-gradient(115deg,#f2ebde 0%,#f4eee4 56%,#efe7d8 100%);
 }
 
-.memory-route {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  color: #7ba390;
-  opacity: .36;
-}
 
-.memory-route path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-dasharray: 5 7;
-}
 
-.memory-route circle {
-  fill: #f26522;
-  stroke: none;
-}
 
 .memory-copy,
 .memory-scene-wrap {
@@ -10579,8 +9957,10 @@ html[data-theme="dark"] #review-form-note {
 }
 
 .memory-copy h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
   font-style: normal;
-  color: #f26522;
 }
 
 .memory-description {
@@ -10771,14 +10151,7 @@ html[data-theme="dark"] .memory-bridge-inner {
   border-color: #286146;
 }
 
-html[data-theme="dark"] .memory-route {
-  color: #c1af8d;
-  opacity: .28;
-}
 
-html[data-theme="dark"] .memory-route circle {
-  fill: #f26522;
-}
 
 html[data-theme="dark"] .memory-copy>.eyebrow {
   color: #d4c7af;
@@ -10790,10 +10163,6 @@ html[data-theme="dark"] .memory-copy>.eyebrow>span {
 
 html[data-theme="dark"] .memory-copy h2 {
   color: #faf7f2;
-}
-
-html[data-theme="dark"] .memory-copy h2 em {
-  color: #f26522;
 }
 
 html[data-theme="dark"] .memory-description {
@@ -10978,9 +10347,6 @@ html[data-theme="dark"] .memory-card:focus-visible {
   .memory-photo-note {
     margin-top: 9px;
     min-height: 25px;
-  }
-  .memory-route {
-    opacity: .22;
   }
 }
 
@@ -11359,8 +10725,10 @@ html[data-theme="dark"] .trip-itinerary-status {
 }
 
 .faq-intro h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
   font-style: normal;
-  color: var(--orange-text);
 }
 
 .faq-intro p:not(.eyebrow) {
@@ -11574,7 +10942,6 @@ html[data-theme="dark"] .trip-itinerary-status {
   .card-book-button,
   .trip-detail-tabs button,
   .review-source-tabs button,
-  .scene-picker button,
   .trip-footer button,
   .preview-tools-link,
   .footer-policies button,
@@ -11596,10 +10963,12 @@ html[data-theme="dark"] .trip-itinerary-status {
     min-height: 44px;
   }
   .footer-social,
-  .memory-gallery-link,
   .footer-collaborate {
     padding-block: 8px;
     margin-block: -8px;
+  }
+  .memory-gallery-link {
+    min-height: 44px;
   }
   .text-link {
     display: inline-flex;
@@ -11617,11 +10986,6 @@ html[data-theme="dark"] .trip-itinerary-status {
 }
 
 /* QA2 contrast */
-html:not([data-theme="dark"]) .section-heading h2 em,
-html:not([data-theme="dark"]) #faq-title em {
-  color: #f26522;
-}
-
 .form-field label span {
   opacity: 1;
   color: #51645b;
@@ -11673,28 +11037,6 @@ html {
   transform: translateY(-2px);
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -140px;
-  bottom: -70px;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  background: radial-gradient(circle,#f265221f 0,transparent 68%);
-  pointer-events: none;
-}
-
-@keyframes blob-drift {
-  from {
-    transform: translate3d(0,0,0) scale(1);
-  }
-  to {
-    transform: translate3d(60px,-40px,0) scale(1.15);
-  }
-}
-
 @keyframes fab-ring {
   0% {
     box-shadow: 0 0 0 0 #52756566;
@@ -11706,10 +11048,6 @@ html {
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .hero::before,
-  .hero::after {
-    animation: blob-drift 16s ease-in-out infinite alternate;
-  }
   .wa-fab {
     animation: fab-ring 2.8s ease-out infinite;
   }
@@ -12000,8 +11338,6 @@ html[data-theme="dark"] .booking-field-error {
 #footer-support a {
   color: inherit;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   margin-right: 12px;
 }
 
@@ -12726,7 +12062,6 @@ html[data-theme="dark"] .trip-details-actions .button-outline:hover {
 }
 
 /* Category badges */
-.destination-label,
 .review-badge,
 .trip-place-tags span,
 .booking-small-badge,
@@ -12802,10 +12137,6 @@ html[data-theme="dark"] :is(.collaboration-description,.collaboration-note,.jour
 }
 
 html[data-theme="dark"] :is(.trip-day-number,.trip-subheading>span,.desktop-nav>a[aria-current],.desktop-nav>a.is-active) {
-  color: var(--orange-text);
-}
-
-.collaboration-copy h2 em {
   color: var(--orange-text);
 }
 
@@ -12901,9 +12232,7 @@ html.motion-paused .plan-banner-top>span,
 html.motion-paused .wa-fab,
 html.motion-paused .wa-fab::before,
 html.motion-paused .wa-fab::after,
-html.motion-paused .sky-meteor,
-html.motion-paused .hero::before,
-html.motion-paused .hero::after {
+html.motion-paused .sky-meteor {
   animation-play-state: paused !important;
 }
 
@@ -12912,13 +12241,6 @@ html.motion-paused .hero::after {
    ========================================================================== */
 
 /* ===== UX upgrade, Dec 2026: hero facts, next-departure chip, mobile contact bar ===== */
-.hero-facts {
-  margin: 10px 0 0;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--text-primary);
-  letter-spacing: .1px;
-}
 
 .next-batch-chip {
   display: flex;
@@ -12944,15 +12266,6 @@ html.motion-paused .hero::after {
 .next-batch-chip:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 3px;
-}
-
-.nb-pulse {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #2f9e5b;
-  box-shadow: 0 0 0 0 #2f9e5b88;
 }
 
 .nb-text {
@@ -12982,25 +12295,6 @@ html.motion-paused .hero::after {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  .nb-pulse {
-    animation: nb-pulse 2.2s ease-out infinite;
-  }
-}
-
-@keyframes nb-pulse {
-  0% {
-    box-shadow: 0 0 0 0 #2f9e5b88;
-  }
-  80%,
-  100% {
-    box-shadow: 0 0 0 10px #2f9e5b00;
-  }
-}
-
-html.motion-paused .nb-pulse {
-  animation-play-state: paused;
-}
 
 @media (max-width:420px) {
   .next-batch-chip {
@@ -13108,13 +12402,9 @@ html.motion-paused .nb-pulse {
     animation-delay: .16s;
   }
   .hero-description,
-  .hero-facts,
   .next-batch-chip,
   .hero-ctas {
     animation: fade-up .8s var(--ease-out-expo) both;
-  }
-  .hero-facts {
-    animation-delay: .25s;
   }
   .next-batch-chip {
     animation-delay: .32s;
@@ -13142,17 +12432,10 @@ html.motion-paused .nb-pulse {
     }
   }
   /* Expressive shape morph on trip photos */
-  .trip-image {
-    transition: border-radius .7s var(--spring);
-  }
-  .trip-image img {
+    .trip-image img {
     transition: scale .8s var(--ease-out-expo);
   }
-  .trip-card:hover .trip-image,
-  .trip-card:focus-within .trip-image {
-    border-radius: 28px 28px 72px 28px;
-  }
-  .trip-card:hover .trip-image img,
+    .trip-card:hover .trip-image img,
   .trip-card:focus-within .trip-image img {
     scale: 1.06;
   }
@@ -13174,13 +12457,6 @@ html.motion-paused .nb-pulse {
     scale: .96;
   }
   /* Section heading accent draws an underline once revealed */
-  .section-heading h2 em {
-    background: linear-gradient(90deg,#f26522,#f99c70) no-repeat 0 92%/0% .12em;
-    transition: background-size 1s var(--ease-out-expo) .25s;
-  }
-  .section-heading.is-visible h2 em {
-    background-size: 100% .12em;
-  }
 }
 
 @keyframes line-rise {
@@ -13310,11 +12586,6 @@ html.hero-in-view .wa-fab {
   display: none !important;
 }
 
-@media (max-width:980px) {
-  .hero-image-caption {
-    display: none;
-  }
-}
 
 /* QA: disabled date select must look disabled; scene picker fits at 320; mobile bar label on one line */
 select:disabled {
@@ -13324,12 +12595,6 @@ select:disabled {
 }
 
 @media (max-width:360px) {
-  .scene-picker button {
-    white-space: normal;
-    min-width: 0;
-    line-height: 1.15;
-    text-align: center;
-  }
   .mobile-contact-bar a {
     font-size: 13px;
     gap: 5px;
@@ -13587,11 +12852,13 @@ body {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(26px) saturate(1.3);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
 }
 
 .itinerary-dialog::backdrop {
-  background: #0b1a1299;
+  background: #0b1a1259;
   backdrop-filter: blur(3px);
 }
 
@@ -13777,7 +13044,9 @@ html[data-theme="dark"] {
   justify-content: flex-end;
   margin: 0 -30px 6px;
   padding: 12px 14px;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -14749,29 +14018,68 @@ html:not([data-theme="dark"]) .journal-quote .quote-foot {
 
 /* ==========================================================================
    PART 15. Palette v2 (client brief, 17 Dec 2026), light mode only:
-   Cream 60% #FFD8A8 (page), Sage green 30% #9BB7A6 (section bands), logo orange 10% #F26522 (accents).
+   Pale off-white 60% #F6F7F3 (page), Sage green 30% #9BB7A6 (section bands), logo orange 10% #F26522 (accents).
    Text stays dark green so it is readable on both. Dark mode is unchanged.
    ========================================================================== */
 html:not([data-theme="dark"]) {
-  --cream: #ffd8a8;
+  --cream: #f6f7f3;
   --green: #9bb7a6;
-  --paper: #ffd8a8;
-  --line: #e7bd8a;
-  --surface-raised: #fff1de;
-  --sage: #fff1de;
-  --sage-hover: #ffe6c7;
-  --teal-soft: #fff1de;
-  --teal-hover: #ffe6c7;
+  --paper: #f6f7f3;
+  --line: #d7dfd7;
+  --surface-raised: #ffffff;
+  --sage: #e9efe9;
+  --sage-hover: #dde6dd;
+  --teal-soft: #e9efe9;
+  --teal-hover: #dde6dd;
 }
 
-/* Page sky behind everything: flat cream. */
+/* Page sky: off-white all day while the sun crosses it, with a soft orange glow low down at sunset. */
 html:not([data-theme="dark"]) .sky-light-dawn,
 html:not([data-theme="dark"]) .sky-light-noon {
-  background: #ffd8a8;
+  background: #f6f7f3;
 }
 
 html:not([data-theme="dark"]) .sky-light-dusk {
+  background: radial-gradient(ellipse 95% 60% at 92% 100%,#f2652255 0%,#f2652222 48%,transparent 76%);
+}
+
+/* Small boxes that were beige on the old cream page. */
+html:not([data-theme="dark"]) :is(.desktop-nav, .trip-duration, .gallery-filter:not(.active), .gallery-photo-button, .back-top, .ticket-icon) {
+  background-color: #e9efe9;
+}
+
+html:not([data-theme="dark"]) :is(.side-tip, .section-intro.how-intro, .custom-trail, .memory-bridge-inner, .reviews-empty) {
+  background: #fff;
+  border-color: #d7dfd7;
+}
+
+html:not([data-theme="dark"]) .plan-banner {
+  background: #fde8dd;
+}
+
+/* The same inside the pop-ups: white boxes, pale green chips and buttons. */
+html:not([data-theme="dark"]) :is(.trip-essential-grid>div, .trip-inclusion-box, .trip-good-to-know>div) {
+  background: #fff;
+  border-color: #d7dfd7;
+}
+
+html:not([data-theme="dark"]) :is(.trip-place-tags>li, .trip-itinerary-day summary, .trip-itinerary-day summary:hover, .dialog-close:not(.itinerary-close), .review-dialog-close, .booking-close, .booking-progress, .booking-group-status, .booking-summary, .traveller-stepper button, .photo-upload-box) {
+  background: #e9efe9;
+  border-color: #d7dfd7;
+}
+
+html:not([data-theme="dark"]) {
+  scrollbar-color: #9bb7a6 transparent;
+}
+
+html:not([data-theme="dark"]) .gallery-scroll {
+  scrollbar-color: #f26522 #dde6dd;
+}
+
+/* "Next trip" in the header is plain text, not a highlighted label. */
+.header-actions>.demo-tag {
   background: none;
+  border-color: transparent;
 }
 
 /* Sage green bands: the marquee strip and these sections. */
@@ -14806,16 +14114,9 @@ html:not([data-theme="dark"]) .trail-strip span {
   color: #1d4a35;
 }
 
-/* Orange accent words on sage: an orange highlighter stroke under dark text (orange text on sage is unreadable). */
-html:not([data-theme="dark"]) :is(#how-booking-works, #next-memory, #collaborate, #faq, #contact, .site-footer) :is(h2, h3) em {
-  color: #1d4a35;
-  background: linear-gradient(transparent 60%, #f26522 60%, #f26522 92%, transparent 92%);
-  padding-inline: 2px;
-}
-
 /* Contact cards: cream cards on the sage panel. */
 html:not([data-theme="dark"]) #contact .contact-card {
-  background: #fff1de;
+  background: #ffffff;
   border-color: #83a291;
   color: #1d4a35;
 }
@@ -14837,7 +14138,6 @@ html:not([data-theme="dark"]) #contact .contact-card :is(small, b) {
    2. Looping decorations get their own graphics-card layer, so they don't repaint the page. */
 .gallery-location,
 .hero-ticket,
-.art-coordinate,
 .photo-status {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -14860,10 +14160,444 @@ html:not([data-theme="dark"]) #contact .contact-card :is(small, b) {
   will-change: transform;
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  .hero::before,
-  .hero::after {
-    will-change: transform;
+/* Visitors who ask their device for less transparency get a solid trip pop-up. */
+@media (prefers-reduced-transparency:reduce) {
+  .itinerary-dialog,
+  .itinerary-bar {
+    background: var(--paper);
   }
 }
 
+/* Hero tagline: a plain sentence, not a spaced-out label. */
+.hero .hero-eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+
+/* Hero photo picker: one small photo per slide. */
+.scene-picker {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.scene-picker button {
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: .72;
+  transition: opacity .25s;
+}
+
+.scene-picker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-picker button:hover,
+.scene-picker button.active {
+  opacity: 1;
+}
+
+.scene-picker button.active {
+  outline: 3px solid #f26522;
+  outline-offset: 2px;
+}
+
+.scene-picker button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (max-width:700px) {
+  .scene-picker {
+    gap: 7px;
+  }
+  .scene-picker button {
+    height: 46px;
+    border-radius: 9px;
+  }
+}
+
+/* No soft orange glows in the corners of panels. */
+.side-tip::after,
+.section-intro.how-intro::after,
+.contact-strip::before {
+  display: none;
+}
+
+/* Phones: the "another place" link sits under its text, and the departure button lines up with the text above it. */
+@media (max-width:700px) {
+  .custom-trail {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .custom-trail .text-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .nb-cta {
+    margin-left: 0;
+  }
+}
+
+/* Dark mode: brighter quiet buttons and day labels. */
+html[data-theme="dark"] :is(.trip-footer button[data-trip-details], .trip-footer .card-book-button.card-ask-price, .trip-details-actions .button-outline, .header-actions>.demo-tag) {
+  color: #e7dac2;
+}
+
+html[data-theme="dark"] .trip-itinerary-day summary>.trip-day-number {
+  color: #f69060;
+}
+
+/* Photo pop-up: the photo and the trip name stay in view while the days scroll. */
+@media (min-width:761px) {
+  .trip-dialog-art {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: 0;
+    height: min(900px,calc(100dvh - 50px));
+  }
+}
+
+/* Hover on the green sections: orange text is unreadable on sage, so the text stays dark.
+   FAQ questions fill their + button with orange; footer links have their own underline rule below. */
+html:not([data-theme="dark"]) :is(.faq-list summary, .footer-privacy):hover {
+  color: #10291d;
+}
+
+html:not([data-theme="dark"]) .faq-list summary:hover::after {
+  background: #f26522;
+  border-color: #f26522;
+  color: #10291d;
+}
+
+/* Trip pop-up close button: a quiet pale circle, darker only on hover. */
+.itinerary-dialog .itinerary-close {
+  border-radius: 50%;
+}
+
+html:not([data-theme="dark"]) .itinerary-dialog .itinerary-close {
+  background: #e9efe9;
+  color: #1d4a35;
+}
+
+html:not([data-theme="dark"]) .itinerary-dialog .itinerary-close:hover {
+  background: #d3dfd5;
+}
+
+/* "Ask about another place": orange map pin beside the text. */
+.custom-trail .text-link {
+  gap: 8px;
+}
+
+.custom-trail .text-link .icon {
+  flex: none;
+  color: #f26522;
+}
+
+/* Trip card photos keep the same rounded corners at rest and on hover. */
+.trip-image {
+  border-radius: inherit;
+}
+
+/* "The trips, side by side": an even green border on all four sides of the white panel. */
+html:not([data-theme="dark"]) #next-memory.memory-bridge {
+  padding: clamp(10px,2vw,24px);
+}
+
+.memory-bridge-inner {
+  border-radius: 18px;
+}
+
+/* "Work with us": the photo runs to the edge of the green panel, whose rounded corners clip it. */
+html:not([data-theme="dark"]) #collaborate.collaboration-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Footer text links: the thin underline turns orange and thicker on hover or keyboard focus. */
+.site-footer :is(.footer-trust dd a, .footer-policies a, .footer-policies button, .footer-collaborate, .footer-privacy, .photo-credits a) {
+  text-decoration: underline 1px currentColor;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .25s ease,text-decoration-thickness .25s ease,text-underline-offset .25s ease;
+}
+
+.site-footer :is(.footer-trust dd a, .footer-policies a, .footer-policies button, .footer-collaborate, .footer-privacy, .photo-credits a):is(:hover, :focus-visible) {
+  text-decoration-color: #f26522;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .site-footer :is(a, button) {
+    transition: none;
+  }
+}
+
+/* A brighter sun for the off-white page: golden at sunrise and midday, deeper orange at sunset. */
+html:not([data-theme="dark"]) .sky-sun-disc {
+  background: linear-gradient(180deg,#ffc07a,#f99a66);
+}
+
+html:not([data-theme="dark"]) .sky-sun-noon {
+  background: linear-gradient(180deg,#ffe27a,#ffbe6b);
+}
+
+html:not([data-theme="dark"]) .sky-sun-dusk {
+  background: linear-gradient(180deg,#fba56f,#f5793c);
+}
+
+html:not([data-theme="dark"]) .sky-sun-halo {
+  background: radial-gradient(circle,#fb9d6699 0%,#fbab7a55 32%,#fcc4a222 53%,transparent 72%);
+}
+
+/* Quick compare trail: a soft dashed line that shades from green to orange, with a small glowing dot
+   gliding along it. The shape is worked out in app.js for each screen size. */
+.memory-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.memory-route path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memory-route-line {
+  stroke: url(#memory-route-color);
+  stroke-width: 2;
+  stroke-dasharray: 6 9;
+  opacity: .75;
+}
+
+.memory-route-reveal {
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.trail-seen .memory-route-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s ease-out;
+}
+
+.memory-spark,
+.memory-goal {
+  position: absolute;
+  display: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f26522;
+  pointer-events: none;
+}
+
+.memory-goal {
+  margin: -6px 0 0 -6px;
+}
+
+.has-trail .memory-goal {
+  display: block;
+}
+
+.memory-goal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f26522;
+  opacity: 0;
+}
+
+.memory-spark {
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 0 5px #f2652226,0 0 18px 6px #f2652259;
+  opacity: 0;
+}
+
+@supports (offset-path: path("M0 0L1 1")) {
+  .has-trail .memory-spark {
+    display: block;
+  }
+}
+
+.trail-seen .memory-spark {
+  animation: trail-glide 8s 1.2s ease-in-out infinite;
+}
+
+.trail-seen .memory-goal::after {
+  animation: trail-arrive 8s 1.2s ease-out infinite;
+}
+
+#next-memory:not(.trail-playing) .memory-spark,
+#next-memory:not(.trail-playing) .memory-goal::after {
+  animation-play-state: paused;
+}
+
+/* The dot arrives at 78% of the loop; the end point then gives a soft pulse. */
+@keyframes trail-glide {
+  0% { offset-distance: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  78% { offset-distance: 100%; opacity: 1; }
+  84%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes trail-arrive {
+  0%, 76% { transform: scale(1); opacity: 0; }
+  78% { transform: scale(1); opacity: .5; }
+  98%, 100% { transform: scale(4); opacity: 0; }
+}
+
+/* Tablets: slightly smaller cards leave room for the line on both sides. */
+@media (min-width:701px) and (max-width:980px) {
+  #next-memory .memory-scenes {
+    grid-template-columns: minmax(0,clamp(192px,26vw,260px));
+  }
+}
+
+@media (max-width:700px) {
+  /* Open space above and below the cards for the line to sweep through. */
+  .memory-scene-wrap {
+    margin-top: 48px;
+  }
+  #next-memory .memory-scenes {
+    padding-bottom: 60px;
+  }
+  .memory-spark,
+  .memory-goal {
+    width: 10px;
+    height: 10px;
+  }
+  .memory-goal {
+    margin: -5px 0 0 -5px;
+  }
+}
+
+.memory-route-glow,
+.memory-route-light {
+  display: none;
+  stroke: #f26522;
+  stroke-dashoffset: .3;
+}
+
+/* Phones and tablets: dashes look choppy on small curves, so the line is solid, fades in at the start
+   and has a soft streak of light gliding along it instead of the dot. */
+@media (max-width:980px) {
+  .memory-route stop:first-child {
+    stop-opacity: 0;
+  }
+  .memory-route-line {
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+    opacity: .5;
+  }
+  .has-trail .memory-spark {
+    display: none;
+  }
+  .memory-route-glow,
+  .memory-route-light {
+    display: block;
+  }
+  .memory-route-glow {
+    stroke-width: 7;
+    stroke-dasharray: .2 2;
+    opacity: .5;
+    filter: blur(4px);
+  }
+  .memory-route-light {
+    stroke-width: 3;
+    stroke-dasharray: .14 2;
+    opacity: .85;
+    filter: blur(.6px);
+  }
+  .trail-seen .memory-route-glow {
+    animation: trail-glow 6s 1.6s cubic-bezier(.4,.1,.6,.9) infinite;
+  }
+  .trail-seen .memory-route-light {
+    animation: trail-light 6s 1.6s cubic-bezier(.4,.1,.6,.9) infinite;
+  }
+  .trail-seen .memory-goal::after {
+    animation-duration: 6s;
+    animation-delay: 1.6s;
+  }
+  #next-memory:not(.trail-playing) :is(.memory-route-glow,.memory-route-light) {
+    animation-play-state: paused;
+  }
+}
+
+/* Both streaks share one centre, and slide fully in and out so nothing pops. */
+@keyframes trail-light {
+  from { stroke-dashoffset: .19; }
+  82%, to { stroke-dashoffset: -1.05; }
+}
+
+@keyframes trail-glow {
+  from { stroke-dashoffset: .22; }
+  82%, to { stroke-dashoffset: -1.02; }
+}
+
+html[data-motion="off"] :is(.memory-spark,.memory-route-glow,.memory-route-light) {
+  display: none !important;
+}
+
+html[data-motion="off"] .memory-goal::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .memory-route-reveal {
+    stroke-dashoffset: 0;
+    transition: none !important;
+  }
+  .has-trail .memory-spark,
+  .memory-route .memory-route-glow,
+  .memory-route .memory-route-light {
+    display: none;
+  }
+  .trail-seen .memory-goal::after {
+    animation: none;
+  }
+}
+
+/* Small tablets: keep the "Groups of 8 or more" card to the right of the heading, as on laptops. */
+@media (min-width:601px) and (max-width:800px) {
+  .section-heading.trip-details-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Equal space above and below the tilted "Groups of 8 or more" card, clear of the green section above. */
+.trip-details-section.section-space {
+  padding-top: 45px;
+}
+
+.section-heading.trip-details-heading {
+  margin-bottom: 45px;
+}
+
+@media (max-width:600px) {
+  .trip-details-section.section-space {
+    padding-top: 22px;
+  }
+  .section-heading.trip-details-heading {
+    margin-bottom: 28px;
+  }
+}
