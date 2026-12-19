@@ -14601,3 +14601,73 @@ html[data-motion="off"] .memory-goal::after {
     margin-bottom: 28px;
   }
 }
+
+/* Trippy Trail logo on the "Creators welcome" tag. */
+.collaboration-sticker .logo-inline {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+/* The tag is orange in the dark theme, so a white ring keeps the round logo visible. */
+html[data-theme="dark"] .collaboration-sticker .logo-inline {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Bottom bar: Call and Trips turn orange on hover, and briefly on tap. */
+.mobile-contact-bar :is(.mcb-call,.mcb-trips):active {
+  background: #f26522;
+  color: #132e21;
+}
+
+@media (hover:hover) {
+  .mobile-contact-bar :is(.mcb-call,.mcb-trips):hover {
+    background: #f26522;
+    color: #132e21;
+    box-shadow: 0 8px 18px #f2652240;
+  }
+  .mobile-contact-bar .mcb-wa:hover {
+    background: #125c32;
+  }
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not([data-motion="off"]) .mobile-contact-bar a svg {
+    transition: transform .3s cubic-bezier(.22,.7,.2,1);
+  }
+  html:not([data-motion="off"]) .mobile-contact-bar .mcb-call:hover svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  html:not([data-motion="off"]) .mobile-contact-bar .mcb-trips:hover svg {
+    transform: translateY(-2px) scale(1.12);
+  }
+}
+
+/* Orange underline on the "Good to know" label in the trip details. */
+.trip-good-note>span {
+  text-decoration: underline;
+  text-decoration-color: #f26522;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Bonfire icon in the trip details: white lines on an orange circle. */
+.trip-bonfire-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f26522;
+  color: #fff;
+}
+
+.trip-bonfire-mark .icon {
+  width: 21px;
+  height: 21px;
+}
+
+html[data-theme="dark"] .trip-good-to-know .trip-bonfire-mark {
+  color: #fff;
+}
