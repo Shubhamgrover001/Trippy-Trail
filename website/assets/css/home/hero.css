@@ -1,0 +1,1403 @@
+/* Top of the page: headline, departure box, photo, trip finder, walking illustration and the moving strip below. */
+
+.hero {
+  display: grid;
+  gap: 66px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(64px, 6.6vw, 100px);
+  line-height: .97;
+  letter-spacing: -.075em;
+  margin-top: 28px;
+  font-weight: 800;
+}
+
+.hero h1 > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero h1 .heading-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--forest);
+  letter-spacing: -.065em;
+}
+
+/* Hero tagline: a plain sentence, not a spaced-out label. */
+.hero .hero-eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+
+.finder-field label {
+  display: block;
+  line-height: 1.5;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  color: #5b7267;
+  margin-bottom: 3px;
+}
+
+.finder-field select {
+  display: block;
+  width: 100%;
+  padding: 3px 24px 3px 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #132e21;
+  font-weight: 600;
+  min-height: 30px;
+}
+
+.finder-field {
+  min-width: 0;
+  flex: 1;
+}
+
+.finder-field.mood-field {
+  border-left: 1px solid var(--line);
+  padding-left: 23px;
+  flex: 1.1;
+}
+
+.trail-finder > button {
+  transition: background .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 54px;
+  min-width: 118px;
+  padding: 12px 18px;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.trail-finder > .finder-icon {
+  color: #f26522;
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+}
+
+.trail-finder > button:hover {
+  background: #255c42;
+}
+
+.trail-finder > button .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-visual {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  align-self: center;
+  padding: 0;
+  display: block;
+  perspective: 1200px;
+}
+
+.hero-art {
+  isolation: isolate;
+  height: 550px;
+  border-radius: 28px 110px 28px 28px;
+  position: relative;
+  transform: rotate(1.5deg);
+  box-shadow: 0 25px 65px #132e2116;
+  overflow: hidden;
+  background: #173929;
+}
+
+.hero-art > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transform: scale(1.04) translateY(var(--hero-shift, 0px));
+  will-change: transform;
+  object-position: 50% center;
+}
+
+.hero-art:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #0d2017c4);
+}
+
+.hero-art > .photo-status {
+  left: 23px;
+  bottom: 19px;
+  top: auto;
+  font-size: 11px;
+  background: #122c20d6;
+  border-radius: 20px;
+  padding: 7px 10px;
+  border-color: #ffffff1f;
+}
+
+html[data-motion=off] .hero-art > img {
+  transform: none !important;
+}
+
+.hero-art > img.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.trail-strip {
+  overflow: hidden;
+  border-block: 1px solid var(--forest);
+  display: flex;
+  align-items: center;
+  height: 76px;
+  transform: rotate(-1.2deg);
+  width: 102%;
+  margin-left: -1%;
+  border: 0;
+  z-index: 1;
+  background: var(--marquee-bg);
+  color: var(--marquee-ink);
+  box-shadow: 0 6px 0 var(--line);
+  position: relative;
+}
+
+.trail-strip > div {
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--heading);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.trail-strip > .marquee-track {
+  display: flex;
+  width: max-content;
+  justify-content: flex-start;
+  gap: 0;
+  animation: trail-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.trail-strip :is(svg, .icon) {
+  color: var(--marquee-accent);
+}
+
+html:not([data-theme="dark"]) .trail-strip {
+  --muted: #1f3b2d;
+  --text-muted: #1f3b2d;
+  --line: #83a291;
+  background: #9bb7a6;
+}
+
+html:not([data-theme="dark"]) .trail-strip span {
+  color: #1d4a35;
+}
+
+.hero-copy {
+  padding: 0 0 13px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  gap: 10px;
+  white-space: normal;
+}
+
+.heading-accent {
+  position: relative;
+  width: max-content;
+  color: var(--display-orange);
+}
+
+.heading-accent > svg {
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .7;
+}
+
+.hero-description {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 390px;
+  margin-top: 31px;
+  color: var(--text-muted);
+}
+
+.hero-ctas {
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-ticket {
+  position: absolute;
+  left: -29px;
+  bottom: 125px;
+  width: 325px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  z-index: 4;
+  padding: 16px;
+  background: #fcfbf8ef;
+  border: 1px solid white;
+  border-radius: 17px;
+  box-shadow: 0 15px 35px #10261c26;
+  transform: rotate(-3deg);
+  transition: transform .3s;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hero-ticket:hover {
+  transform: rotate(0) translateY(-3px);
+}
+
+.hero-ticket > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-ticket small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  font-weight: 600;
+  color: #5b7468;
+}
+
+.hero-ticket strong {
+  display: block;
+  font-family: var(--heading);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -.8px;
+  margin: 3px 0;
+}
+
+.hero-ticket > div > span {
+  display: block;
+  font-size: 11px;
+  color: #526b5f;
+  line-height: 1.5;
+}
+
+.hero-ticket > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--orange);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+
+.hero-ticket > button .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-ticket::before,
+.next-batch-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-ticket:hover::before {
+  inset: -10px;
+  pointer-events: auto;
+}
+
+/* The ticket's arrow turns its icon, not the whole button. */
+.hero-ticket > button:hover {
+  transform: none;
+}
+
+.hero-ticket > button > svg {
+  transition: transform .2s;
+}
+
+.hero-ticket > button:hover > svg {
+  transform: rotate(9deg);
+}
+
+.ticket-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+
+.hero-bottom {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  background: #ffffff;
+  padding: 24px 28px;
+  margin-top: 40px;
+  border: 1px solid #ece2d0;
+  border-radius: 19px;
+  box-shadow: 0 10px 35px #17392905;
+}
+
+.finder-intro {
+  flex: 0 0 244px;
+}
+
+.finder-intro > strong {
+  display: block;
+  font-family: var(--heading);
+  font-size: 20px;
+  letter-spacing: -.7px;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 43px;
+  padding-right: 43px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 21px;
+  letter-spacing: -.6px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.scenic-trail {
+  margin: 24px 0 0;
+  width: 100%;
+  max-width: 570px;
+  pointer-events: none;
+}
+
+.scenic-trail-art {
+  display: block;
+  width: 100%;
+  height: 153px;
+  overflow: hidden;
+}
+
+.scenic-night-stars,
+.scenic-moon-shade,
+html:not([data-theme="dark"]) .scenic-static-orb {
+  display: none;
+}
+
+.strip-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.strip-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.strip-logo .lg-bg {
+  fill: #132e21;
+}
+
+.strip-logo path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.next-batch-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 500px;
+  margin: 18px 0 4px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px #132e2114;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s;
+  position: relative;
+}
+
+.next-batch-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px #132e2122;
+  isolation: isolate;
+}
+
+.next-batch-chip:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.next-batch-chip:hover::before {
+  inset: 0 0 -7px;
+  pointer-events: auto;
+}
+
+/* Next departure chip: each upcoming departure fades in turn (hero.js swaps the text every 4 seconds). */
+.next-batch-chip .nb-text {
+  transition: opacity .28s ease;
+}
+
+.next-batch-chip.nb-fading .nb-text {
+  opacity: 0;
+}
+
+.nb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.nb-text strong {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+/* Keep the date together, e.g. never "24–28" on one line and "Dec" on the next. */
+.nb-text [data-next-batch] {
+  white-space: nowrap;
+}
+
+/* Green live dot before "Next departure": it pulses to show the trips are running. */
+.nb-pulse {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 9px 0 1px;
+  vertical-align: 2px;
+  border-radius: 50%;
+  background: #2f9e5b;
+  box-shadow: 0 0 0 0 #2f9e5b88;
+}
+
+.nb-cta {
+  margin-left: auto;
+  flex: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ticket-thumb {
+  overflow: hidden;
+  padding: 0;
+  background: var(--surface-raised);
+}
+
+.ticket-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-plan-button {
+  gap: 8px;
+}
+
+/* Hero photo picker: one small photo per slide. */
+.scene-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.scene-picker button {
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: .72;
+  transition: opacity .25s;
+}
+
+.scene-picker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-picker button:hover {
+  opacity: 1;
+}
+
+.scene-picker button.active {
+  opacity: 1;
+  outline: 3px solid #f26522;
+  outline-offset: 2px;
+}
+
+.scene-picker button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .finder-field label {
+  color: #cec0a5;
+}
+
+html[data-theme="dark"] .finder-field select {
+  color: var(--forest);
+}
+
+html[data-theme="dark"] .trail-finder > button {
+  background: var(--accent-lime);
+  color: var(--accent-ink);
+}
+
+html[data-theme="dark"] .trail-finder > button:hover {
+  background: #f8bea3;
+}
+
+html[data-theme="dark"] .hero-art {
+  box-shadow: 0 26px 70px #00000077;
+  border: 1px solid #4962564d;
+}
+
+html[data-theme="dark"] .trail-strip {
+  background: var(--marquee-bg);
+  color: var(--marquee-ink);
+  box-shadow: 0 6px 0 var(--line);
+}
+
+html[data-theme="dark"] .heading-accent {
+  color: var(--display-orange);
+}
+
+html[data-theme="dark"] .hero-ticket {
+  background: #143123f0;
+  border-color: #4d706085;
+  box-shadow: 0 16px 42px #00000077;
+}
+
+html[data-theme="dark"] :is(.hero-ticket small, .hero-ticket > div > span) {
+  color: #d4c7af;
+}
+
+html[data-theme="dark"] .hero-ticket > button {
+  color: #0d2017;
+}
+
+html[data-theme="dark"] .ticket-icon {
+  background: #20503a;
+  color: var(--accent-lime);
+}
+
+html[data-theme="dark"] .hero-bottom {
+  background: linear-gradient(110deg, #133022, #10271c);
+  border-color: #255b42;
+  box-shadow: 0 14px 35px #00000022;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#f6e8c9"] {
+  fill: #f26522;
+  opacity: .08;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#f4f5e9"] {
+  fill: #87a597;
+  opacity: .65;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#becfb5"] {
+  fill: #133022;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#9ab594"] {
+  fill: #3b6250;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#7e9e7c"] {
+  fill: #22523c;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#6f8d6c"] {
+  fill: #678678;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#214731"] {
+  fill: #21513b;
+}
+
+html[data-theme="dark"] .scenic-trail-art [fill="#163e2e"] {
+  fill: #1c4331;
+}
+
+html[data-theme="dark"] .scenic-trail-art [stroke="#f1f4e8"] {
+  stroke: #7d9b8d;
+  opacity: .35;
+}
+
+html[data-theme="dark"] .scenic-trail-art [stroke="#cbd7c2"] {
+  stroke: #789587;
+  opacity: .4;
+}
+
+html[data-theme="dark"] .scenic-trail-art [stroke="#587455"] {
+  stroke: #c0ad8a;
+}
+
+html[data-theme="dark"] .scenic-trail-art [stroke="#244632"],
+html[data-theme="dark"] .scenic-trail-art [stroke="#253f2e"],
+html[data-theme="dark"] .scenic-trail-art [stroke="#132f23"] {
+  stroke: #d3c5ac;
+}
+
+html[data-theme="dark"] .scenic-trail-art [stroke="#243e2d"] {
+  stroke: #e4d6bd;
+}
+
+/* The same walking illustration becomes a moonlit trail. */
+html[data-theme="dark"] .scenic-night-stars {
+  display: inline;
+  fill: #f7bda2;
+  opacity: .85;
+}
+
+html[data-theme="dark"] .scenic-moon-shade {
+  display: inline;
+  fill: var(--paper);
+}
+
+html[data-theme="dark"] #scenic-sun stop:first-child {
+  stop-color: #f8c2a8;
+}
+
+html[data-theme="dark"] #scenic-sun stop:last-child {
+  stop-color: #c4b392;
+}
+
+html[data-theme="dark"] #scenic-haze stop:first-child {
+  stop-color: #22523c;
+}
+
+html[data-theme="dark"] #scenic-haze stop:last-child {
+  stop-color: #1b4330;
+}
+
+html[data-theme="dark"] #scenic-ground stop:first-child {
+  stop-color: #375b4a;
+}
+
+html[data-theme="dark"] #scenic-ground stop:last-child {
+  stop-color: #153526;
+}
+
+html[data-theme="dark"] .nb-pulse {
+  background: #4cc27a;
+}
+
+@media (max-width: 1190px) {
+  .hero {
+    gap: 46px;
+  }
+
+  .hero h1 {
+    font-size: clamp(59px, 6.8vw, 85px);
+  }
+
+  .finder-field.mood-field {
+    padding-left: 15px;
+  }
+
+  .finder-field select,
+  .hero-ticket > div > span {
+    font-size: 11px;
+  }
+
+  .hero-art {
+    height: 515px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    max-width: 355px;
+  }
+
+  .hero-ticket {
+    width: 295px;
+    left: -17px;
+    bottom: 118px;
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .hero-ticket strong {
+    font-size: 16px;
+  }
+
+  .hero-bottom {
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .finder-intro {
+    flex-basis: 215px;
+  }
+
+  .finder-intro > strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero h1 {
+    font-size: clamp(47px, 6.7vw, 66px);
+  }
+
+  .finder-field select {
+    font-size: 13px;
+  }
+
+  .finder-field label,
+  .hero-ticket small,
+  .hero-ticket > div > span {
+    font-size: 11px;
+  }
+
+  .hero-art {
+    height: 465px;
+    border-radius: 23px 75px 23px 23px;
+  }
+
+  .hero-art > .photo-status {
+    font-size: 11px;
+    left: 18px;
+    bottom: 17px;
+  }
+
+  .trail-strip {
+    height: 66px;
+  }
+
+  .hero-eyebrow {
+    line-height: 1.7;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    margin-top: 26px;
+  }
+
+  .hero-ctas {
+    margin-top: 22px;
+  }
+
+  .hero-ctas .button {
+    font-size: 11px;
+    min-height: 48px;
+    padding: 13px 19px;
+    gap: 18px;
+  }
+
+  .hero-ticket {
+    left: -12px;
+    bottom: 124px;
+    width: 255px;
+    padding: 11px;
+    gap: 8px;
+    border-radius: 13px;
+  }
+
+  .hero-ticket strong {
+    font-size: 15px;
+  }
+
+  .hero-ticket > button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ticket-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  .hero-bottom {
+    margin-top: 6px;
+    padding: 22px;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .finder-intro {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .finder-intro > strong {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .marquee-group {
+    font-size: 18px;
+    gap: 34px;
+    padding-right: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    gap: 33px;
+  }
+
+  .trail-finder {
+    max-width: 100%;
+  }
+}
+
+.trail-finder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: auto;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (max-width: 1190px) {
+  .trail-finder {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 980px) {
+  .trail-finder {
+    flex-basis: 100%;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .trail-strip > div {
+    font-size: 11px;
+    padding-left: 22px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero h1 {
+    font-size: clamp(52px, 14.4vw, 90px);
+    line-height: .98;
+    letter-spacing: -.075em;
+    margin-top: 25px;
+  }
+
+  .hero h1 .heading-outline {
+    -webkit-text-stroke: 1px var(--forest);
+  }
+
+  .finder-field label {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .finder-field select {
+    font-size: 16px;
+    min-height: 35px;
+    font-weight: 400;
+    padding-right: 20px;
+  }
+
+  .finder-field.mood-field {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .trail-finder {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .trail-finder > .finder-icon {
+    display: none;
+  }
+
+  .trail-finder > button {
+    min-height: 49px;
+    height: 49px;
+    width: 100%;
+    font-size: 13px;
+    border-radius: 11px;
+    justify-content: space-between;
+    padding: 12px 17px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .hero-art {
+    height: 420px;
+    border-radius: 23px 78px 23px 23px;
+    transform: rotate(1deg);
+    box-shadow: 0 15px 35px #132e2112;
+  }
+
+  .hero-art > .photo-status {
+    font-size: 11px;
+    bottom: 15px;
+    left: 18px;
+    padding: 6px 8px;
+  }
+
+  .trail-strip {
+    height: 58px;
+    transform: rotate(-1.5deg);
+    width: 104%;
+    margin-left: -2%;
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+}
+
+.hero-copy {
+  padding-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .hero-eyebrow {
+    gap: 9px;
+    line-height: 1.5;
+  }
+
+  .heading-accent > svg {
+    height: 12px;
+    bottom: -9px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 375px;
+    margin-top: 25px;
+  }
+
+  .hero-ctas {
+    margin-top: 24px;
+  }
+
+  .hero-ctas .button {
+    font-size: 11px;
+    padding: 14px 19px;
+    min-height: 49px;
+    gap: 15px;
+  }
+
+  .hero-ticket {
+    left: -7px;
+    bottom: 122px;
+    width: 269px;
+    padding: 12px;
+    gap: 9px;
+    border-radius: 14px;
+    transform: rotate(-2deg);
+  }
+
+  .hero-ticket small,
+  .hero-ticket > div > span {
+    font-size: 11px;
+  }
+
+  .hero-ticket strong {
+    font-size: 16px;
+  }
+
+  .hero-ticket > button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .ticket-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .hero-bottom {
+    margin-top: 25px;
+    padding: 20px;
+    gap: 18px;
+    border-radius: 17px;
+    display: flex;
+  }
+
+  .finder-intro {
+    display: block;
+  }
+
+  .finder-intro > strong {
+    font-size: 20px;
+    margin-top: 5px;
+  }
+
+  .marquee-group {
+    font-size: 16px;
+    letter-spacing: -.2px;
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .scenic-trail {
+    margin: 20px 0 28px;
+    max-width: none;
+  }
+
+  .scenic-trail-art {
+    height: 116px;
+  }
+
+  .strip-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .scene-picker {
+    gap: 7px;
+  }
+
+  .scene-picker button {
+    height: 46px;
+    border-radius: 9px;
+  }
+}
+
+@media (pointer: coarse),(max-width: 700px) {
+  .trail-finder button {
+    min-height: 44px;
+  }
+
+  .trail-finder select {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .hero-ticket > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  .next-batch-chip {
+    flex-wrap: wrap;
+  }
+
+  .nb-cta {
+    margin-left: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .nb-cta {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 50px;
+  }
+
+  .hero-art {
+    height: 390px;
+  }
+
+  .hero-ctas .button {
+    font-size: 11px;
+    padding-inline: 16px;
+    gap: 10px;
+  }
+
+  .hero-ticket {
+    width: 246px;
+  }
+
+  .scenic-trail-art {
+    height: 107px;
+  }
+}
+
+@media (min-width: 421px) and (max-width: 1090px) {
+  .next-batch-chip {
+    flex-wrap: wrap;
+  }
+
+  .nb-cta {
+    margin-left: 0;
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .scenic-trail {
+    margin-top: 19px;
+  }
+
+  .scenic-trail-art {
+    height: 120px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .hero {
+    gap: 85px;
+  }
+}
+
+.hero {
+  position: relative;
+  grid-template-columns: 1fr 1.05fr;
+  column-gap: 38px;
+  row-gap: 0;
+  padding-top: 54px;
+  padding-bottom: 54px;
+  isolation: isolate;
+}
+
+@media (max-width: 1190px) {
+  .hero {
+    column-gap: 32px;
+    padding-top: 44px;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding-top: 45px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 36px;
+    padding-bottom: 35px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .hero h1 {
+    font-size: 103px;
+  }
+
+  .hero-art {
+    height: 610px;
+  }
+
+  .scenic-trail {
+    margin-top: 28px;
+  }
+
+  .scenic-trail-art {
+    height: 166px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art > img {
+    transform: none !important;
+  }
+
+  .next-batch-chip .nb-text {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: headline lines rise in, the arch photo opens like a window, then drifts as you scroll away */
+  .hero h1 > span {
+    display: inline-block;
+    animation: line-rise .9s var(--ease-out-expo) both;
+  }
+
+  .hero h1 > span:nth-child(2) {
+    animation-delay: .08s;
+  }
+
+  .hero h1 > span:nth-child(3) {
+    animation-delay: .16s;
+  }
+
+  .hero-art {
+    animation: arch-open 1.2s var(--ease-out-expo) .1s both;
+  }
+
+  .hero-description {
+    animation: fade-up .8s var(--ease-out-expo) both;
+  }
+
+  .hero-ctas {
+    animation: fade-up .8s var(--ease-out-expo) both;
+    animation-delay: .4s;
+  }
+
+  .hero-ticket {
+    animation: fade-up .9s var(--spring) .55s both;
+  }
+
+  .next-batch-chip {
+    animation: fade-up .8s var(--ease-out-expo) both;
+    animation-delay: .32s;
+  }
+
+  .nb-pulse {
+    animation: nb-pulse 2.2s ease-out infinite;
+  }
+
+  .nb-cta {
+    transition: scale .45s var(--spring), background-color .25s, box-shadow .25s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-art img {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% 100%;
+    }
+  }
+}
+
+/* Animations */
+@keyframes trail-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 #2f9e5b88;
+  }
+  80%, 100% {
+    box-shadow: 0 0 0 9px #2f9e5b00;
+  }
+}
+
+@keyframes line-rise {
+  from {
+    opacity: 0;
+    translate: 0 .45em;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes arch-open {
+  from {
+    clip-path: inset(38% 14% 0 14% round 220px 220px 8px 8px);
+    opacity: .4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.14;
+    translate: 0 6%;
+  }
+}

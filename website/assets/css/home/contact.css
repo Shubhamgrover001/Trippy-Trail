@@ -1,0 +1,626 @@
+/* Meet Mukul (#founder), contact cards (#contact), the phone contact bar and the WhatsApp button. */
+
+.wa-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: #3e594c;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 12px 28px #14302340;
+  transition: opacity .3s, visibility .3s, transform .3s;
+}
+
+.wa-fab[hidden],
+.contact-card[hidden],
+.mobile-contact-bar {
+  display: none;
+}
+
+.wa-fab svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The floating WhatsApp button grows a little instead of jumping up (it has no spare pseudo-element for a hover layer). */
+.wa-fab:hover {
+  transform: scale(1.04);
+}
+
+.contact-strip {
+  margin-block: 20px 70px;
+  padding: 46px clamp(22px, 4vw, 56px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #132e21 0%, #204f39 100%);
+  color: #fbe3d8;
+  overflow: hidden;
+  position: relative;
+}
+
+.contact-strip::before {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -90px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f2652255, transparent 68%);
+  display: none;
+}
+
+.contact-strip h2 {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4.2vw, 50px);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  margin: 12px 0 10px;
+  color: #ffffff;
+}
+
+.contact-strip-head > p:last-child {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e6d8bf;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+  position: relative;
+}
+
+/* Contact cards: long text (the email address) stays inside its box. */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #ffffff14;
+  border: 1px solid #ffffff26;
+  color: #ffffff;
+  min-height: 68px;
+  transition: transform .3s, background .3s, border-color .3s;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  background: #ffffff24;
+  border-color: #f9d8c9aa;
+  isolation: isolate;
+}
+
+.contact-card small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #e5d7bd;
+}
+
+.contact-card b {
+  font-size: 14px;
+  margin-top: 3px;
+  display: block;
+  overflow-wrap: break-word;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.contact-card:hover::before {
+  inset: 0 0 -7px;
+  pointer-events: auto;
+}
+
+.contact-card > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.contact-card[data-contact="email"] b {
+  font-size: 14px;
+  letter-spacing: -.1px;
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f9d8c9;
+  flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #132e21;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Bottom bar: Call and Trips turn orange on hover, and briefly on tap. */
+.mobile-contact-bar .mcb-call:active,
+.mobile-contact-bar .mcb-trips:active {
+  background: #f26522;
+  color: #132e21;
+}
+
+html.hero-in-view .wa-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+/* Meet Mukul: founder section with a fanned polaroid stack */
+.founder-section {
+  position: relative;
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.founder-name-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0 14px;
+}
+
+.founder-name-row h2 {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: .95;
+  color: var(--forest);
+}
+
+.founder-name-row h2 span {
+  color: var(--orange);
+}
+
+.founder-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 52% 40%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px #f26522, 0 12px 26px #1d4a3526;
+  flex: none;
+}
+
+.founder-lead {
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.founder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.founder-ghost {
+  background: transparent;
+  border: 1.5px solid var(--forest);
+  color: var(--forest);
+}
+
+.founder-ghost:hover {
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.founder-hint {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+html:not([data-theme="dark"]) .founder-hint {
+  color: var(--forest);
+}
+
+/* Room under the tilted photo stack so it never overlaps the meadow banner. */
+.founder-stack-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-bottom: 48px;
+}
+
+.founder-stack {
+  position: relative;
+  width: min(340px, 78vw);
+  aspect-ratio: 4/5;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.founder-stack:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 14px;
+  border-radius: 12px;
+}
+
+.founder-stack:hover .mukul-polaroid.is-top {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.mukul-polaroid {
+  --depth: 0;
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 12px 12px 46px;
+  background: #fffdf8;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px #1d4a3529, 0 2px 6px #1d4a351f;
+  transform: translate(calc(var(--depth) * 10px), calc(var(--depth) * 6px)) rotate(calc((var(--depth) * 4deg) - 3deg));
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+}
+
+.mukul-polaroid:nth-child(even) {
+  --tilt: -1;
+}
+
+.mukul-polaroid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.mukul-polaroid .polaroid-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--forest);
+  font-style: italic;
+}
+
+.mukul-polaroid.is-top {
+  transform: rotate(-2deg);
+}
+
+.mukul-polaroid:not(.is-top) {
+  opacity: calc(1 - var(--depth) * .12);
+}
+
+.mukul-polaroid.is-leaving {
+  animation: polaroid-out .42s ease;
+}
+
+.founder-wide {
+  position: relative;
+  margin: 56px 0 0;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 21/8;
+  box-shadow: 0 20px 44px #1d4a3524;
+}
+
+.founder-wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: center 100%;
+}
+
+.founder-wide figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 800;
+  line-height: 1.2;
+  top: 0;
+  bottom: auto;
+  padding: 22px 28px 70px;
+  background: linear-gradient(#0d2017a6, transparent);
+}
+
+/* The polaroid frame stays cream in dark mode, so its caption stays dark green to be readable. */
+html:not([data-theme="dark"]) #contact,
+html:not([data-theme="dark"]) #contact :is(h2, .contact-strip-head > p:last-child),
+html:not([data-theme="dark"]) #contact .contact-card small,
+html:not([data-theme="dark"]) #contact .contact-card b,
+html[data-theme="dark"] .mukul-polaroid .polaroid-cap {
+  color: #1d4a35;
+}
+
+/* Contact cards: cream cards on the sage panel. */
+html:not([data-theme="dark"]) #contact .contact-card {
+  background: #ffffff;
+  border-color: #83a291;
+  color: #1d4a35;
+}
+
+html[data-theme="dark"] .contact-card b {
+  color: #c2af8d;
+}
+
+html[data-theme="dark"] .founder-name-row h2 {
+  color: #eee5d4;
+}
+
+html[data-theme="dark"] .founder-ghost {
+  border-color: #eee5d4;
+  color: #eee5d4;
+}
+
+html[data-theme="dark"] .founder-ghost:hover {
+  background: #eee5d4;
+  color: #1d4a35;
+}
+
+html[data-theme="dark"] .mukul-polaroid {
+  background: #eee5d4;
+}
+
+@media (max-width: 900px) {
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .founder-stack-wrap {
+    padding-bottom: 40px;
+  }
+
+  .founder-wide {
+    aspect-ratio: 16/9;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wa-fab {
+    display: none !important;
+  }
+
+  .mobile-contact-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr .9fr;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 40px #0d201733;
+  }
+
+  .mobile-contact-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--paper);
+  }
+
+  .mobile-contact-bar a[hidden] {
+    display: none;
+  }
+
+  .mobile-contact-bar .mcb-wa {
+    background: #18733f;
+    color: #fff;
+  }
+
+  .mobile-contact-bar svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-contact-bar a:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  body:has(dialog[open]) .mobile-contact-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .wa-fab {
+    right: 14px;
+    bottom: 16px;
+    width: 54px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .wa-fab span {
+    display: none;
+  }
+
+  .founder-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .founder-lead {
+    font-size: 16px;
+  }
+
+  .founder-actions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .founder-wide {
+    aspect-ratio: 4/3;
+    border-radius: 20px;
+  }
+
+  .founder-wide img {
+    object-position: 32% 100%;
+  }
+
+  .founder-wide figcaption {
+    padding: 16px 18px 50px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-contact-bar a {
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-card {
+    position: relative;
+  }
+
+  .contact-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #f2652214, transparent 60%);
+  }
+
+  .contact-card:hover::after {
+    opacity: 1;
+  }
+
+  html[data-theme="dark"] .contact-card::after {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #3ea27326, transparent 60%);
+  }
+}
+
+@media (hover: hover) {
+  .mobile-contact-bar .mcb-call:hover,
+  .mobile-contact-bar .mcb-trips:hover {
+    background: #f26522;
+    color: #132e21;
+    box-shadow: 0 8px 18px #f2652240;
+  }
+
+  .mobile-contact-bar .mcb-wa:hover {
+    background: #125c32;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-fab {
+    animation: fab-ring 2.8s ease-out infinite;
+  }
+
+  .mobile-contact-bar a {
+    transition: scale .45s var(--spring), background-color .25s, box-shadow .25s;
+  }
+
+  .mobile-contact-bar a:active {
+    scale: .96;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .mobile-contact-bar a svg {
+    transition: transform .3s cubic-bezier(.22, .7, .2, 1);
+  }
+
+  html:not([data-motion="off"]) .mobile-contact-bar .mcb-call:hover svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+
+  html:not([data-motion="off"]) .mobile-contact-bar .mcb-trips:hover svg {
+    transform: translateY(-2px) scale(1.12);
+  }
+}
+
+/* Animations */
+@keyframes fab-ring {
+  0% {
+    box-shadow: 0 0 0 0 #52756566;
+  }
+  80%, 100% {
+    box-shadow: 0 0 0 18px #52756500;
+  }
+}
+
+@keyframes polaroid-out {
+  0% {
+    transform: rotate(-2deg);
+  }
+  45% {
+    transform: translate(60%, -8%) rotate(14deg);
+  }
+  100% {
+    transform: translate(calc(var(--depth) * 10px), calc(var(--depth) * 6px)) rotate(calc((var(--depth) * 4deg) - 3deg));
+  }
+}

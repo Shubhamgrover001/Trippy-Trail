@@ -1,0 +1,700 @@
+/* Header, menu, theme button and reading progress bar. */
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  width: min(1360px, calc(100% - 40px));
+  margin: 16px auto 0;
+  top: 12px;
+  border: 1px solid #ebe0cc;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #132e2104;
+}
+
+/* Frosted header once the page is scrolled: more see-through, with a stronger blur. */
+.site-header.is-scrolled {
+  box-shadow: 0 10px 36px #132e2112;
+  background: rgba(255, 255, 255, .68);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.site-header .header-inner {
+  width: calc(100% - 42px);
+  height: 76px;
+  gap: 20px;
+}
+
+/* Contact button in the header uses the call icon. */
+.site-header .button-dark {
+  gap: 8px;
+}
+
+/* Theme switch: a see-through circle that shows the frosted header behind it. On hover only
+   the icon changes: the moon (light mode) or the sun (dark mode) fills with logo orange
+   and tilts; the circle itself stays the same. */
+.site-header [data-theme-toggle] {
+  background: transparent;
+  border-color: rgba(29, 74, 53, .18);
+}
+
+.site-header [data-theme-toggle]:hover,
+.site-header [data-theme-toggle]:focus-visible,
+html[data-theme="dark"] .site-header [data-theme-toggle]:hover,
+html[data-theme="dark"] .site-header [data-theme-toggle]:focus-visible,
+html[data-theme="dark"] .desktop-nav.has-pill a[aria-current=location] {
+  background: transparent;
+}
+
+html:not([data-theme="dark"]) .site-header.is-scrolled .desktop-nav {
+  background-color: rgba(233, 239, 233, .6);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  gap: 4px;
+  border: 1px solid #f0e9db;
+  background: #f6f1e8;
+  padding: 4px;
+  border-radius: 50px;
+  font-size: 11px;
+}
+
+.desktop-nav a {
+  position: relative;
+  padding: 10px 15px;
+  border-radius: 30px;
+  transition: background .2s, color .2s;
+  color: var(--forest);
+}
+
+.desktop-nav a:after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  bottom: 7px;
+  left: 0;
+  right: 100%;
+  background: var(--orange);
+  transition: right .2s;
+  display: none;
+}
+
+.desktop-nav a:hover:after {
+  right: 0;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a[aria-current=location] {
+  background: white;
+  box-shadow: 0 2px 5px #132e2108;
+}
+
+/* Sliding pill behind the current link (added by scroll-effects.js). */
+.desktop-nav.has-pill {
+  position: relative;
+}
+
+.desktop-nav .nav-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--pill-w, 0);
+  transform: translateX(var(--pill-x, 0));
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 2px 5px #132e2108;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), width .55s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+}
+
+.desktop-nav .nav-pill.is-shown {
+  opacity: 1;
+}
+
+.desktop-nav .nav-pill.no-slide {
+  transition: opacity .3s ease;
+}
+
+.desktop-nav.has-pill a {
+  z-index: 1;
+}
+
+.desktop-nav.has-pill a[aria-current=location] {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-motion="off"] .desktop-nav .nav-pill {
+  transition: opacity .2s ease;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.header-actions .button:hover,
+html[data-theme="dark"] .header-actions .button:hover {
+  background: var(--cta-hover);
+  color: var(--cta-ink);
+}
+
+.header-actions .demo-tag b {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Contact us: on hover or keyboard focus the phone icon fills in and gives a short ring. */
+.header-actions .button .icon {
+  width: 15px;
+  height: 15px;
+  transition: fill .25s ease;
+}
+
+.header-actions .button:hover .icon,
+.header-actions .button:focus-visible .icon {
+  fill: currentColor;
+  animation: phone-ring .6s ease;
+}
+
+html[data-motion="off"] .header-actions .button:hover .icon,
+html[data-motion="off"] .header-actions .button:focus-visible .icon {
+  animation: none;
+}
+
+/* "Next trip" in the header is plain text, not a highlighted label. */
+.header-actions > .demo-tag {
+  background: none;
+  border-color: transparent;
+}
+
+.demo-tag {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: .2px;
+  color: var(--teal);
+}
+
+/* Menu button: keep the two lines in the middle of the round button at every size
+   (the button grows to 44px for easier tapping, and the lines used to stay on the left). */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header theme switch shows where a click takes you: moon in light mode, sun in dark mode. */
+.mobile-nav,
+[data-theme-toggle] .theme-sun,
+html[data-theme="dark"] [data-theme-toggle] .theme-moon {
+  display: none;
+}
+
+.mobile-nav a:active,
+.mobile-nav a.is-pressed {
+  background-color: rgba(242, 101, 34, .1);
+  color: #f26522;
+  padding-left: 14px;
+  box-shadow: inset 3px 0 0 #f26522;
+}
+
+.theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.theme-trigger .icon {
+  height: 16px;
+  width: 16px;
+}
+
+[data-theme-toggle]:hover .theme-sun,
+[data-theme-toggle]:focus-visible .theme-sun {
+  transform: rotate(45deg) scale(1.12);
+}
+
+[data-theme-toggle] .theme-moon,
+html[data-theme="dark"] [data-theme-toggle] .theme-sun {
+  display: block;
+}
+
+[data-theme-toggle]:hover .theme-moon,
+[data-theme-toggle]:focus-visible .theme-moon {
+  transform: rotate(-18deg) scale(1.12);
+}
+
+[data-theme-toggle] .icon {
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), fill .25s ease, color .25s ease;
+}
+
+[data-theme-toggle]:hover .icon,
+[data-theme-toggle]:focus-visible .icon {
+  color: #f26522;
+  fill: #f26522;
+}
+
+html[data-motion="off"] [data-theme-toggle]:hover .icon,
+html[data-motion="off"] [data-theme-toggle]:focus-visible .icon {
+  transform: none;
+}
+
+html[data-theme="dark"] .site-header {
+  box-shadow: 0 8px 32px #00000033;
+  background: #153124ed;
+  border-color: #244b39;
+}
+
+html[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 12px 42px #00000055;
+  background: rgba(21, 49, 36, .72);
+}
+
+html[data-theme="dark"] .site-header [data-theme-toggle] {
+  background: transparent;
+  border-color: rgba(231, 218, 194, .2);
+}
+
+html[data-theme="dark"] .site-header.is-scrolled .desktop-nav {
+  background-color: rgba(12, 30, 22, .6);
+}
+
+html[data-theme="dark"] .desktop-nav {
+  background: #0c1e16;
+  border-color: #244b39;
+}
+
+html[data-theme="dark"] .desktop-nav a[aria-current=location] {
+  background: #1d4633;
+  color: var(--accent-lime);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .desktop-nav .nav-pill {
+  background: #1d4633;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .desktop-nav > a[aria-current],
+html[data-theme="dark"] .desktop-nav > a.is-active {
+  color: var(--orange-text);
+}
+
+html[data-theme="dark"] .desktop-nav a:hover {
+  background: #1d4633;
+  box-shadow: none;
+  color: #ff864c;
+}
+
+html[data-theme="dark"] .header-actions .button {
+  background: var(--cta);
+  color: var(--cta-ink);
+  border-color: var(--cta);
+}
+
+html[data-theme="dark"] .menu-toggle {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] :is(.mobile-nav, .mobile-nav a) {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .mobile-nav a[aria-current=location] {
+  color: var(--accent-lime);
+}
+
+html[data-theme="dark"] .mobile-nav a:active,
+html[data-theme="dark"] .mobile-nav a.is-pressed {
+  background-color: rgba(242, 101, 34, .16);
+  color: #ff864c;
+}
+
+@media (max-width: 1190px) {
+  .site-header .header-inner {
+    gap: 16px;
+  }
+
+  .desktop-nav {
+    font-size: 11px;
+  }
+
+  .desktop-nav a {
+    padding-inline: 12px;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .demo-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    width: calc(100% - 28px);
+    top: 9px;
+    margin-top: 10px;
+    border-radius: 16px;
+  }
+
+  .site-header .header-inner {
+    height: 72px;
+    width: calc(100% - 32px);
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-actions > .button {
+    padding: 12px 14px;
+  }
+}
+
+.header-actions .button {
+  border-radius: 40px;
+  font-size: 12px;
+  padding-inline: 20px;
+  min-height: 45px;
+  background: var(--cta);
+  color: var(--cta-ink);
+  border-color: var(--cta);
+  box-shadow: 0 12px 26px -12px #f2652280;
+}
+
+@media (max-width: 760px) {
+  .desktop-nav,
+  .header-actions > .button {
+    display: none;
+  }
+
+  .header-actions .demo-tag {
+    display: flex;
+    font-size: 11px;
+    gap: 5px;
+    letter-spacing: .1px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 35px;
+    height: 36px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px;
+  }
+}
+
+@media (max-width: 980px) {
+  .menu-toggle {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px;
+    border-radius: 50%;
+    border: 1px solid #eae0cc;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle span {
+    width: 21px;
+    height: 1.5px;
+    background: var(--forest);
+    transition: transform .2s;
+  }
+}
+
+@media (max-width: 980px) {
+  .menu-toggle span {
+    width: 20px;
+    height: 1.5px;
+    background: var(--forest);
+    transition: transform .2s;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle[aria-expanded=true] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded=true] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .menu-toggle[aria-expanded=true] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded=true] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px 22px;
+    border-top: 1px solid var(--line);
+    gap: 3px;
+    background: var(--paper);
+  }
+}
+
+@media (max-width: 980px) {
+  .mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 22px 20px;
+    border-top: 1px solid #ede4d3;
+    gap: 0;
+    background: transparent;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-nav a {
+    font-size: 13px;
+    padding: 12px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 980px) {
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 4px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0e8d9;
+    min-height: 44px;
+  }
+}
+
+/* Phone menu links: a tap tints the row in soft logo orange, turns the text orange,
+   shows an orange bar on the left and nudges the text right. */
+.mobile-nav a {
+  border-radius: 10px;
+  transition: background-color .2s ease, color .2s ease, padding-left .25s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    width: calc(100% - 24px);
+    top: 7px;
+    margin-top: 8px;
+    border-radius: 15px;
+  }
+}
+
+.site-header {
+  background: rgba(255, 255, 255, .92);
+  border-color: var(--line);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .25s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 700px) {
+  .site-header .header-inner {
+    height: 66px;
+    width: calc(100% - 26px);
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-actions .button {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+
+  .theme-trigger {
+    height: 34px;
+    min-height: 34px;
+  }
+}
+
+@media (pointer: coarse),(max-width: 700px) {
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 370px) {
+  .header-actions .demo-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .header-actions > .demo-tag {
+    display: flex;
+  }
+}
+
+@media (max-width: 1180px) {
+  .header-actions .demo-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-actions > .demo-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .header-inner {
+    width: calc(100% - 22px);
+  }
+
+  .site-header .brand {
+    font-size: 19px;
+  }
+
+  .site-header .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .theme-trigger {
+    height: 32px;
+    min-height: 32px;
+  }
+}
+
+@media (pointer: coarse),(max-width: 700px) {
+  .theme-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.theme-trigger {
+  width: 40px;
+  padding: 8px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header [data-theme-toggle],
+  .site-header [data-theme-toggle]:hover,
+  .site-header [data-theme-toggle]:focus-visible {
+    background: #fff;
+  }
+
+  html[data-theme="dark"] .site-header [data-theme-toggle],
+  html[data-theme="dark"] .site-header [data-theme-toggle]:hover,
+  html[data-theme="dark"] .site-header [data-theme-toggle]:focus-visible {
+    background: #0c1e16;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(255, 255, 255, .97);
+  }
+
+  html[data-theme="dark"] .site-header.is-scrolled {
+    background: #153124f7;
+  }
+
+  html:not([data-theme="dark"]) .site-header.is-scrolled .desktop-nav {
+    background-color: #e9efe9;
+  }
+
+  html[data-theme="dark"] .site-header.is-scrolled .desktop-nav {
+    background-color: #0c1e16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav .nav-pill {
+    transition: opacity .2s ease;
+  }
+
+  .header-actions .button:hover .icon,
+  .header-actions .button:focus-visible .icon {
+    animation: none;
+  }
+
+  .mobile-nav a {
+    transition: background-color .2s ease, color .2s ease;
+  }
+
+  .mobile-nav a:active,
+  .mobile-nav a.is-pressed {
+    padding-left: 4px;
+  }
+
+  [data-theme-toggle]:hover .icon,
+  [data-theme-toggle]:focus-visible .icon {
+    transform: none;
+  }
+}
+
+/* Animations */
+@keyframes phone-ring {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}

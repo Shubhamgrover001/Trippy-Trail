@@ -1,0 +1,755 @@
+/* Quick compare (#next-memory): the deck of trip cards and the dotted trail around it. */
+
+.memory-bridge {
+  scroll-margin-top: 110px;
+}
+
+.memory-bridge-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr);
+  gap: 36px;
+  align-items: center;
+  padding: 28px 34px 25px;
+  border: 1px solid #e7dbc4;
+  overflow: hidden;
+  background: linear-gradient(115deg, #f2ebde 0%, #f4eee4 56%, #efe7d8 100%);
+  border-radius: 18px;
+}
+
+.memory-copy,
+.memory-scene-wrap {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+.memory-copy h2 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(29px, 2.7vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1.08;
+  margin: 13px 0 0;
+  color: #132e21;
+}
+
+.memory-copy h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  font-style: normal;
+}
+
+.memory-description {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #4b6358;
+  max-width: 330px;
+  margin-top: 14px;
+  min-height: 40px;
+}
+
+.memory-gallery-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 39px;
+  margin-top: 13px;
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: #183a2a;
+  color: #faf7f2;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+  position: relative;
+}
+
+.memory-gallery-link:hover {
+  background: #374e43;
+  transform: translateY(-1px);
+  isolation: isolate;
+}
+
+.memory-gallery-link .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.memory-gallery-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.memory-gallery-link:hover::before {
+  inset: 0 0 -7px;
+  pointer-events: auto;
+}
+
+.memory-hint {
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+  color: #4c685b;
+}
+
+.memory-card {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid #fcfbf8;
+  overflow: hidden;
+  background: #173929;
+  text-align: left;
+  isolation: isolate;
+  box-shadow: 0 8px 18px #1b423026;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s, filter .4s;
+  filter: saturate(.8);
+}
+
+.memory-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #09150f25 0%, transparent 28%, #08150f5c 57%, #07110cf2 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.memory-card:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.05);
+}
+
+.memory-card:hover {
+  border-color: #f5824c;
+  box-shadow: 0 12px 24px #1b42303b;
+}
+
+.memory-card.is-active {
+  border-color: #f26522;
+  box-shadow: 0 10px 27px #1b423033;
+}
+
+.memory-card.is-active img {
+  filter: saturate(1.04);
+}
+
+.memory-card:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.memory-card.is-active .memory-picked {
+  opacity: 1;
+}
+
+html[data-motion="off"] :is(.memory-card, .memory-card img, .memory-picked, .memory-gallery-link) {
+  transition: none;
+}
+
+/* Manali card: the illustration ends in white snow, so shade the bottom for the white text. */
+.memory-card[data-memory="manali"] img {
+  object-position: center 30%;
+}
+
+.memory-card .memory-shade {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0f261b00, #0f261bcc);
+  inset: 30% 0 0;
+}
+
+.memory-card .memory-card-copy {
+  z-index: 2;
+  text-shadow: 0 1px 8px #0f261b99;
+}
+
+.memory-picked {
+  position: absolute;
+  right: 11px;
+  top: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  color: #183b2b;
+  background: #f9d8c9;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.memory-picked .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.memory-card-copy {
+  position: absolute;
+  color: #f9f6f1;
+}
+
+.memory-card-copy small {
+  display: block;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  color: #fbe2d6;
+}
+
+.memory-card-copy strong {
+  display: block;
+  font-family: Manrope, sans-serif;
+  letter-spacing: -.7px;
+  line-height: 1.1;
+  margin-top: 6px;
+  color: #f9f6f1;
+}
+
+.memory-photo-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #4c685b;
+  margin-top: 8px;
+  text-align: center;
+  min-height: 13px;
+}
+
+/* Quick compare as a stacked deck of cards that deals a new trip every 4 seconds */
+#next-memory .memory-scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 270px);
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  gap: 0;
+  padding: 12px 58px 22px 10px;
+}
+
+#next-memory .memory-scenes .memory-card,
+#next-memory .memory-scenes .memory-card.is-active {
+  grid-area: 1/1;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  border-radius: 20px;
+  transform: translate(calc(var(--depth, 0)*15px), calc(var(--depth, 0)*5px)) rotate(calc(-2deg + var(--depth, 0)*2.6deg)) scale(calc(1 - var(--depth, 0)*.045));
+  transition: transform .55s cubic-bezier(.22, .7, .2, 1), border-color .2s, box-shadow .3s;
+}
+
+#next-memory .memory-scenes .memory-card:not(.is-active) {
+  box-shadow: 0 6px 14px #1b42301f;
+}
+
+#next-memory .memory-scenes .memory-card:not(.is-active) .memory-card-copy {
+  opacity: 0;
+}
+
+#next-memory .memory-scenes .memory-card .memory-card-copy {
+  transition: opacity .3s;
+  left: 18px;
+  right: 16px;
+  bottom: 20px;
+}
+
+#next-memory .memory-scenes .memory-card .memory-card-copy strong {
+  font-size: 26px;
+}
+
+#next-memory .memory-scenes .memory-card .memory-card-copy small {
+  font-size: 12px;
+}
+
+/* "The trips, side by side": an even green border on all four sides of the white panel. */
+html:not([data-theme="dark"]) #next-memory.memory-bridge {
+  padding: clamp(10px, 2vw, 24px);
+}
+
+#next-memory:not(.trail-playing) .memory-spark,
+#next-memory:not(.trail-playing) .memory-goal::after {
+  animation-play-state: paused;
+}
+
+/* Quick compare trail: a soft dashed line that shades from green to orange, with a small glowing dot
+   gliding along it. The shape is worked out in the scripts for each screen size. */
+.memory-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.memory-route path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memory-route-line {
+  stroke: url(#memory-route-color);
+  stroke-width: 2;
+  stroke-dasharray: 6 9;
+  opacity: .75;
+}
+
+.memory-route-reveal {
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.trail-seen .memory-route-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s ease-out;
+}
+
+.trail-seen .memory-spark {
+  animation: trail-glide 8s 1.2s ease-in-out infinite;
+}
+
+.trail-seen .memory-goal::after {
+  animation: trail-arrive 8s 1.2s ease-out infinite;
+}
+
+.memory-spark {
+  position: absolute;
+  display: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f26522;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 0 5px #f2652226, 0 0 18px 6px #f2652259;
+  opacity: 0;
+}
+
+html[data-motion="off"] .memory-spark,
+html[data-motion="off"] .memory-route-glow,
+html[data-motion="off"] .memory-route-light {
+  display: none !important;
+}
+
+.memory-goal {
+  position: absolute;
+  display: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f26522;
+  pointer-events: none;
+  margin: -6px 0 0 -6px;
+}
+
+.memory-goal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f26522;
+  opacity: 0;
+}
+
+html[data-motion="off"] .memory-goal::after {
+  animation: none;
+}
+
+.has-trail .memory-goal {
+  display: block;
+}
+
+.memory-route-glow,
+.memory-route-light {
+  display: none;
+  stroke: #f26522;
+  stroke-dashoffset: .3;
+}
+
+html[data-theme="dark"] .memory-bridge-inner {
+  background: radial-gradient(ellipse at 76% 60%, #22533c50, transparent 65%), linear-gradient(115deg, #132f22, #122b1f 60%, #163728);
+  border-color: #286146;
+}
+
+html[data-theme="dark"] .memory-copy h2 {
+  color: #faf7f2;
+}
+
+html[data-theme="dark"] .memory-description {
+  color: #d7ccb6;
+}
+
+html[data-theme="dark"] .memory-gallery-link {
+  background: #f26522;
+  color: #0d2017;
+}
+
+html[data-theme="dark"] .memory-gallery-link:hover {
+  background: #f8bea3;
+}
+
+html[data-theme="dark"] .memory-gallery-link > span {
+  color: #0d2017;
+}
+
+html[data-theme="dark"] .memory-hint,
+html[data-theme="dark"] .memory-photo-note {
+  color: #c8b798;
+}
+
+html[data-theme="dark"] .memory-card {
+  border-color: #527062;
+  box-shadow: 0 9px 20px #00000066;
+}
+
+html[data-theme="dark"] .memory-card.is-active,
+html[data-theme="dark"] .memory-card:hover {
+  border-color: #f26522;
+}
+
+html[data-theme="dark"] .memory-card:focus-visible {
+  outline-color: #f26522;
+}
+
+@media (max-width: 980px) {
+  .memory-bridge-inner {
+    padding: 24px;
+    gap: 23px;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  }
+
+  .memory-copy h2 {
+    font-size: 32px;
+  }
+
+  .memory-description {
+    font-size: 11px;
+  }
+
+  .memory-picked {
+    right: 8px;
+    top: 10px;
+    width: 21px;
+    height: 21px;
+  }
+
+  .memory-card-copy small {
+    letter-spacing: .4px;
+  }
+
+  #next-memory:not(.trail-playing) .memory-route-glow,
+  #next-memory:not(.trail-playing) .memory-route-light {
+    animation-play-state: paused;
+  }
+
+  .memory-route stop:first-child {
+    stop-opacity: 0;
+  }
+
+  .memory-route-line {
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+    opacity: .5;
+  }
+
+  .trail-seen .memory-route-glow {
+    animation: trail-glow 6s 1.6s cubic-bezier(.4, .1, .6, .9) infinite;
+  }
+
+  .trail-seen .memory-route-light {
+    animation: trail-light 6s 1.6s cubic-bezier(.4, .1, .6, .9) infinite;
+  }
+
+  .trail-seen .memory-goal::after {
+    animation-duration: 6s;
+    animation-delay: 1.6s;
+  }
+
+  .memory-route-glow {
+    display: block;
+    stroke-width: 7;
+    stroke-dasharray: .2 2;
+    opacity: .5;
+    filter: blur(4px);
+  }
+
+  .memory-route-light {
+    display: block;
+    stroke-width: 3;
+    stroke-dasharray: .14 2;
+    opacity: .85;
+    filter: blur(.6px);
+  }
+}
+
+@media (max-width: 700px) {
+  .memory-bridge {
+    scroll-margin-top: 98px;
+  }
+
+  .memory-bridge-inner {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 19px;
+    gap: 19px;
+  }
+
+  .memory-copy h2 {
+    font-size: 32px;
+    letter-spacing: -1.3px;
+  }
+
+  .memory-copy h2 br {
+    display: none;
+  }
+
+  .memory-copy h2 em {
+    white-space: nowrap;
+  }
+
+  /* Open space above and below the cards for the line to sweep through. */
+  .memory-scene-wrap {
+    margin-top: 48px;
+  }
+
+  .memory-description {
+    margin-top: 12px;
+    max-width: 350px;
+    min-height: 0;
+    font-size: 12px;
+  }
+
+  .memory-gallery-link {
+    margin-top: 12px;
+    min-height: 41px;
+  }
+
+  .memory-hint {
+    margin-top: 9px;
+  }
+
+  .memory-card:not(.is-active) .memory-card-copy {
+    opacity: 0;
+  }
+
+  .memory-picked {
+    right: 7px;
+    top: 9px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .memory-picked .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .memory-card-copy small {
+    letter-spacing: .3px;
+  }
+
+  .memory-photo-note {
+    margin-top: 9px;
+    min-height: 25px;
+  }
+
+  .memory-scenes .memory-card {
+    min-width: 0;
+  }
+
+  #next-memory .memory-scenes {
+    grid-template-columns: minmax(0, 240px);
+    padding: 8px 52px 18px 6px;
+  }
+
+  #next-memory .memory-scenes .memory-card .memory-card-copy strong {
+    font-size: 23px;
+  }
+
+  #next-memory .memory-scenes {
+    padding-bottom: 60px;
+  }
+
+  .memory-spark {
+    width: 10px;
+    height: 10px;
+  }
+
+  .memory-goal {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+  }
+}
+
+@media (pointer: coarse),(max-width: 700px) {
+  .memory-gallery-link {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .memory-bridge-inner {
+    padding-inline: 16px;
+  }
+
+  .memory-copy h2 {
+    font-size: 29px;
+  }
+
+  .memory-card-copy small {
+    letter-spacing: .2px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  #next-memory .memory-scenes {
+    grid-template-columns: minmax(0, clamp(192px, 26vw, 260px));
+  }
+}
+
+@media (min-width: 1600px) {
+  .memory-bridge-inner {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr);
+    padding-inline: 42px;
+    gap: 60px;
+  }
+
+  .memory-copy h2 {
+    font-size: 41px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .memory-card {
+    position: relative;
+  }
+
+  .memory-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #f2652214, transparent 60%);
+  }
+
+  .memory-card:hover::after {
+    opacity: 1;
+  }
+
+  html[data-theme="dark"] .memory-card::after {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #3ea27326, transparent 60%);
+  }
+}
+
+@supports (offset-path: path("M0 0L1 1")) {
+  .has-trail .memory-spark {
+    display: block;
+  }
+}
+
+@media (max-width: 980px) {
+  .has-trail .memory-spark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .memory-card img {
+      animation: img-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-route .memory-route-glow,
+  .memory-route .memory-route-light,
+  .has-trail .memory-spark {
+    display: none;
+  }
+
+  .memory-route-reveal {
+    stroke-dashoffset: 0;
+    transition: none !important;
+  }
+
+  .trail-seen .memory-goal::after {
+    animation: none;
+  }
+}
+
+/* Animations */
+@keyframes trail-glide {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  78% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  84%, 100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes trail-arrive {
+  0%, 76% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(1);
+    opacity: .5;
+  }
+  98%, 100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes trail-light {
+  from {
+    stroke-dashoffset: .19;
+  }
+  82%, to {
+    stroke-dashoffset: -1.05;
+  }
+}
+
+@keyframes trail-glow {
+  from {
+    stroke-dashoffset: .22;
+  }
+  82%, to {
+    stroke-dashoffset: -1.02;
+  }
+}

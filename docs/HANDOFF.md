@@ -1,6 +1,6 @@
 # Trippy Trail: session handoff
 
-Last updated 22 December 2026. Live site version: `trippy-trail-v73` (commit `0bf547b`).
+Last updated 22 December 2026. Site version: `trippy-trail-v81`.
 
 Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
@@ -40,7 +40,7 @@ These come from the user and earlier sessions. Follow them every time.
 - **Preview artifact** `V4jgVRQXQ3Qp4YCC4GWsL5`: its shims are preview-only. Never publish the bare repo files over it.
 - **Commits:**
   - Commit with `git -c user.name=Shubhamgrover001 -c user.email=Shubhamgrover001@users.noreply.github.com commit ...`. Never use the user's private email.
-  - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+  - End every commit message with `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`.
   - Stage **specific files only**. Never commit `.claude/` or `mca-project/` (personal files, local only; kept out through `.git/info/exclude`). The repo is public.
 - **Never enter passwords.** GitHub and GoDaddy sign-ins are done by the user.
 - **Downloads and installs** (Node, pip packages, ffmpeg, etc.) need the user's explicit OK. Pillow and ffmpeg are **not** installed; use PowerShell `System.Drawing` for images.
@@ -59,12 +59,13 @@ website/
   404.html
   sw.js                 service worker; CACHE = 'trippy-trail-vNN' plus a precache list
   manifest.webmanifest
-  assets/css/site.css   main styles (~14,900 lines, pretty-printed). Header has a table of contents and
-                        14 PART dividers. Layered: later rules win. Append new rules at the END.
+  assets/css/home/      home page styles, one file per section (v81; was one site.css). Edit the existing
+                        rule for a selector; colours are in tokens.css.
   assets/css/privacy.css, terms.css
   assets/js/config.js   OWNER settings: departures, contact numbers, business details, API, payments
-  assets/js/app.js      all home-page behaviour, as separate labelled IIFEs (about 3,700 lines).
-                        The file header has a module index.
+  assets/js/helpers.js  shared helpers (window.Trippy)
+  assets/js/home/       home page behaviour, one file per feature (v81; was one app.js). Load order is in
+                        index.html. Section-to-file table: docs/DEVELOPER-GUIDE.md
   assets/js/trust.js, live.js, privacy.js, pdf-libs.js
   assets/img/trips/     client photos: trip-01..21(.jpg + -800.jpg), founder-portrait.jpg, mukul-*.jpg
 docs/                   DEVELOPER-GUIDE.md, reports (security audit, QA, copy rewrite, launch notes), this handoff
@@ -95,7 +96,7 @@ backend-node/           not deployed
    - `sed` replacement text treats `&` as "the matched text", so `&rsquo;` inside a sed replacement corrupts the line. Use Python for any text that contains `&`.
    - Bash heredocs with inline Python were once blocked by the safety check. Writing the script to a scratchpad file and running `python script.py <root>` works.
 2. **Bump the cache.** In `website/sw.js`, bump `trippy-trail-vNN` by 1. Add any new page or stylesheet to the precache list.
-3. **Respect the CSP.** `index.html` has a meta Content-Security-Policy with **hashes for its inline scripts**. Don't change inline scripts, or recompute their hashes. Put new JS in `app.js`. Inline SVG and external CSS files are fine.
+3. **Respect the CSP.** `index.html` has a meta Content-Security-Policy with **hashes for its inline scripts**. Don't change inline scripts, or recompute their hashes. Put new JS in a file in `assets/js/home/`, and add new files to `PRECACHE` in `sw.js`. Inline SVG and external CSS files are fine.
 4. **Test locally.**
    - Start the preview with the launch config "website" (port 8766). The browser tab id changes between sessions, so call `tabs_context` first.
    - Before testing, run in the page:
@@ -143,12 +144,12 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
   - a brighter sunrise-to-sunset sun in the page background;
   - the pulsing dots were removed (the one on "Next departure" came back in v73 at the user's request; the header and hero tagline dots stay removed).
 - **Small touches (v69):** a bonfire icon instead of the logo in the trip details, an orange underline under the "Good to know" label, the logo on the "Creators welcome" tag, and a Trips icon plus hover effects on the phone's bottom contact bar (WhatsApp us, Call, Trips).
-- **FAQ (v70):** only one answer is open at a time. Opening a question closes the others and keeps the tapped question in place on screen. `details name="faq"` does this in new browsers; a small script in `app.js` covers older ones.
+- **FAQ (v70):** only one answer is open at a time. Opening a question closes the others and keeps the tapped question in place on screen. `details name="faq"` does this in new browsers; a small script in `faq.js` covers older ones.
 
 
 ### Look and feel
-- **Palette:** since v68 the page background is a pale off-white `#f6f7f3` (`--paper`/`--cream`, set in a late block of `site.css`), with forest `#1d4a35` and logo orange `#f26522`. The older oat `#eee5d4` values earlier in the file are overridden.
-- **Overrides:** a final override block in `site.css` forces every orange variable to `#f26522`.
+- **Palette:** since v68 the page background is a pale off-white `#f6f7f3` (`--paper`, set in `tokens.css`), with forest `#1d4a35` and logo orange `#f26522`.
+- **Orange:** every orange variable in `tokens.css` is `#f26522`.
 - **Fonts:** DM Sans for body text, Manrope 800 for headings.
 - **Contrast (v50):** text on orange buttons uses dark ink `--cta-ink:#0d2017` (5.4:1). In light mode, small orange labels (`.trip-day-number`, `.founder-hint`, how-steps numbers, journal quote) use forest or dark ink. A scan found no small text below 4.5:1.
 - **Theme toggle:** in the header only (the footer "Appearance" button and its pop-up were removed in v68), icon only. It shows a moon in light mode and a sun in dark mode.
@@ -157,14 +158,14 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 - **Phone menu (v80):** the menu button's two lines are centred in the 44px circle. The menu closes when the page is scrolled more than 40px. Tapping a link tints the row orange with a left bar (`.is-pressed`), then after 180 ms the menu closes and the page scrolls to the section (closing first, so the header height change doesn't make it land too low).
 - **Contact us button (v79):** on hover or keyboard focus the phone icon fills with the text colour and gives one short ring (`@keyframes phone-ring`); no ring with reduced motion or the pause button.
 - **Theme switcher (v78):** a see-through circle (no fill, thin outline, like the menu button) so the frosted header shows through. On hover or keyboard focus only the icon changes: the moon (or the sun in dark mode) fills with logo orange and tilts; no tilt with reduced motion.
-- **Nav bar (v76):** a single highlight pill (`.nav-pill`, added by `navPill` in `app.js`) slides softly to the current section's link and fades out at the top of the page; reduced motion and the pause button make it fade instead of slide. Once the page is scrolled the header turns see-through and frosted (`.site-header.is-scrolled`, blur 16px); "reduce transparency" keeps it solid.
+- **Nav bar (v76):** a single highlight pill (`.nav-pill`, added by `navPill` in `scroll-effects.js`) slides softly to the current section's link and fades out at the top of the page; reduced motion and the pause button make it fade instead of slide. Once the page is scrolled the header turns see-through and frosted (`.site-header.is-scrolled`, blur 16px); "reduce transparency" keeps it solid.
 - **Logo:** mark + the text **TrippyTrail** (header, footer, privacy, terms, 404 and the PDF price estimate; v71).
 - **Nav:** "Next trip" chip (its dot was removed in v68), the theme toggle, and a "Contact us" button with a phone icon that goes to `#contact`. There's no Contact item in the nav or the mobile menu.
 - **Hero:**
   - auto cross-fade slideshow every 5 seconds, with ticket-style thumbnails;
   - buttons "Trips" and "Have an idea? Let's plan!" (WhatsApp, `data-source="plan"`);
   - walkers animation and a marquee;
-  - **Next departure chip** (`#next-batch-chip`, v57): shows each upcoming departure in turn (one trip + date), a new one every **4 seconds**, with a short fade. Built by `upcomingDepartures()` in `app.js`. The route ("Delhi to Delhi", "Aut bus stand to Aut bus stand") comes from each trip's `start`/`end`. It pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. The WhatsApp message names the departure on screen. The header "Next trip" pill always shows the earliest date.
+  - **Next departure chip** (`#next-batch-chip`, v57): shows each upcoming departure in turn (one trip + date), a new one every **4 seconds**, with a short fade. Built in `hero.js` from the dates in `departures.js`. The route ("Delhi to Delhi", "Aut bus stand to Aut bus stand") comes from each trip's `start`/`end`. It pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. The WhatsApp message names the departure on screen. The header "Next trip" pill always shows the earliest date.
   - **Green live dot (v73):** `.nb-pulse` sits inside the chip heading, before "Next departure", and pulses (stops for reduced motion and `html.motion-paused`). It was removed in v68 by mistake and the user asked for it back. The chip is `max-width: 500px`; the date (`[data-next-batch]`) never wraps; below 1090px wide the orange button sits on its own line.
   - Past dates drop off by themselves: only dates **after today (India time)** are shown anywhere. When none are left, the chip and pill are removed. Old dates can stay in `config.js`.
 
@@ -188,10 +189,11 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 - **Itinerary trip buttons:** spaced 14px apart (12px on phones).
 
 ### Reviews (`#reviews`) and the review form (`#review-dialog`)
+- **Write a review button (v81):** it is always visible. With no reviews it sits in the empty box (`#reviews-empty`); with reviews it sits below the cards (`#reviews-write`).
 - Reviews are saved only in the visitor's own browser (IndexedDB `trippy-trail-reviews`, max 20). Nothing is sent to the team or published. The privacy page already says so, photos included.
 - **Photos (v72, optional):** up to 3 JPG/PNG/WebP per review. Each is redrawn on a canvas (longest side 1280px, JPEG, max 1.5 MB), which also drops EXIF/location, and stored as a Blob with the review (`photos` field, checked by `cleanPhotos()`). The form shows previews with an × each; saved review cards show thumbnails that open full size. The hidden file input is `#review-photos`; the dashed box is its label.
 - **Star hover (v72):** with a mouse, hovering a rating star highlights it and every star before it (CSS `:has(~ …:hover)`, inside `@media (hover: hover)`).
-- **Title example (v72):** the title placeholder rotates every 5 seconds through 6 short examples (`titleExamples` in `app.js`), from the first one each time the form opens, and stops when it closes. Keep examples short enough to fit a phone (about 30 characters).
+- **Title example (v72):** the title placeholder rotates every 5 seconds through 6 short examples (`titleExamples` in `reviews.js`), from the first one each time the form opens, and stops when it closes. Keep examples short enough to fit a phone (about 30 characters).
 - **Google sign-in for reviews (built, switched OFF):** for when the backend is live (e.g. on Hostinger). It only touches the *server* review form (`#live-review-form`, shown when `TRIPPY_API.enabled` is true); today's browser-only form is untouched. It turns on by itself when the server has `GOOGLE_CLIENT_ID` set: the site asks `GET /api/reviews/config`, then shows Google's button, and "Send my review" stays disabled until the person signs in. The server (`backend-node/src/google.js`) checks Google's signature on the sign-in token, the client id, issuer, expiry and verified email, allows one review per Google account per trip, and saves the account id and email. The email shows only on the admin page; public cards get a "Signed in with Google" badge. Reviews still wait for admin approval. The index.html CSP already allows `https://accounts.google.com/gsi/`. Tests: `backend-node/test/google.test.js` (not run yet: Node isn't installed here).
 - **Photos with Google reviews (v75, also OFF):** signed-in reviewers may add up to 3 photos. The page shrinks each to 1280 px, JPEG under 1 MB (files up to 25 MB accepted). The server (`backend-node/src/photos.js`) accepts only real JPEGs ≤ 1 MB and ≤ 2000 px, strips EXIF/GPS, saves them under random names in `REVIEW_PHOTO_DIR` (must be outside the website folder), serves them only after approval, and deletes them when a review is rejected. The admin page shows thumbnails. Tests: `backend-node/test/photos.test.js` (not run yet).
 
@@ -204,7 +206,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 These are `.side-tip` elements with an icon badge, a label pill, a heading and a paragraph:
 - "Choosing a trip": compass icon.
 - "Travelling alone?": walker icon.
-- "Mountain weather": snow icon. This one is rendered by `app.js` inside the pop-up.
+- "Mountain weather": snow icon. This one is rendered by `trip-details.js` inside the pop-up.
 
 On phones the icon sits beside the heading and the paragraph uses the full width.
 
@@ -230,10 +232,10 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 ### Contact and footer
 - **Instagram (v75):** the footer Business details list three accounts, handles only: `@trippy.trail_`, `@psycic_mukul` (Mukul) and `@prateek.siings`. The user asked for no name labels next to them.
 - **Contact cards:** Call, WhatsApp, Email and Instagram.
-  - The email label is built in `app.js` with a `<wbr>` before the `@`, so on narrow cards it wraps as "Trippytrail.in" / "@gmail.com" and stays inside the box.
+  - The email label is built in `contact.js` with a `<wbr>` before the `@`, so on narrow cards it wraps as "Trippytrail.in" / "@gmail.com" and stays inside the box.
   - The old small founder card in the contact section was removed.
 - **Footer:** "Privacy policy" and "Terms & conditions" links. They sit in `.footer-bottom` with the class `.footer-privacy`.
-- **Policy pop-ups:** the FAQ and footer rows of policy buttons (`.faq-policies`, `.footer-policies`) are still `hidden`, because those policies are only "Pending owner approval" placeholders in `app.js` around line 3065.
+- **Policy pop-ups:** the FAQ and footer rows of policy buttons (`.faq-policies`, `.footer-policies`) are still `hidden`, because those policies are only "Pending owner approval" placeholders in `policies.js`.
 
 ### Policy pages
 - **`privacy.html`:** last updated **17 December 2026**. Uses `terms.css` too (`body class="terms privacy-page"`), so it matches the terms page: hero ridge, glance cards (Minimal data, No selling, No card details, Your choice) and a "Questions about your data? Just ask." card.
@@ -281,6 +283,14 @@ These were in the old session scratchpad, not the repo. The patterns are describ
 ## 7. Recent commits (newest first)
 
 ```
+v81: readable code: one file per section, looks and works the same (22 Dec)
+97f6763 v80: phone menu lines, close on scroll, tap effect            (22 Dec)
+e71d8a2 v79: Contact us icon fills and rings on hover                 (22 Dec)
+c4494dd v78: see-through theme button, orange moon on hover           (22 Dec)
+2aa2fb6 v77: orange Ask price buttons                                 (22 Dec)
+3e942d2 v76: sliding nav highlight and frosted header                 (22 Dec)
+88af094 v75: photos for Google reviews, team Instagram accounts       (22 Dec)
+9143bf8 v74: Google sign-in for reviews, switched off                 (22 Dec)
 0bf547b v73: bring back the green live dot on Next departure         (22 Dec)
 6adf1fc v72: review photos, star hover, rotating title examples       (22 Dec)
 07c9efe v71: Kashmir dates on request, logo reads TrippyTrail         (22 Dec)

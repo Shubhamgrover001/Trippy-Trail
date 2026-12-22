@@ -1,0 +1,700 @@
+/* "Follow us on Instagram" (#journal) and "Work with us" (#collaborate). */
+
+.journal-grid {
+  display: grid;
+  height: 520px;
+  gap: 20px;
+  grid-template-columns: 1.05fr .9fr 1fr;
+}
+
+.journal-tile {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #6d9180;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px #16372808;
+  transition: transform .4s;
+}
+
+.journal-tile img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.journal-tile:hover img {
+  transform: scale(1.035);
+}
+
+.journal-tile:after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(13, 24, 33, .63));
+  pointer-events: none;
+}
+
+.journal-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.journal-tile:hover {
+  isolation: isolate;
+}
+
+.journal-tile:hover::before {
+  inset: 0 0 -7px;
+  pointer-events: auto;
+}
+
+.journal-tall:first-child img {
+  object-position: 30% 50%;
+}
+
+.journal-tall:last-child img {
+  object-position: 64% 50%;
+}
+
+.journal-middle {
+  display: grid;
+  min-height: 0;
+  gap: 20px;
+  grid-template-rows: 1.2fr 1fr;
+}
+
+.journal-middle .journal-caption {
+  left: 20px;
+  right: 17px;
+  bottom: 20px;
+}
+
+.journal-middle .journal-caption > span {
+  font-size: 21px;
+  letter-spacing: -.8px;
+}
+
+.journal-caption {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 2;
+  color: var(--white);
+  left: 24px;
+  right: 24px;
+  bottom: 27px;
+}
+
+.journal-caption > span {
+  font-family: var(--heading);
+  line-height: 1.2;
+  font-size: 27px;
+  letter-spacing: -1.2px;
+}
+
+.journal-caption small {
+  display: block;
+  font-family: var(--body);
+  font-weight: 400;
+  margin-bottom: 11px;
+  font-size: 11px;
+  color: #efe6d6;
+  letter-spacing: 1.1px;
+}
+
+.journal-caption > .icon {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 3px;
+}
+
+.journal-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 20px;
+  background: var(--orange);
+  padding: 25px;
+}
+
+.journal-quote > span:first-child {
+  line-height: 1;
+  color: #193c2c;
+  font-size: 36px;
+  animation: stamp-spin 24s linear infinite;
+}
+
+.journal-quote > p {
+  font-family: var(--heading);
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-top: 14px;
+}
+
+.journal-quote p em {
+  font-family: var(--heading);
+  font-size: 22px;
+  font-style: normal;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.journal-quote .quote-foot {
+  color: #132e21;
+}
+
+html:not([data-theme="dark"]) .journal-quote,
+html:not([data-theme="dark"]) .journal-quote p,
+html:not([data-theme="dark"]) .journal-quote em,
+html:not([data-theme="dark"]) .journal-quote .quote-foot {
+  color: #0d2017;
+}
+
+.journal-note {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: #5b7569;
+  line-height: 1.7;
+  max-width: 700px;
+  margin-top: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.journal-note .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.2;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.journal-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quote-foot {
+  font-size: 11px;
+  letter-spacing: .7px;
+  margin-top: 18px;
+}
+
+.collaboration-section {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  border: 1px solid #eadfcb;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #f5efe5;
+  margin-bottom: 96px;
+  scroll-margin-top: 0;
+}
+
+.collaboration-copy {
+  padding: 52px 48px;
+}
+
+.collaboration-copy h2 {
+  font-size: clamp(42px, 4.1vw, 61px);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+  margin-top: 22px;
+}
+
+.collaboration-copy h2 em {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: inherit;
+}
+
+.collaboration-intro {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-top: 25px;
+}
+
+.collaboration-description {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #526b5f;
+  max-width: 440px;
+  margin-top: 12px;
+}
+
+.creator-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 23px;
+}
+
+.creator-tags span {
+  font-size: 11px;
+  padding: 7px 11px;
+  border: 1px solid #e5d7be;
+  background: #ffffff99;
+  border-radius: 30px;
+  line-height: 1.5;
+}
+
+.collaboration-apply {
+  margin-top: 29px;
+  font-size: 13px;
+  gap: 28px;
+}
+
+.collaboration-note {
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 14px;
+  color: #567164;
+}
+
+.collaboration-visual {
+  position: relative;
+  min-height: 100%;
+  background: linear-gradient(180deg, #0f251b08 25%, #10261cbd 100%), var(--collab-img, none) center/cover;
+}
+
+.collaboration-sticker {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 19px;
+  background: var(--lime);
+  color: var(--forest);
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  transform: rotate(5deg);
+  box-shadow: 0 8px 25px #0e221922;
+}
+
+/* Trippy Trail logo on the "Creators welcome" tag. */
+.collaboration-sticker .logo-inline {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.collaboration-art-caption {
+  position: absolute;
+  left: 35px;
+  right: 28px;
+  bottom: 37px;
+  color: #fcfbf9;
+}
+
+.collaboration-art-caption > span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 11px;
+}
+
+.collaboration-art-caption > strong {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-size: 38px;
+  letter-spacing: -1.8px;
+  line-height: 1.08;
+  display: block;
+}
+
+[data-photo-slot="journal1"] > img {
+  object-position: 50% center;
+}
+
+[data-photo-slot="journal3"] > img {
+  object-position: 50% 60%;
+}
+
+/* "Work with us": the photo runs to the edge of the green panel, whose rounded corners clip it. */
+html:not([data-theme="dark"]) #collaborate.collaboration-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .journal-quote {
+  background: var(--orange);
+  color: #112a1e;
+}
+
+html[data-theme="dark"] .journal-quote :is(p, em, .quote-foot) {
+  color: #112a1e;
+}
+
+html[data-theme="dark"] .collaboration-section {
+  background: #122c20;
+  border-color: #286146;
+}
+
+html[data-theme="dark"] .creator-tags span {
+  background: #1a412f;
+  border-color: #416454;
+  color: #ebe1ce;
+}
+
+html[data-theme="dark"] .collaboration-sticker {
+  color: var(--accent-ink);
+}
+
+/* The tag is orange in the dark theme, so a white ring keeps the round logo visible. */
+html[data-theme="dark"] .collaboration-sticker .logo-inline {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@media (max-width: 1190px) {
+  .journal-caption > span {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 980px) {
+  .journal-grid {
+    height: 420px;
+    gap: 15px;
+  }
+
+  .journal-middle {
+    gap: 15px;
+  }
+
+  .journal-caption {
+    left: 18px;
+    right: 17px;
+    bottom: 23px;
+  }
+
+  .journal-caption > span {
+    font-size: 21px;
+  }
+
+  .journal-caption small,
+  .quote-foot {
+    font-size: 11px;
+  }
+
+  .journal-quote {
+    padding: 18px;
+  }
+
+  .journal-quote > p,
+  .journal-quote p em {
+    font-size: 18px;
+  }
+
+  .collaboration-copy {
+    padding: 38px 29px;
+  }
+
+  .collaboration-copy h2 {
+    font-size: 45px;
+  }
+
+  .collaboration-intro {
+    font-size: 14px;
+  }
+
+  .collaboration-description {
+    font-size: 12px;
+  }
+
+  .collaboration-sticker {
+    right: 18px;
+    padding: 13px;
+    font-size: 11px;
+  }
+
+  .collaboration-art-caption {
+    left: 25px;
+    bottom: 30px;
+  }
+
+  .collaboration-art-caption > strong {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 760px) {
+  .journal-tile .photo-status {
+    gap: 3px;
+  }
+
+  .journal-tile .photo-status > span {
+    width: 3px;
+    height: 3px;
+  }
+
+  .journal-tall:first-child {
+    grid-column: 1/-1;
+    height: 325px;
+  }
+
+  .journal-tall:last-child,
+  .journal-middle {
+    height: 380px;
+  }
+
+  .journal-tall:first-child img {
+    object-position: center 45%;
+  }
+
+  .journal-tall:first-child .journal-caption {
+    bottom: 23px;
+    left: 23px;
+  }
+
+  .journal-tall:last-child .journal-caption > span {
+    font-size: 18px;
+  }
+
+  .journal-middle .journal-caption {
+    left: 13px;
+    right: 12px;
+    bottom: 17px;
+  }
+}
+
+@media (max-width: 980px) {
+  .journal-middle .journal-caption {
+    left: 15px;
+    bottom: 18px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .journal-middle .journal-caption > span {
+    font-size: 17px;
+  }
+
+  .journal-caption > .icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .journal-note {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 700px) {
+  .journal-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 350px 280px;
+    height: auto;
+    gap: 14px;
+  }
+
+  .journal-tile {
+    border-radius: 16px;
+  }
+
+  .journal-tall:first-child {
+    grid-column: 1/-1;
+  }
+
+  .journal-middle {
+    display: contents;
+  }
+
+  .journal-middle > .journal-tile {
+    grid-column: 1;
+  }
+
+  .journal-middle .journal-caption {
+    left: 16px;
+    right: 12px;
+    bottom: 19px;
+  }
+
+  .journal-middle .journal-caption > .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .journal-caption > span {
+    font-size: 26px;
+    letter-spacing: -1.1px;
+  }
+
+  .journal-caption small,
+  .collaboration-art-caption > span {
+    font-size: 11px;
+  }
+
+  .journal-caption {
+    left: 24px;
+    bottom: 25px;
+    right: 22px;
+  }
+
+  .journal-quote {
+    grid-column: 2;
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .journal-quote > p,
+  .journal-quote p em {
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+  }
+
+  .journal-note {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .quote-foot {
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 15px;
+  }
+
+  .collaboration-section {
+    grid-template-columns: 1fr;
+    border-radius: 22px;
+    margin-bottom: 58px;
+  }
+
+  .collaboration-copy {
+    padding: 31px 25px 32px;
+  }
+
+  .collaboration-copy h2 {
+    font-size: 44px;
+    margin-top: 20px;
+  }
+
+  .collaboration-intro {
+    font-size: 14px;
+    margin-top: 22px;
+  }
+
+  .collaboration-description {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .creator-tags {
+    margin-top: 20px;
+    gap: 7px;
+  }
+
+  .creator-tags span {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+  .collaboration-apply {
+    font-size: 12px;
+    width: 100%;
+    min-height: 51px;
+    justify-content: space-between;
+    padding: 13px 19px;
+    margin-top: 25px;
+  }
+
+  .collaboration-note {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .collaboration-visual {
+    min-height: 270px;
+    background-position: 50% 55%;
+  }
+
+  .collaboration-sticker {
+    top: 21px;
+    right: 21px;
+  }
+
+  .collaboration-art-caption {
+    left: 25px;
+    bottom: 27px;
+  }
+
+  .collaboration-art-caption > strong {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 370px) {
+  .journal-tall:last-child,
+  .journal-middle {
+    height: 340px;
+  }
+
+  .journal-tall:first-child {
+    height: 290px;
+  }
+}
+
+@media (max-width: 700px) {
+  .journal-tall:last-child {
+    grid-column: 1/-1;
+    height: 300px;
+  }
+}
+
+@media (max-width: 370px) {
+  .journal-tall:last-child .journal-caption > span {
+    font-size: 16px;
+  }
+
+  .journal-middle .journal-caption > span {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1190px) {
+  .journal-middle .journal-caption > span {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 980px) {
+  .journal-middle .journal-caption > span {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .journal-middle .journal-caption > span {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .journal-quote > p,
+  .journal-quote p em {
+    font-size: 16px;
+  }
+}

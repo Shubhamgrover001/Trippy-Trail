@@ -1,0 +1,409 @@
+/* Questions (#faq) and the "Still deciding" panel below them. */
+
+.plan-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--lime);
+  padding: 36px 50px 45px;
+  border-radius: 25px;
+  isolation: isolate;
+}
+
+.plan-banner:after {
+  content: "";
+  position: absolute;
+  right: -130px;
+  top: -140px;
+  width: 570px;
+  height: 570px;
+  border: 1px solid #17372812;
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px #17372804, 0 0 0 70px #17372803;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.plan-banner h2 {
+  font-size: clamp(45px, 5.2vw, 78px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+.plan-banner h2 em {
+  font-family: var(--heading);
+  font-size: .6em;
+  line-height: 1.23;
+  letter-spacing: -.06em;
+  font-weight: 800;
+  font-style: normal;
+  display: block;
+  margin-top: 5px;
+}
+
+.plan-banner .button {
+  margin-top: 22px;
+  gap: 31px;
+}
+
+html:not([data-theme="dark"]) .plan-banner {
+  background: #fde8dd;
+}
+
+.plan-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.plan-banner-top > span {
+  line-height: 1;
+  transform: rotate(8deg);
+  color: var(--orange-text);
+  font-size: 45px;
+  animation: stamp-spin 26s linear infinite;
+}
+
+.plan-banner-body {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 50px;
+  margin-top: 25px;
+}
+
+.plan-banner-body > div {
+  max-width: 310px;
+  padding-top: 14px;
+}
+
+.plan-banner-body p {
+  margin-bottom: 24px;
+}
+
+.plan-banner-body .button {
+  font-size: 11px;
+  min-height: 54px;
+  padding: 15px 21px;
+}
+
+.plan-banner-body > div > p {
+  font-size: 14px;
+  color: #3c574a;
+  line-height: 1.8;
+  max-width: 345px;
+}
+
+.banner-note {
+  opacity: .7;
+  font-size: 11px;
+  letter-spacing: .2px;
+  color: #425e51;
+  margin-top: 13px;
+  display: block;
+}
+
+.faq-section {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  gap: 28px 64px;
+  align-items: start;
+  scroll-margin-top: 97px;
+  padding-block: 70px 40px;
+}
+
+.faq-intro {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.faq-intro h2 {
+  font-family: var(--heading);
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -1.5px;
+  text-wrap: balance;
+}
+
+.faq-intro h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  font-style: normal;
+}
+
+.faq-intro p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.faq-intro .button {
+  font-size: 12px;
+  min-height: 52px;
+  gap: 22px;
+}
+
+.faq-list {
+  display: grid;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 4px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: color .2s ease;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .25s ease;
+}
+
+.faq-list details[open] summary::after {
+  content: "\2212";
+  background: var(--orange-soft);
+  border-color: var(--orange-soft);
+  color: var(--forest);
+}
+
+.faq-list summary:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.faq-list details > div {
+  padding: 0 56px 24px 4px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.faq-list summary:hover {
+  color: var(--orange-text);
+}
+
+html:not([data-theme="dark"]) .faq-list summary:hover::after {
+  background: #f26522;
+  border-color: #f26522;
+  color: #10291d;
+}
+
+.faq-policies {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.faq-policies h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.faq-policies p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.faq-policy-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Keep a gap between the green FAQ band and the "Still deciding" panel below it
+   (same 20px as between that panel and the contact band). */
+#faq + .plan-banner {
+  margin-top: 20px;
+}
+
+html[data-theme="dark"] .plan-banner {
+  background: linear-gradient(120deg, #183b2b, #122b1f);
+  border: 1px solid #4a7b64;
+  color: #f5f0e6;
+}
+
+html[data-theme="dark"] .plan-banner:after {
+  border-color: #f2652229;
+  box-shadow: 0 0 0 35px #f2652208, 0 0 0 70px #f2652205;
+}
+
+html[data-theme="dark"] :is(.plan-banner-body > div > p, .banner-note) {
+  color: #d8ccb7;
+}
+
+@media (max-width: 1190px) {
+  .plan-banner {
+    padding-inline: 38px;
+  }
+
+  .plan-banner-body {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 980px) {
+  .plan-banner {
+    padding: 29px 33px 36px;
+    border-radius: 22px;
+  }
+
+  .plan-banner h2 {
+    font-size: 52px;
+  }
+
+  .plan-banner-body {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+  }
+
+  .plan-banner-body > div > p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .faq-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 50px 30px;
+  }
+
+  .faq-intro {
+    position: static;
+  }
+
+  .faq-list details > div {
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .plan-banner-body > div {
+    padding-top: 0;
+    max-width: 300px;
+  }
+
+  .plan-banner-body p {
+    margin-bottom: 20px;
+  }
+
+  .plan-banner-body .button {
+    font-size: 11px;
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 980px) {
+  .plan-banner .button {
+    font-size: 11px;
+    min-height: 50px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .plan-banner {
+    padding: 27px 26px 32px;
+    border-radius: 20px;
+  }
+
+  .plan-banner h2 {
+    font-size: 48px;
+    letter-spacing: -2.7px;
+    line-height: 1;
+  }
+
+  .plan-banner h2 em {
+    font-size: .56em;
+    letter-spacing: -1.3px;
+    margin-top: 8px;
+    line-height: 1.2;
+  }
+
+  .plan-banner .button {
+    font-size: 12px;
+    min-height: 51px;
+    margin-top: 22px;
+    gap: 40px;
+  }
+
+  .plan-banner-top > span {
+    font-size: 32px;
+  }
+
+  .plan-banner-body {
+    display: block;
+    margin-top: 23px;
+  }
+
+  .plan-banner-body > div {
+    margin-top: 24px;
+  }
+
+  .plan-banner-body > div > p {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 100%;
+  }
+
+  .banner-note {
+    font-size: 11px;
+    margin-top: 12px;
+  }
+
+  .faq-list summary {
+    font-size: 15px;
+  }
+
+  .faq-policies {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .plan-banner h2 {
+    font-size: 43px;
+  }
+}

@@ -96,7 +96,7 @@
       card.append(el('p', 'lr-meta', `${review.name}, ${TRIP_NAMES[review.tripId] || review.tripId}${date ? `, ${date}` : ''}`));
       list.append(card);
     }
-    if (window.TrippyCapRows) window.TrippyCapRows(list);
+    window.TrippyReviewCarousel(list);
   }
 
   live.reviews().then(renderReviews).catch(() => {

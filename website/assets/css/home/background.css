@@ -1,0 +1,279 @@
+/* The page sky (#sky-layer): sun from sunrise to sunset in the light theme, stars and meteors in the dark one. */
+
+body > .sky-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
+
+.sky-layer * {
+  pointer-events: none !important;
+}
+
+.sky-layer[data-sky-state="dialog"],
+.sky-layer[data-sky-state="hidden"] {
+  visibility: hidden;
+}
+
+.sky-day,
+.sky-light {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-night {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: radial-gradient(ellipse at 80% 6%, #3a53470b, transparent 45%);
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: .43;
+  background-image: radial-gradient(circle at 5% 17%, #e7dac2 0 1px, transparent 1.5px), radial-gradient(circle at 27% 11%, #e3d4b8 0 .7px, transparent 1.2px), radial-gradient(circle at 48% 6%, #fadcce 0 1px, transparent 1.5px), radial-gradient(circle at 74% 13%, #e6d9c1 0 .6px, transparent 1.1px), radial-gradient(circle at 94% 24%, #e2d3b7 0 1px, transparent 1.5px), radial-gradient(circle at 11% 39%, #e6d9c1 0 .6px, transparent 1.1px), radial-gradient(circle at 36% 31%, #e8dcc5 0 1px, transparent 1.5px), radial-gradient(circle at 65% 40%, #e8dcc5 0 .7px, transparent 1.2px), radial-gradient(circle at 87% 47%, #e2d3b8 0 1px, transparent 1.5px), radial-gradient(circle at 3% 66%, #e8dbc4 0 1px, transparent 1.5px), radial-gradient(circle at 22% 73%, #e7dac2 0 .6px, transparent 1.1px), radial-gradient(circle at 49% 64%, #e3d4b8 0 .7px, transparent 1.2px), radial-gradient(circle at 73% 81%, #e8dcc5 0 1px, transparent 1.5px), radial-gradient(circle at 97% 89%, #e3d4b8 0 .7px, transparent 1.2px), radial-gradient(circle at 14% 94%, #e8dbc4 0 1px, transparent 1.5px), radial-gradient(circle at 44% 93%, #e7dac3 0 .6px, transparent 1.1px);
+}
+
+.sky-light-dawn {
+  opacity: var(--sky-dawn, 1);
+  background: radial-gradient(ellipse at 4% 77%, #f2652212 0%, #f9d8c914 40%, transparent 74%), linear-gradient(165deg, #faf7f2 0%, #faf7f2 60%, #f8f4ec 100%);
+}
+
+/* Page sky: off-white all day while the sun crosses it, with a soft orange glow low down at sunset. */
+html:not([data-theme="dark"]) .sky-light-dawn,
+html:not([data-theme="dark"]) .sky-light-noon {
+  background: #f6f7f3;
+}
+
+.sky-light-noon {
+  opacity: var(--sky-noon, 0);
+  background: linear-gradient(180deg, #faf7f2 0%, #faf7f2 100%);
+}
+
+.sky-sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: translate3d(4vw, 77vh, 0);
+  --sun-size: clamp(84px, 8.2vw, 126px);
+  will-change: transform;
+}
+
+.sky-sun > span {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.sky-sun-halo {
+  width: calc(var(--sun-size) * 4.5);
+  height: calc(var(--sun-size) * 4.5);
+  background: radial-gradient(circle, #f8a78166 0%, #f9ba9c33 32%, #fbcdb714 53%, transparent 72%);
+}
+
+.sky-sun-halo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, #f5a68066 0%, #f9bb9e38 33%, #fbd4c114 55%, transparent 72%);
+  opacity: var(--sky-dusk, 0);
+}
+
+html:not([data-theme="dark"]) .sky-sun-halo {
+  background: radial-gradient(circle, #fb9d6699 0%, #fbab7a55 32%, #fcc4a222 53%, transparent 72%);
+}
+
+.sky-sun-disc {
+  width: var(--sun-size);
+  height: var(--sun-size);
+  background: linear-gradient(180deg, #fac4aa, #f9bb9e);
+  box-shadow: 0 0 0 11px #f6a37b0a;
+}
+
+/* A brighter sun for the off-white page: golden at sunrise and midday, deeper orange at sunset. */
+html:not([data-theme="dark"]) .sky-sun-disc {
+  background: linear-gradient(180deg, #ffc07a, #f99a66);
+}
+
+.sky-sun-noon {
+  width: var(--sun-size);
+  height: var(--sun-size);
+  background: linear-gradient(180deg, #fff4b9, #fac0a5);
+  opacity: var(--sky-noon, 0);
+}
+
+html:not([data-theme="dark"]) .sky-sun-noon {
+  background: linear-gradient(180deg, #ffe27a, #ffbe6b);
+}
+
+.sky-sun-dusk {
+  width: var(--sun-size);
+  height: var(--sun-size);
+  background: linear-gradient(180deg, #fac2a8, #fac0a5);
+  opacity: var(--sky-dusk, 0);
+}
+
+html:not([data-theme="dark"]) .sky-sun-dusk {
+  background: linear-gradient(180deg, #fba56f, #f5793c);
+}
+
+.sky-meteor {
+  position: absolute;
+  display: block;
+  width: 115px;
+  height: 1px;
+  border-radius: 100%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #e8dcc566 58%, #fbe3d8);
+  transform-origin: right center;
+  --meteor-dx: 420px;
+  --meteor-dy: 210px;
+  --meteor-angle: 26.565deg;
+  --meteor-delay: .35s;
+}
+
+.sky-meteor:after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fbe3d7;
+  box-shadow: 0 0 7px 1px #f9d8c955;
+}
+
+html[data-motion="off"] .sky-meteor {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.sky-meteor-one {
+  left: 2%;
+  top: 15%;
+}
+
+.sky-meteor-two {
+  left: 87%;
+  top: 11%;
+  width: 98px;
+  --meteor-dx: -380px;
+  --meteor-dy: 190px;
+  --meteor-angle: 153.435deg;
+  --meteor-delay: 6.35s;
+}
+
+.sky-meteor-three {
+  left: 4%;
+  top: 63%;
+  width: 90px;
+  --meteor-dx: 340px;
+  --meteor-dy: 170px;
+  --meteor-delay: 12.35s;
+}
+
+.sky-light-dusk {
+  background: radial-gradient(ellipse at 96% 92%, #f2652218 0%, #f9d8c922 30%, transparent 70%), linear-gradient(180deg, #faf7f2 0%, #faf7f2 40%, #f9d8c9 70%, #f5f0e6 100%);
+  opacity: var(--sky-dusk, 0);
+}
+
+html:not([data-theme="dark"]) .sky-light-dusk {
+  background: radial-gradient(ellipse 95% 60% at 92% 100%, #f2652255 0%, #f2652222 48%, transparent 76%);
+}
+
+html[data-theme="dark"] .sky-layer[data-sky-state="playing"] .sky-meteor {
+  animation: sky-shoot 18s linear var(--meteor-delay) infinite both;
+}
+
+html[data-theme="dark"] .sky-day {
+  display: none;
+}
+
+html[data-theme="dark"] .sky-night {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] .sky-layer[data-sky-state="playing"] .sky-meteor {
+    animation-duration: 24s;
+  }
+
+  .sky-stars {
+    opacity: .3;
+  }
+
+  .sky-sun {
+    --sun-size: 79px;
+  }
+
+  .sky-sun-halo {
+    width: 300px;
+    height: 300px;
+  }
+
+  .sky-meteor {
+    width: 74px;
+    --meteor-dx: 180px;
+    --meteor-dy: 90px;
+  }
+
+  .sky-meteor-two {
+    left: 85%;
+    top: 48%;
+    width: 64px;
+    --meteor-dx: -180px;
+    --meteor-dy: 90px;
+    --meteor-delay: 12.35s;
+  }
+
+  .sky-meteor-three {
+    display: none;
+  }
+}
+
+@media print {
+  body > .sky-layer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-meteor {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* Animations */
+@keyframes sky-shoot {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--meteor-angle));
+    opacity: 0;
+  }
+  1.5% {
+    opacity: .48;
+  }
+  8% {
+    opacity: .48;
+  }
+  12% {
+    transform: translate3d(var(--meteor-dx), var(--meteor-dy), 0) rotate(var(--meteor-angle));
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(var(--meteor-dx), var(--meteor-dy), 0) rotate(var(--meteor-angle));
+    opacity: 0;
+  }
+}

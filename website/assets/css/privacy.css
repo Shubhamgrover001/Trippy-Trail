@@ -1,6 +1,6 @@
 /*
  * Policy pages stylesheet: privacy.html and terms.html (terms.html adds terms.css on top).
- * Self-contained: these pages do not load site.css. Colours follow the main site
+ * Self-contained: these pages do not load the home page styles. Colours follow the main site
  * (oat paper, forest green, logo orange #F26522). Dark theme rules start with html[data-theme="dark"].
  */
 
