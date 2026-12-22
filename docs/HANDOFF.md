@@ -154,6 +154,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 - **Theme toggle:** in the header only (the footer "Appearance" button and its pop-up were removed in v68), icon only. It shows a moon in light mode and a sun in dark mode.
 
 ### Header and hero
+- **Nav bar (v76):** a single highlight pill (`.nav-pill`, added by `navPill` in `app.js`) slides softly to the current section's link and fades out at the top of the page; reduced motion and the pause button make it fade instead of slide. Once the page is scrolled the header turns see-through and frosted (`.site-header.is-scrolled`, blur 16px); "reduce transparency" keeps it solid.
 - **Logo:** mark + the text **TrippyTrail** (header, footer, privacy, terms, 404 and the PDF price estimate; v71).
 - **Nav:** "Next trip" chip (its dot was removed in v68), the theme toggle, and a "Contact us" button with a phone icon that goes to `#contact`. There's no Contact item in the nav or the mobile menu.
 - **Hero:**

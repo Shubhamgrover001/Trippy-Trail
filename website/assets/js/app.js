@@ -2816,6 +2816,7 @@
           if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
+        navPill.place();
       });
     }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
     $$('#trails, #trip-details, #gallery, #reviews, #collaborate, #faq').forEach(section => sectionObserver.observe(section));
@@ -2824,6 +2825,39 @@
   document.addEventListener('trippy:filter', () => {
     $$('.trip-card:not([hidden])').forEach(card => card.classList.add('is-visible'));
   });
+
+  // One white pill sits behind the current desktop nav link and slides softly to
+  // the next link when the visitor scrolls into another section.
+  const navPill = {
+    nav: null, pill: null, link: null,
+    init() {
+      this.nav = $('.desktop-nav');
+      if (!this.nav) return;
+      this.pill = document.createElement('span');
+      this.pill.className = 'nav-pill';
+      this.pill.setAttribute('aria-hidden', 'true');
+      this.nav.prepend(this.pill);
+      this.nav.classList.add('has-pill');
+      window.addEventListener('resize', () => this.place(true), { passive: true });
+      if (document.fonts) document.fonts.ready.then(() => this.place(true));
+    },
+    place(force = false) {
+      if (!this.pill) return;
+      const link = this.nav.querySelector('a[aria-current=location]');
+      if (link === this.link && !force) return;
+      if (link) {
+        // Coming back from hidden: jump into place, then fade in (no slide from the old spot).
+        const jump = !this.link || force;
+        if (jump) this.pill.classList.add('no-slide');
+        this.pill.style.setProperty('--pill-x', `${link.offsetLeft}px`);
+        this.pill.style.setProperty('--pill-w', `${link.offsetWidth}px`);
+        if (jump) { void this.pill.offsetWidth; this.pill.classList.remove('no-slide'); }
+      }
+      this.pill.classList.toggle('is-shown', Boolean(link));
+      this.link = link;
+    }
+  };
+  navPill.init();
 
   let scrollFrame = 0;
   function paintScroll() {
@@ -2834,6 +2868,7 @@
     $('.site-header').classList.toggle('is-scrolled', window.scrollY > 30);
     // (The hero photo's scroll drift is done in CSS with a scroll timeline, so it costs nothing here.)
     if (window.scrollY < 100) $$('.desktop-nav a, .mobile-nav a').forEach(link => link.removeAttribute('aria-current'));
+    navPill.place();
   }
   window.addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll); }, { passive: true });
   window.addEventListener('resize', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll); }, { passive: true });
