@@ -13120,6 +13120,34 @@ body {
   height: 15px;
 }
 
+/* Contact us: on hover or keyboard focus the phone icon fills in and gives a short ring. */
+.header-actions .button .icon {
+  transition: fill .25s ease;
+}
+
+.header-actions .button:is(:hover, :focus-visible) .icon {
+  fill: currentColor;
+  animation: phone-ring .6s ease;
+}
+
+@keyframes phone-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-actions .button:is(:hover, :focus-visible) .icon {
+    animation: none;
+  }
+}
+
+html[data-motion="off"] .header-actions .button:is(:hover, :focus-visible) .icon {
+  animation: none;
+}
+
 /* Hero: cross-fade layer, trip thumbnail in the ticket, idea button. */
 .hero-art>img.hero-fade {
   position: absolute;
