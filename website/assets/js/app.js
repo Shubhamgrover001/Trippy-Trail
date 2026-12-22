@@ -249,6 +249,7 @@
   function closeMenu(restoreFocus = false) {
     const toggle = $('.menu-toggle');
     $('#mobile-nav').hidden = true;
+    $$('#mobile-nav a.is-pressed').forEach(link => link.classList.remove('is-pressed'));
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
     if (restoreFocus) toggle.focus();
@@ -260,8 +261,33 @@
     $('#mobile-nav').hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuOpenY = window.scrollY;
   });
-  $$('#mobile-nav a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  // The phone menu closes once the visitor scrolls the page (a small nudge of the finger is ignored).
+  let menuOpenY = 0;
+  window.addEventListener('scroll', () => {
+    if ($('#mobile-nav a.is-pressed')) return; // a link was tapped: it closes the menu itself
+    if (!$('#mobile-nav').hidden && Math.abs(window.scrollY - menuOpenY) > 40) closeMenu();
+  }, { passive: true });
+  // Phone menu links light up while pressed and stay lit for a moment after the tap,
+  // so the visitor sees which one they chose before the menu closes.
+  $$('#mobile-nav a').forEach(link => {
+    link.addEventListener('pointerdown', () => link.classList.add('is-pressed'));
+    link.addEventListener('pointercancel', () => link.classList.remove('is-pressed'));
+    link.addEventListener('click', event => {
+      // Show the tap for a moment, close the menu, then scroll: scrolling while the menu is
+      // still open would aim too low, because the header shrinks when the menu closes.
+      const target = document.querySelector(link.hash);
+      if (!target) { closeMenu(); return; }
+      event.preventDefault();
+      link.classList.add('is-pressed');
+      setTimeout(() => {
+        closeMenu();
+        history.pushState(null, '', link.hash);
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      }, 180);
+    });
+  });
   $$('#mobile-nav [data-book]').forEach(button => button.addEventListener('click', () => closeMenu()));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !$('#mobile-nav').hidden) closeMenu(true);

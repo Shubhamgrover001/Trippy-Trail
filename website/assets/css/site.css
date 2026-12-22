@@ -13120,6 +13120,45 @@ body {
   height: 15px;
 }
 
+/* Menu button: keep the two lines in the middle of the round button at every size
+   (the button grows to 44px for easier tapping, and the lines used to stay on the left). */
+.menu-toggle {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phone menu links: a tap tints the row in soft logo orange, turns the text orange,
+   shows an orange bar on the left and nudges the text right. */
+.mobile-nav a {
+  border-radius: 10px;
+  transition: background-color .2s ease, color .2s ease, padding-left .25s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav a:active,
+.mobile-nav a.is-pressed {
+  background-color: rgba(242, 101, 34, .1);
+  color: #f26522;
+  padding-left: 14px;
+  box-shadow: inset 3px 0 0 #f26522;
+}
+
+html[data-theme="dark"] .mobile-nav a:active,
+html[data-theme="dark"] .mobile-nav a.is-pressed {
+  background-color: rgba(242, 101, 34, .16);
+  color: #ff864c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav a {
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .mobile-nav a:active,
+  .mobile-nav a.is-pressed {
+    padding-left: 4px;
+  }
+}
+
 /* Contact us: on hover or keyboard focus the phone icon fills in and gives a short ring. */
 .header-actions .button .icon {
   transition: fill .25s ease;

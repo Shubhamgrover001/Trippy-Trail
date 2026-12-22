@@ -154,6 +154,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 - **Theme toggle:** in the header only (the footer "Appearance" button and its pop-up were removed in v68), icon only. It shows a moon in light mode and a sun in dark mode.
 
 ### Header and hero
+- **Phone menu (v80):** the menu button's two lines are centred in the 44px circle. The menu closes when the page is scrolled more than 40px. Tapping a link tints the row orange with a left bar (`.is-pressed`), then after 180 ms the menu closes and the page scrolls to the section (closing first, so the header height change doesn't make it land too low).
 - **Contact us button (v79):** on hover or keyboard focus the phone icon fills with the text colour and gives one short ring (`@keyframes phone-ring`); no ring with reduced motion or the pause button.
 - **Theme switcher (v78):** a see-through circle (no fill, thin outline, like the menu button) so the frosted header shows through. On hover or keyboard focus only the icon changes: the moon (or the sun in dark mode) fills with logo orange and tilts; no tilt with reduced motion.
 - **Nav bar (v76):** a single highlight pill (`.nav-pill`, added by `navPill` in `app.js`) slides softly to the current section's link and fades out at the top of the page; reduced motion and the pause button make it fade instead of slide. Once the page is scrolled the header turns see-through and frosted (`.site-header.is-scrolled`, blur 16px); "reduce transparency" keeps it solid.
