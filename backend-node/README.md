@@ -44,6 +44,7 @@ When `GOOGLE_CLIENT_ID` is set, a review is only accepted from someone signed in
 3. The website asks `GET /api/reviews/config` and shows the Google button by itself. Its Content-Security-Policy already allows `https://accounts.google.com/gsi/`.
 4. The server checks Google's signature on the sign-in token, the audience (this client id), the issuer, the expiry and the verified email. If Google's keys can't be fetched, the review is refused.
 5. Stored: the Google account id (`google_sub`) and email (`google_email`). The email is shown only on the admin page; the public list only says whether the reviewer signed in with Google. Update the privacy policy before switching this on.
+6. **Photos:** signed-in reviewers may add up to 3 photos. The website shrinks each to 1280 px and a JPEG under 1 MB; the server accepts only well-formed JPEGs of at most 1 MB and 2000 px, removes EXIF/GPS and other metadata, and saves them under random names in `REVIEW_PHOTO_DIR` (default `./data/review-photos`, which must be outside `SITE_DIR`). Photos are public only after the review is approved; rejecting a review deletes its photos. Uploads pause when 600 photos are waiting for approval. Back up this folder together with the database.
 
 ## Not in this step yet
 Connecting the website's booking form to these endpoints (Razorpay Checkout button), and hosting.

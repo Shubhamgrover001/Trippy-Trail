@@ -29,6 +29,8 @@ const app = createApp(db, {
   botCheck: { turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '' },
   // Reviews need Google sign-in when this is set (OAuth client id from Google Cloud; it is not a secret).
   google: { clientId: (process.env.GOOGLE_CLIENT_ID || '').trim() },
+  // Where review photos are saved (only used when Google sign-in is on). Keep it out of SITE_DIR.
+  reviewPhotoDir: path.resolve(root, process.env.REVIEW_PHOTO_DIR || './data/review-photos'),
 });
 if (production && /^rzp_test_/.test(process.env.RAZORPAY_KEY_ID || '')) console.warn('[payments] Razorpay TEST keys are active in production.');
 

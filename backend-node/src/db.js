@@ -89,6 +89,14 @@ function openDatabase(file) {
   if (!reviewCols.includes('google_sub')) db.exec('ALTER TABLE reviews ADD COLUMN google_sub TEXT');
   if (!reviewCols.includes('google_email')) db.exec('ALTER TABLE reviews ADD COLUMN google_email TEXT');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_reviews_google ON reviews(google_sub, trip_id) WHERE google_sub IS NOT NULL');
+  // Review photos: the files live in REVIEW_PHOTO_DIR; this table links each random file name to its review.
+  db.exec(`CREATE TABLE IF NOT EXISTS review_photos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    review_id INTEGER NOT NULL REFERENCES reviews(id) ON DELETE CASCADE,
+    file TEXT NOT NULL UNIQUE CHECK (length(file) = 36),
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+  )`);
+  db.exec('CREATE INDEX IF NOT EXISTS idx_review_photos_review ON review_photos(review_id)');
   // Trips whose price is shared on request: the public API hides their prices and refuses online bookings.
   if (!db.prepare('PRAGMA table_info(trips)').all().some((c) => c.name === 'price_on_request')) db.exec('ALTER TABLE trips ADD COLUMN price_on_request INTEGER NOT NULL DEFAULT 0 CHECK (price_on_request IN (0,1))');
   db.exec("CREATE INDEX IF NOT EXISTS idx_bookings_pending_phone ON bookings(status, phone)");

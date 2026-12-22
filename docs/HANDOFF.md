@@ -188,6 +188,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 - **Star hover (v72):** with a mouse, hovering a rating star highlights it and every star before it (CSS `:has(~ …:hover)`, inside `@media (hover: hover)`).
 - **Title example (v72):** the title placeholder rotates every 5 seconds through 6 short examples (`titleExamples` in `app.js`), from the first one each time the form opens, and stops when it closes. Keep examples short enough to fit a phone (about 30 characters).
 - **Google sign-in for reviews (built, switched OFF):** for when the backend is live (e.g. on Hostinger). It only touches the *server* review form (`#live-review-form`, shown when `TRIPPY_API.enabled` is true); today's browser-only form is untouched. It turns on by itself when the server has `GOOGLE_CLIENT_ID` set: the site asks `GET /api/reviews/config`, then shows Google's button, and "Send my review" stays disabled until the person signs in. The server (`backend-node/src/google.js`) checks Google's signature on the sign-in token, the client id, issuer, expiry and verified email, allows one review per Google account per trip, and saves the account id and email. The email shows only on the admin page; public cards get a "Signed in with Google" badge. Reviews still wait for admin approval. The index.html CSP already allows `https://accounts.google.com/gsi/`. Tests: `backend-node/test/google.test.js` (not run yet: Node isn't installed here).
+- **Photos with Google reviews (v75, also OFF):** signed-in reviewers may add up to 3 photos. The page shrinks each to 1280 px, JPEG under 1 MB (files up to 25 MB accepted). The server (`backend-node/src/photos.js`) accepts only real JPEGs ≤ 1 MB and ≤ 2000 px, strips EXIF/GPS, saves them under random names in `REVIEW_PHOTO_DIR` (must be outside the website folder), serves them only after approval, and deletes them when a review is rejected. The admin page shows thumbnails. Tests: `backend-node/test/photos.test.js` (not run yet).
 
 ### Quick compare (`#next-memory`)
 - **Stacked card deck** (v54): the 4 cards sit on top of each other like a hand of cards (`--depth` set per card in `selectMoment`), 270px wide (240px on phones).
@@ -222,6 +223,7 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 - **Photo clean-up:** the Meta AI watermark, a phone status bar and a video subtitle were cropped out of the originals. The script is in the old scratchpad (`mukul.ps1`).
 
 ### Contact and footer
+- **Instagram (v75):** the footer Business details list three accounts, handles only: `@trippy.trail_`, `@psycic_mukul` (Mukul) and `@prateek.siings`. The user asked for no name labels next to them.
 - **Contact cards:** Call, WhatsApp, Email and Instagram.
   - The email label is built in `app.js` with a `<wbr>` before the `@`, so on narrow cards it wraps as "Trippytrail.in" / "@gmail.com" and stays inside the box.
   - The old small founder card in the contact section was removed.

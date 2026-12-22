@@ -11852,6 +11852,24 @@ html[data-theme="dark"] .booking-field-error {
   font-weight: 700;
 }
 
+#live-review-photo-field {
+  margin: 4px 0 8px;
+}
+
+.review-photo-field:has(#live-review-photos:focus-visible) .review-photo-pick {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.review-photo-field:has(#live-review-photos:disabled) .review-photo-pick {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.lr-card .review-card-photos {
+  margin-top: 10px;
+}
+
 .lr-badge-google {
   background: transparent;
   border: 1px solid currentColor;
@@ -14925,4 +14943,12 @@ html[data-theme="dark"] .collaboration-sticker .logo-inline {
 
 html[data-theme="dark"] .trip-good-to-know .trip-bonfire-mark {
   color: #fff;
+}
+
+/* Footer: the brand account plus the team's own Instagram accounts, one per line. */
+.footer-insta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }

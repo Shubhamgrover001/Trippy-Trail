@@ -136,10 +136,12 @@
       h('td', {}, r.tripTitle, h('br'), h('span', { class: 'muted' }, when(r.createdAt))),
       h('td', {}, r.name, h('br'), '★'.repeat(r.rating), h('br'), r.verified ? h('span', { class: 'pill approved' }, 'Verified traveller') : h('span', { class: 'muted' }, 'Not linked to a booking'),
         r.googleEmail ? [h('br'), h('span', { class: 'muted' }, 'Google: ' + r.googleEmail)] : ''),
-      h('td', { class: 'wrap' }, h('b', {}, r.title), h('br'), r.body),
+      h('td', { class: 'wrap' }, h('b', {}, r.title), h('br'), r.body,
+        (r.photos || []).length ? h('div', { class: 'review-photos' }, r.photos.map((src, i) => h('a', { href: src, target: '_blank', rel: 'noopener' },
+          h('img', { src, alt: 'Photo ' + (i + 1) + ' from this review', loading: 'lazy' })))) : ''),
       h('td', { class: 'actions' },
         r.status !== 'approved' ? h('button', { class: 'small', onclick: () => set(r, 'approved') }, 'Approve') : '',
-        r.status !== 'rejected' ? h('button', { class: 'small bad', onclick: () => set(r, 'rejected') }, 'Reject') : '')));
+        r.status !== 'rejected' ? h('button', { class: 'small bad', title: (r.photos || []).length ? 'Rejecting also deletes this review\'s photos for good.' : null, onclick: () => set(r, 'rejected') }, 'Reject') : '')));
     return h('div', {},
       h('div', { class: 'toolbar' }, select([['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected']], filters.reviews, (v) => { filters.reviews = v; refresh(); }, 'Status')),
       table(['Trip', 'Reviewer', 'Review', ''], rows));

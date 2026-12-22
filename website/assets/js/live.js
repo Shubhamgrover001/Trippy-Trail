@@ -147,5 +147,8 @@
     gid.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left' });
   }
 
-  window.TrippyLive = Object.freeze({ enabled: cfg.enabled === true, load, book, pay, reviews, postReview, reviewConfig, googleButton });
+  /** Full address of a review photo the server listed; anything that isn't one of its photo paths is dropped. */
+  const photoUrl = p => (/^\/api\/reviews\/photos\/[a-f0-9]{32}\.jpg$/.test(String(p)) ? `${base}${p}` : '');
+
+  window.TrippyLive = Object.freeze({ enabled: cfg.enabled === true, load, book, pay, reviews, postReview, reviewConfig, googleButton, photoUrl });
 })();

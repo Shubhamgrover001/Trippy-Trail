@@ -10,6 +10,7 @@ const v = require('./validate');
 const { createRazorpay } = require('./razorpay');
 const { createBotCheck } = require('./botcheck');
 const { createGoogleCheck } = require('./google');
+const photos = require('./photos');
 
 const COOKIE = 'tt_admin';
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -49,6 +50,13 @@ function createApp(db, cfg) {
   const rzp = createRazorpay(cfg.razorpay || {});
   const bots = createBotCheck(cfg.botCheck || {});
   const google = createGoogleCheck(cfg.google || {});
+  // Review photos: only with Google sign-in on and a folder to keep them in (REVIEW_PHOTO_DIR).
+  if (google.enabled && cfg.reviewPhotoDir && cfg.siteDir) {
+    const rel = path.relative(path.resolve(cfg.siteDir), path.resolve(cfg.reviewPhotoDir));
+    if (!rel.startsWith('..') && !path.isAbsolute(rel)) throw new Error('REVIEW_PHOTO_DIR must be outside SITE_DIR, or photos would be public before approval.');
+  }
+  const photoStore = photos.createPhotoStore(google.enabled ? cfg.reviewPhotoDir : '');
+  const MAX_WAITING_PHOTOS = 600; // photos on reviews still waiting for approval, across everyone
 
   // ---- shared helpers -------------------------------------------------
   const nowISO = () => new Date().toISOString();
@@ -89,7 +97,11 @@ function createApp(db, cfg) {
     next();
   });
   // rawBody is kept so webhook signatures can be checked against the exact bytes Razorpay sent.
-  app.use('/api', express.json({ limit: '20kb', verify: (req, res, buf) => { req.rawBody = buf; } }));
+  const smallJson = express.json({ limit: '20kb', verify: (req, res, buf) => { req.rawBody = buf; } });
+  // Sending a review may carry up to 3 photos (1 MB each, base64): that one route gets a bigger limit,
+  // parsed only after its rate limit has run. Everything else stays at 20 kB.
+  const reviewJson = express.json({ limit: photoStore.enabled ? '4500kb' : '20kb' });
+  app.use('/api', (req, res, next) => (req.method === 'POST' && req.path === '/reviews' ? next() : smallJson(req, res, next)));
 
   // ---- public API ------------------------------------------------------
   app.get('/api/health', (req, res) => res.json({ ok: true }));
@@ -229,16 +241,43 @@ function createApp(db, cfg) {
     const rows = trip
       ? db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified, google_sub IS NOT NULL AS google FROM reviews WHERE status = 'approved' AND trip_id = ? ORDER BY id DESC LIMIT 100").all(trip)
       : db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified, google_sub IS NOT NULL AS google FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 100").all();
+    const files = photoFilesFor(rows.map((r) => r.id));
     // The Google account itself (id, email) is never public: only whether the reviewer signed in with one.
-    res.json({ reviews: rows.map((r) => ({ id: r.id, tripId: r.trip_id, name: r.name, rating: r.rating, title: r.title, body: r.body, createdAt: r.created_at, verified: !!r.verified, googleSignedIn: !!r.google })) });
+    res.json({ reviews: rows.map((r) => ({ id: r.id, tripId: r.trip_id, name: r.name, rating: r.rating, title: r.title, body: r.body, createdAt: r.created_at, verified: !!r.verified, googleSignedIn: !!r.google,
+      photos: (files.get(r.id) || []).map((f) => `/api/reviews/photos/${f}`) })) });
   });
 
-  /** Tells the website whether reviews need Google sign-in, and with which client id. */
+  /** Tells the website whether reviews need Google sign-in (and with which client id) and the photo limits. */
   app.get('/api/reviews/config', readLimit, (req, res) => {
-    res.json({ googleSignIn: google.enabled, googleClientId: google.enabled ? cfg.google.clientId : '' });
+    res.json({
+      googleSignIn: google.enabled, googleClientId: google.enabled ? cfg.google.clientId : '',
+      photos: photoStore.enabled ? { enabled: true, max: photos.LIMITS.maxPhotos, maxBytes: photos.LIMITS.maxBytes, maxEdge: 1280 } : { enabled: false },
+    });
   });
 
-  app.post('/api/reviews', writeLimit, async (req, res) => {
+  /** review id → photo file names, for a list of reviews. */
+  function photoFilesFor(ids) {
+    const map = new Map();
+    if (!ids.length) return map;
+    const rows = db.prepare(`SELECT review_id, file FROM review_photos WHERE review_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`).all(...ids);
+    for (const r of rows) map.set(r.review_id, [...(map.get(r.review_id) || []), r.file]);
+    return map;
+  }
+  function sendPhoto(res, file) {
+    res.set({ 'Content-Type': 'image/jpeg', 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-site' });
+    res.sendFile(photoStore.path(file), { dotfiles: 'deny' }, (err) => { if (err && !res.headersSent) res.status(404).json({ error: 'Not found.' }); });
+  }
+  // Public photos: only those of approved reviews.
+  app.get('/api/reviews/photos/:file', readLimit, (req, res) => {
+    const file = req.params.file;
+    if (!photoStore.enabled || !photoStore.isName(file)) return res.status(404).json({ error: 'Not found.' });
+    const ok = db.prepare("SELECT 1 FROM review_photos p JOIN reviews r ON r.id = p.review_id WHERE p.file = ? AND r.status = 'approved'").get(file);
+    if (!ok) return res.status(404).json({ error: 'Not found.' });
+    res.set('Cache-Control', 'public, max-age=86400');
+    sendPhoto(res, file);
+  });
+
+  app.post('/api/reviews', writeLimit, reviewJson, async (req, res) => {
     const b = req.body ?? {};
     if (bots.isBot(b)) return res.status(201).json({ status: 'pending', verified: false });
     await bots.require(b, req.ip);
@@ -268,15 +307,28 @@ function createApp(db, cfg) {
       if (db.prepare('SELECT 1 FROM reviews WHERE booking_id = ?').get(row.id)) throw new v.ValidationError('A review has already been added for this booking.');
       bookingId = row.id;
     }
+    // Photos: optional, only from Google-signed-in reviewers, checked and stripped of metadata before saving.
+    let pictures = [];
+    if (Array.isArray(b.photos) && b.photos.length) {
+      if (!photoStore.enabled || !account) throw new v.ValidationError('Photos can only be added after signing in with Google.');
+      pictures = photos.readPhotos(b.photos);
+      const waiting = db.prepare("SELECT COUNT(*) n FROM review_photos p JOIN reviews r ON r.id = p.review_id WHERE r.status = 'pending'").get().n;
+      if (waiting + pictures.length > MAX_WAITING_PHOTOS) throw new v.ValidationError('Photo uploads are paused for now. Please send your review without photos.');
+    }
+    const names = pictures.length ? photoStore.save(pictures) : [];
     try {
-      db.prepare("INSERT INTO reviews (trip_id, name, rating, title, body, status, booking_id, google_sub, google_email) VALUES (?,?,?,?,?, 'pending', ?, ?, ?)")
-        .run(tripId, review.name, review.rating, review.title, review.body, bookingId, account ? account.sub : null, account ? account.email : null);
+      transaction(db, () => {
+        const r = db.prepare("INSERT INTO reviews (trip_id, name, rating, title, body, status, booking_id, google_sub, google_email) VALUES (?,?,?,?,?, 'pending', ?, ?, ?)")
+          .run(tripId, review.name, review.rating, review.title, review.body, bookingId, account ? account.sub : null, account ? account.email : null);
+        for (const n of names) db.prepare('INSERT INTO review_photos (review_id, file) VALUES (?, ?)').run(Number(r.lastInsertRowid), n);
+      });
     } catch (e) {
+      photoStore.remove(names);
       // Two reviews sent at the same moment from one account: the unique index lets only one in.
       if (account && /UNIQUE/i.test(String(e.message))) throw new v.ValidationError('You have already reviewed this trip with this Google account.');
       throw e;
     }
-    res.status(201).json({ status: 'pending', verified: bookingId !== null, googleSignedIn: !!account, note: 'Thanks. Your review appears after the team approves it.' });
+    res.status(201).json({ status: 'pending', verified: bookingId !== null, googleSignedIn: !!account, photos: names.length, note: 'Thanks. Your review appears after the team approves it.' });
   });
 
   app.post('/api/enquiries', writeLimit, async (req, res) => {
@@ -454,14 +506,29 @@ function createApp(db, cfg) {
 
   admin.get('/reviews', (req, res) => {
     const status = ['pending', 'approved', 'rejected'].includes(req.query.status) ? req.query.status : 'pending';
-    res.json({ reviews: db.prepare(`SELECT r.id, r.trip_id AS tripId, t.title AS tripTitle, r.name, r.rating, r.title, r.body, r.status, r.created_at AS createdAt, r.booking_id IS NOT NULL AS verified, r.google_email AS googleEmail
-      FROM reviews r JOIN trips t ON t.id = r.trip_id WHERE r.status = ? AND r.id < ? ORDER BY r.id DESC LIMIT 300`).all(status, beforeId(req)) });
+    const rows = db.prepare(`SELECT r.id, r.trip_id AS tripId, t.title AS tripTitle, r.name, r.rating, r.title, r.body, r.status, r.created_at AS createdAt, r.booking_id IS NOT NULL AS verified, r.google_email AS googleEmail
+      FROM reviews r JOIN trips t ON t.id = r.trip_id WHERE r.status = ? AND r.id < ? ORDER BY r.id DESC LIMIT 300`).all(status, beforeId(req));
+    const files = photoFilesFor(rows.map((r) => r.id));
+    res.json({ reviews: rows.map((r) => ({ ...r, photos: (files.get(r.id) || []).map((f) => `/api/admin/reviews/photos/${f}`) })) });
+  });
+  // Admin sees photos of every review, approved or not.
+  admin.get('/reviews/photos/:file', (req, res) => {
+    const file = req.params.file;
+    if (!photoStore.enabled || !photoStore.isName(file) || !db.prepare('SELECT 1 FROM review_photos WHERE file = ?').get(file)) throw httpError(404, 'Not found.');
+    res.set('Cache-Control', 'private, no-store');
+    sendPhoto(res, file);
   });
   admin.patch('/reviews/:id', (req, res) => {
     const id = idParam(req);
     const status = v.oneOf((req.body ?? {}).status, 'Status', ['pending', 'approved', 'rejected']);
     const r = db.prepare('UPDATE reviews SET status = ? WHERE id = ?').run(status, id);
     if (!r.changes) throw httpError(404, 'Review not found.');
+    // Rejecting a review deletes its photos for good: nothing unwanted stays on the server.
+    if (status === 'rejected') {
+      const files = db.prepare('SELECT file FROM review_photos WHERE review_id = ?').all(id).map((p) => p.file);
+      db.prepare('DELETE FROM review_photos WHERE review_id = ?').run(id);
+      if (photoStore.enabled) photoStore.remove(files);
+    }
     res.json({ ok: true });
   });
 
@@ -514,7 +581,7 @@ function createApp(db, cfg) {
     const sqlite = String(err?.code || '') === 'ERR_SQLITE_ERROR' ? String(err.message || '') : '';
     if (sqlite.includes('UNIQUE') && sqlite.includes('departures')) return res.status(409).json({ error: 'A departure on that date already exists for this trip.' });
     if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Request body is not valid JSON.' });
-    if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request is too large.' });
+    if (err.type === 'entity.too.large') return res.status(413).json({ error: req.path === '/api/reviews' ? 'The photos are too large. Try fewer or smaller photos.' : 'Request is too large.' });
     const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 500;
     if (status === 500) console.error('[error]', err);
     res.status(status).json({ error: status === 500 ? 'Something went wrong. Please try again.' : err.message });
