@@ -37,6 +37,14 @@ Payments stay **off** until `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` are in `
 4. If someone pays after their 30-minute hold ended, the seats are taken again when free. If not, the payment id is saved and the booking stays unconfirmed so the team can refund or sort it by hand (visible in the admin bookings list).
 Going live later means swapping in `rzp_live_` keys, which needs the business's Razorpay KYC. Nothing else changes.
 
+## Google sign-in for reviews (optional, off by default)
+When `GOOGLE_CLIENT_ID` is set, a review is only accepted from someone signed in with a Google account whose email Google has verified, and only once per account per trip. This lets the team see that a real person wrote it.
+1. In Google Cloud Console → APIs & Services → Credentials, create an **OAuth client ID** of type **Web application**. Add the site address (for example `https://trippytrail.in`) under **Authorised JavaScript origins**. No client secret is needed.
+2. Put the client id (it ends with `.apps.googleusercontent.com`) in `GOOGLE_CLIENT_ID`. It is not a secret.
+3. The website asks `GET /api/reviews/config` and shows the Google button by itself. Its Content-Security-Policy already allows `https://accounts.google.com/gsi/`.
+4. The server checks Google's signature on the sign-in token, the audience (this client id), the issuer, the expiry and the verified email. If Google's keys can't be fetched, the review is refused.
+5. Stored: the Google account id (`google_sub`) and email (`google_email`). The email is shown only on the admin page; the public list only says whether the reviewer signed in with Google. Update the privacy policy before switching this on.
+
 ## Not in this step yet
 Connecting the website's booking form to these endpoints (Razorpay Checkout button), and hosting.
 

@@ -11834,6 +11834,29 @@ html[data-theme="dark"] .booking-field-error {
   color: #b91c1c;
 }
 
+/* Google sign-in step of the live review form (only shown when the server asks for it). */
+.lr-google {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 4px 0 8px;
+}
+
+.lr-google-intro,
+.lr-google-who {
+  margin: 0;
+  font-size: 14px;
+}
+
+.lr-google-who {
+  font-weight: 700;
+}
+
+.lr-badge-google {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
 @media (max-width:900px) {
   .how-steps {
     grid-template-columns: repeat(2,1fr);

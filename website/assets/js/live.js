@@ -123,6 +123,29 @@
   /** Approved reviews (each flagged verified or not) and review submission. */
   const reviews = () => request('/reviews').then(r => r.reviews || []);
   const postReview = input => request('/reviews', { method: 'POST', body: input });
+  /** Whether the server wants a Google sign-in on reviews (set by GOOGLE_CLIENT_ID on the server). */
+  const reviewConfig = () => request('/reviews/config').catch(() => ({ googleSignIn: false, googleClientId: '' }));
 
-  window.TrippyLive = Object.freeze({ enabled: cfg.enabled === true, load, book, pay, reviews, postReview });
+  // Google sign-in button (Google Identity Services). Loaded only when the server asks for it.
+  const GOOGLE_SRC = 'https://accounts.google.com/gsi/client';
+  let googlePromise = null;
+  function loadGoogle() {
+    if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id);
+    googlePromise ||= new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = GOOGLE_SRC; s.async = true;
+      s.onload = () => (window.google?.accounts?.id ? resolve(window.google.accounts.id) : reject(new Error('google')));
+      s.onerror = () => reject(new Error('google'));
+      document.head.append(s);
+    }).catch(() => { googlePromise = null; throw new Error('Google sign-in could not load. Please check your connection or WhatsApp us your review.'); });
+    return googlePromise;
+  }
+  /** Draws the Google button in `box`; onCredential gets the ID token each time someone signs in. */
+  async function googleButton(box, clientId, onCredential) {
+    const gid = await loadGoogle();
+    gid.initialize({ client_id: clientId, callback: response => onCredential(response.credential), auto_select: false, cancel_on_tap_outside: true });
+    gid.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left' });
+  }
+
+  window.TrippyLive = Object.freeze({ enabled: cfg.enabled === true, load, book, pay, reviews, postReview, reviewConfig, googleButton });
 })();

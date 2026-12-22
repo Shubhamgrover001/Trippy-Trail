@@ -9,6 +9,7 @@ const auth = require('./auth');
 const v = require('./validate');
 const { createRazorpay } = require('./razorpay');
 const { createBotCheck } = require('./botcheck');
+const { createGoogleCheck } = require('./google');
 
 const COOKIE = 'tt_admin';
 const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -47,6 +48,7 @@ function createApp(db, cfg) {
   const payLimit = auth.rateLimiter({ name: 'pay', ...(limits.pay || { max: 30, windowMs: 60 * 60 * 1000 }) });
   const rzp = createRazorpay(cfg.razorpay || {});
   const bots = createBotCheck(cfg.botCheck || {});
+  const google = createGoogleCheck(cfg.google || {});
 
   // ---- shared helpers -------------------------------------------------
   const nowISO = () => new Date().toISOString();
@@ -225,9 +227,15 @@ function createApp(db, cfg) {
   app.get('/api/reviews', readLimit, (req, res) => {
     const trip = typeof req.query.trip === 'string' ? req.query.trip : '';
     const rows = trip
-      ? db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified FROM reviews WHERE status = 'approved' AND trip_id = ? ORDER BY id DESC LIMIT 100").all(trip)
-      : db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 100").all();
-    res.json({ reviews: rows.map((r) => ({ id: r.id, tripId: r.trip_id, name: r.name, rating: r.rating, title: r.title, body: r.body, createdAt: r.created_at, verified: !!r.verified })) });
+      ? db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified, google_sub IS NOT NULL AS google FROM reviews WHERE status = 'approved' AND trip_id = ? ORDER BY id DESC LIMIT 100").all(trip)
+      : db.prepare("SELECT id, trip_id, name, rating, title, body, created_at, booking_id IS NOT NULL AS verified, google_sub IS NOT NULL AS google FROM reviews WHERE status = 'approved' ORDER BY id DESC LIMIT 100").all();
+    // The Google account itself (id, email) is never public: only whether the reviewer signed in with one.
+    res.json({ reviews: rows.map((r) => ({ id: r.id, tripId: r.trip_id, name: r.name, rating: r.rating, title: r.title, body: r.body, createdAt: r.created_at, verified: !!r.verified, googleSignedIn: !!r.google })) });
+  });
+
+  /** Tells the website whether reviews need Google sign-in, and with which client id. */
+  app.get('/api/reviews/config', readLimit, (req, res) => {
+    res.json({ googleSignIn: google.enabled, googleClientId: google.enabled ? cfg.google.clientId : '' });
   });
 
   app.post('/api/reviews', writeLimit, async (req, res) => {
@@ -236,6 +244,11 @@ function createApp(db, cfg) {
     await bots.require(b, req.ip);
     const tripId = v.text(b.tripId, 'Trip', { max: 40 });
     if (!tripExists(tripId)) throw new v.ValidationError('Trip is not valid.');
+    // With GOOGLE_CLIENT_ID set, only a signed-in Google account can review, once per trip.
+    const account = await google.require(b);
+    if (account && db.prepare('SELECT 1 FROM reviews WHERE google_sub = ? AND trip_id = ?').get(account.sub, tripId)) {
+      throw new v.ValidationError('You have already reviewed this trip with this Google account.');
+    }
     const review = {
       name: v.text(b.name, 'Name', { min: 2, max: 60 }),
       rating: v.integer(b.rating, 'Rating', { min: 1, max: 5 }),
@@ -255,8 +268,15 @@ function createApp(db, cfg) {
       if (db.prepare('SELECT 1 FROM reviews WHERE booking_id = ?').get(row.id)) throw new v.ValidationError('A review has already been added for this booking.');
       bookingId = row.id;
     }
-    db.prepare("INSERT INTO reviews (trip_id, name, rating, title, body, status, booking_id) VALUES (?,?,?,?,?, 'pending', ?)").run(tripId, review.name, review.rating, review.title, review.body, bookingId);
-    res.status(201).json({ status: 'pending', verified: bookingId !== null, note: 'Thanks. Your review appears after the team approves it.' });
+    try {
+      db.prepare("INSERT INTO reviews (trip_id, name, rating, title, body, status, booking_id, google_sub, google_email) VALUES (?,?,?,?,?, 'pending', ?, ?, ?)")
+        .run(tripId, review.name, review.rating, review.title, review.body, bookingId, account ? account.sub : null, account ? account.email : null);
+    } catch (e) {
+      // Two reviews sent at the same moment from one account: the unique index lets only one in.
+      if (account && /UNIQUE/i.test(String(e.message))) throw new v.ValidationError('You have already reviewed this trip with this Google account.');
+      throw e;
+    }
+    res.status(201).json({ status: 'pending', verified: bookingId !== null, googleSignedIn: !!account, note: 'Thanks. Your review appears after the team approves it.' });
   });
 
   app.post('/api/enquiries', writeLimit, async (req, res) => {
@@ -434,7 +454,7 @@ function createApp(db, cfg) {
 
   admin.get('/reviews', (req, res) => {
     const status = ['pending', 'approved', 'rejected'].includes(req.query.status) ? req.query.status : 'pending';
-    res.json({ reviews: db.prepare(`SELECT r.id, r.trip_id AS tripId, t.title AS tripTitle, r.name, r.rating, r.title, r.body, r.status, r.created_at AS createdAt, r.booking_id IS NOT NULL AS verified
+    res.json({ reviews: db.prepare(`SELECT r.id, r.trip_id AS tripId, t.title AS tripTitle, r.name, r.rating, r.title, r.body, r.status, r.created_at AS createdAt, r.booking_id IS NOT NULL AS verified, r.google_email AS googleEmail
       FROM reviews r JOIN trips t ON t.id = r.trip_id WHERE r.status = ? AND r.id < ? ORDER BY r.id DESC LIMIT 300`).all(status, beforeId(req)) });
   });
   admin.patch('/reviews/:id', (req, res) => {

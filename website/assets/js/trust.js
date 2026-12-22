@@ -76,6 +76,7 @@
       stars.setAttribute('aria-label', `${rating} out of 5 stars`);
       head.append(stars);
       if (review.verified) head.append(el('span', 'lr-badge', 'Verified traveller'));
+      else if (review.googleSignedIn) head.append(el('span', 'lr-badge lr-badge-google', 'Signed in with Google'));
       card.append(head, el('h3', '', review.title), el('p', 'lr-body', review.body));
       const date = String(review.createdAt || '').slice(0, 10);
       card.append(el('p', 'lr-meta', `${review.name}, ${TRIP_NAMES[review.tripId] || review.tripId}${date ? `, ${date}` : ''}`));
@@ -92,15 +93,59 @@
   const form = $('#live-review-form');
   const note = $('#live-review-note');
   const submit = $('#live-review-submit');
+
+  /* Google sign-in: only when the server asks for it (GOOGLE_CLIENT_ID on the server).
+     The token is checked by the server; what is read here is only used to greet the person. */
+  let googleRequired = false;
+  let googleCredential = '';
+  const googleBox = $('#live-review-google');
+  const googleWho = $('#live-review-google-who');
+  function readToken(token) {
+    try {
+      const binary = atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'));
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, ch => ch.charCodeAt(0))));
+    } catch { return {}; }
+  }
+  function setGoogle(token) {
+    googleCredential = token || '';
+    submit.disabled = googleRequired && !googleCredential;
+    if (!googleCredential) { googleWho.hidden = true; return; }
+    const who = readToken(googleCredential);
+    googleWho.textContent = `Signed in as ${String(who.name || '').slice(0, 60)}${who.email ? ` (${String(who.email).slice(0, 80)})` : ''}.`;
+    googleWho.hidden = false;
+    const nameField = form.elements.name;
+    if (nameField && !nameField.value.trim() && who.given_name) nameField.value = String(who.given_name).slice(0, 60);
+    note.classList.remove('lr-error');
+    note.textContent = '';
+  }
+  live.reviewConfig().then(async config => {
+    if (!config.googleSignIn || !config.googleClientId) return;
+    googleRequired = true;
+    googleBox.hidden = false;
+    setGoogle('');
+    try {
+      await live.googleButton($('#live-review-google-button'), config.googleClientId, setGoogle);
+    } catch (error) {
+      note.textContent = error.message;
+      note.classList.add('lr-error');
+    }
+  });
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     note.classList.remove('lr-error');
+    if (googleRequired && !googleCredential) {
+      note.textContent = 'Please sign in with Google first.';
+      note.classList.add('lr-error');
+      return;
+    }
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const data = new FormData(form);
     const body = {
       name: data.get('name'), tripId: data.get('tripId'), rating: Number(data.get('rating')),
       title: data.get('title'), body: data.get('body'),
     };
+    if (googleRequired) body.googleCredential = googleCredential;
     const reference = String(data.get('bookingReference') || '').trim();
     const phone = String(data.get('phone') || '').trim();
     if (reference || phone) {
@@ -118,11 +163,14 @@
       const result = await live.postReview(body);
       note.textContent = result.verified ? `${result.note} It will carry the Verified traveller badge.` : result.note;
       form.reset();
+      if (googleRequired) setGoogle('');
     } catch (error) {
       note.textContent = error.message;
       note.classList.add('lr-error');
+      // Google sign-ins last about an hour: ask for a fresh one when the server says it has run out.
+      if (googleRequired && /sign in/i.test(error.message)) setGoogle('');
     } finally {
-      submit.disabled = false;
+      submit.disabled = googleRequired && !googleCredential;
     }
   });
 })();

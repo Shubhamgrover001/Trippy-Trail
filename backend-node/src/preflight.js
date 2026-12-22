@@ -35,6 +35,11 @@ function check(env, { siteDir, dbInfo, today = new Date().toISOString().slice(0,
     if (text && text.includes('YOUR-DOMAIN')) add('FAIL', `${file} still has YOUR-DOMAIN`, 'Replace it with the real domain.');
   }
   const html = (read('index.html') || '').replace(/<!--[\s\S]*?-->/g, '');
+  const googleId = String(env.GOOGLE_CLIENT_ID || '').trim();
+  if (!googleId) add('WARN', 'GOOGLE_CLIENT_ID not set: reviews do not need Google sign-in', 'Create an OAuth client id (type Web) in Google Cloud with the site address as an authorised JavaScript origin, then set GOOGLE_CLIENT_ID.');
+  else if (!/\.apps\.googleusercontent\.com$/.test(googleId)) add('FAIL', 'GOOGLE_CLIENT_ID does not look like a Google client id', 'It ends with .apps.googleusercontent.com.');
+  else if (!html.includes('https://accounts.google.com/gsi/')) add('FAIL', 'index.html Content-Security-Policy does not allow Google sign-in', 'Add https://accounts.google.com/gsi/ to script-src, style-src, connect-src and frame-src.');
+  else add('PASS', 'Reviews need Google sign-in');
   if (!/rel="canonical"/.test(html)) add('WARN', 'No canonical link in index.html', 'Add it once the domain is known (search LAUNCH TODO).');
 
   if (!dbInfo) add('WARN', 'Database file not created yet', 'It is created on first start. Then run npm run create-admin.');
