@@ -2,8 +2,6 @@
 
 Last updated 22 December 2026. Live site version: `trippy-trail-v73` (commit `0bf547b`).
 
-> **Gap:** the changes of 18–19 December (v59–v70) are listed in section 7 but their details are **not** written into section 4. Where section 4 and the live site disagree, trust the code. Today's changes (v71–v73) are written in.
-
 Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
 ---
@@ -122,12 +120,38 @@ backend-node/           not deployed
 
 ## 4. Current state of the site (what exists now)
 
+### Changes of 17–19 December (v59–v70)
+There are no commits named v63 or v64; the version number went from v62 to v65.
+
+- **Colours (v59 → v68).** v59 brought in a light-mode palette: cream `#FFD8A8` page (60%), sage green `#9BB7A6` panels (30%: marquee, How booking works, Quick compare, Collaborate, FAQ, Contact, footer) and logo orange (10%). Orange words on sage use a highlighter stroke so they stay readable, and hover text on sage stays dark. In **v68 the cream was replaced by a pale off-white `#f6f7f3`**; the sage panels stayed. Dark mode was not changed.
+- **Privacy and Terms pages (v60):** same palette in light mode: sage hero and closing cards with dark text, orange highlighter under accent words, dark green links with an orange underline.
+- **Theme switch (v61, v62):** pressing the theme button spills the new theme out of it like ink, with mountain peaks and droplets along the edge and a few orange drops. It takes **1.9 seconds**. Code: `assets/js/theme-scene.js` (`window.TrippyThemeScene(theme, flip)`), shared by the home, privacy and terms pages. It uses the View Transitions API with an SVG mask; with reduced motion or an older browser the theme switches at once.
+- **Smoother scrolling (v65):** no background blur on near-solid photo labels, a lighter header blur, the sky colours are only restyled when they change, no per-frame hero photo shift, decorations on their own layers. There is also a gap between the FAQ band and the "Still deciding" panel.
+- **Reviews heading (v65):** the heading is just **"Review!"**. The right-hand note and button were removed and the card text no longer says "first".
+- **Manali & Sissu photo (v66):** the drawing was replaced by a real photo, "Sissu in winter" by Danish Puri / Unsplash (`assets/img/manali-sissu-snow.webp` + `-800`), on the trip card, Quick compare and trip details, credited in the footer photo credits. That makes **7** Unsplash photos.
+- **Dark mode polaroids (v67):** the polaroid frame stays cream in dark mode, so its caption is dark green (8.1:1).
+- **Calmer design (v68),** based on a reel the user shared about what makes a site look AI-made:
+  - removed spaced-out capital labels, middle dots (`·` became commas or full stops) and repeated place labels such as "Himachal Pradesh" on photos; the hero tagline is a plain sentence; the header "Next trip" is plain text; no soft orange glows in panel corners;
+  - hero photo picker shows one small photo per slide (six hero photos);
+  - the trip pop-up has a frosted background (solid for visitors who ask their device for less transparency), a quiet pale close button and white boxes with pale green chips;
+  - "Ask about another place" has new copy and an orange map pin;
+  - trip card photos keep their rounded corners on hover;
+  - **"The trips, side by side"** (Quick compare): a new trail line, a soft dashed line shading from green to orange with a small glowing dot, solid on phones and tablets;
+  - "Groups of 8 or more" card stays to the right of its heading on small tablets, with even space above and below;
+  - "Work with us": the photo runs to the edge of the green panel;
+  - footer text links get a thicker orange underline on hover or keyboard focus;
+  - a brighter sunrise-to-sunset sun in the page background;
+  - the pulsing dots were removed (the one on "Next departure" came back in v73 at the user's request; the header and hero tagline dots stay removed).
+- **Small touches (v69):** a bonfire icon instead of the logo in the trip details, an orange underline under the "Good to know" label, the logo on the "Creators welcome" tag, and a Trips icon plus hover effects on the phone's bottom contact bar (WhatsApp us, Call, Trips).
+- **FAQ (v70):** only one answer is open at a time. Opening a question closes the others and keeps the tapped question in place on screen. `details name="faq"` does this in new browsers; a small script in `app.js` covers older ones.
+
+
 ### Look and feel
 - **Palette:** since v68 the page background is a pale off-white `#f6f7f3` (`--paper`/`--cream`, set in a late block of `site.css`), with forest `#1d4a35` and logo orange `#f26522`. The older oat `#eee5d4` values earlier in the file are overridden.
 - **Overrides:** a final override block in `site.css` forces every orange variable to `#f26522`.
 - **Fonts:** DM Sans for body text, Manrope 800 for headings.
 - **Contrast (v50):** text on orange buttons uses dark ink `--cta-ink:#0d2017` (5.4:1). In light mode, small orange labels (`.trip-day-number`, `.founder-hint`, how-steps numbers, journal quote) use forest or dark ink. A scan found no small text below 4.5:1.
-- **Theme toggle:** in the header, icon only. It shows a moon in light mode and a sun in dark mode.
+- **Theme toggle:** in the header only (the footer "Appearance" button and its pop-up were removed in v68), icon only. It shows a moon in light mode and a sun in dark mode.
 
 ### Header and hero
 - **Logo:** mark + the text **TrippyTrail** (header, footer, privacy, terms, 404 and the PDF price estimate; v71).
