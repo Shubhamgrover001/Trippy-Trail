@@ -12437,7 +12437,7 @@ html.motion-paused .sky-meteor {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 470px;
+  max-width: 500px;
   margin: 18px 0 4px;
   padding: 10px 10px 10px 14px;
   border-radius: 18px;
@@ -12472,6 +12472,47 @@ html.motion-paused .sky-meteor {
 .nb-text strong {
   font-size: 15px;
   color: var(--text-primary);
+}
+
+/* Green live dot before "Next departure": it pulses to show the trips are running. */
+.nb-pulse {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 9px 0 1px;
+  vertical-align: 2px;
+  border-radius: 50%;
+  background: #2f9e5b;
+  box-shadow: 0 0 0 0 #2f9e5b88;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-pulse {
+    animation: nb-pulse 2.2s ease-out infinite;
+  }
+}
+
+@keyframes nb-pulse {
+  0% {
+    box-shadow: 0 0 0 0 #2f9e5b88;
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 9px #2f9e5b00;
+  }
+}
+
+/* Keep the date together, e.g. never "24–28" on one line and "Dec" on the next. */
+.nb-text [data-next-batch] {
+  white-space: nowrap;
+}
+
+html.motion-paused .nb-pulse {
+  animation-play-state: paused;
+}
+
+html[data-theme="dark"] .nb-pulse {
+  background: #4cc27a;
 }
 
 .nb-cta {
@@ -13268,8 +13309,8 @@ html[data-theme="dark"] {
   }
 }
 
-/* Tablet: the departure box puts its button on its own line instead of squashing the text. */
-@media(min-width:421px) and (max-width:980px) {
+/* Tablets and small laptops: the departure box puts its button on its own line instead of squashing the text. */
+@media(min-width:421px) and (max-width:1090px) {
   .next-batch-chip {
     flex-wrap: wrap;
   }
