@@ -166,6 +166,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
   - Past dates drop off by themselves: only dates **after today (India time)** are shown anywhere. When none are left, the chip and pill are removed. Old dates can stay in `config.js`.
 
 ### Trips and booking
+- **Card buttons (v77):** all four trip cards use the orange `.card-book-button` ("Ask price" on Jibhi and Manali, "Price & dates" on Shangarh and Kashmir). The grey `card-ask-price` style was removed.
 - **Trips:** 4 trips in `window.TRIPPY_TRIPS`: shangarh, jibhi, manali, kashmir. Jibhi and Manali are price-on-request.
 - **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. Currently: jibhi 18 and 24 Dec, manali 24 Dec; shangarh and kashmir empty.
   - **Kashmir shows "Dates on request" (v71).** Its old dates (24–31 Dec, 30 Dec – 7 Jan) clashed with the 6-day length on the site, so they were taken out until Mukul confirms. `window.TRIPPY_DATES_ON_REQUEST = ["kashmir"]` makes the card tag, itinerary tab and pop-up say "Dates on request"; its button reads "Ask dates & price" and the WhatsApp message asks for the next dates and price. To bring dates back: add them to `TRIPPY_DEPARTURES` and remove the trip from that list.

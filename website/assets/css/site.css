@@ -12322,8 +12322,6 @@ html[data-theme="dark"] .trip-footer .card-book-button:hover {
   color: var(--cta-ink);
 }
 
-.trip-footer .card-book-button.card-ask-price,
-html[data-theme="dark"] .trip-footer .card-book-button.card-ask-price,
 .trip-footer>button[data-trip-details],
 .trip-details-actions .button-outline,
 html[data-theme="dark"] .trip-details-actions .button-outline {
@@ -12332,8 +12330,6 @@ html[data-theme="dark"] .trip-details-actions .button-outline {
   border-color: var(--teal-soft);
 }
 
-.trip-footer .card-book-button.card-ask-price:hover,
-html[data-theme="dark"] .trip-footer .card-book-button.card-ask-price:hover,
 .trip-footer>button[data-trip-details]:hover,
 html[data-theme="dark"] .trip-footer>button:not(.card-book-button):hover,
 .trip-details-actions .button-outline:hover,
@@ -14613,7 +14609,7 @@ html[data-theme="dark"] .site-header.is-scrolled .desktop-nav {
 }
 
 /* Dark mode: brighter quiet buttons and day labels. */
-html[data-theme="dark"] :is(.trip-footer button[data-trip-details], .trip-footer .card-book-button.card-ask-price, .trip-details-actions .button-outline, .header-actions>.demo-tag) {
+html[data-theme="dark"] :is(.trip-footer button[data-trip-details], .trip-details-actions .button-outline, .header-actions>.demo-tag) {
   color: #e7dac2;
 }
 
