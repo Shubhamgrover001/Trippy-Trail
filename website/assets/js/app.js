@@ -1942,6 +1942,11 @@
   const META_STORE = 'meta';
   const MIGRATION_KEY = 'legacy-v1-imported';
   const MAX_REVIEWS = 20;
+  // Optional photos are shrunk in the browser and saved with the review on this device only.
+  const MAX_PHOTOS = 3;
+  const MAX_PHOTO_SOURCE_BYTES = 25 * 1024 * 1024;
+  const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
+  const PHOTO_EDGE = 1280;
   const trips = Object.freeze({ shangarh: 'Shangarh', jibhi: 'Jibhi, Shoja & Tirthan', manali: 'Manali & Sissu', kashmir: 'Kashmir' });
   // No sample reviews: real traveller reviews will be added after the first trips.
   const samples = Object.freeze([]);
@@ -1963,6 +1968,11 @@
   const feedback = $('#reviews-feedback');
   const formNote = $('#review-form-note');
   const undoButton = $('#review-undo');
+  const photoInput = $('#review-photos');
+  const photoList = $('#review-photo-previews');
+  let pendingPhotos = [];
+  let photoJob = 0;
+  let cardPhotoUrls = [];
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -1983,8 +1993,14 @@
       value.createdAt > Date.now() + 86400000) return null;
     return {
       id: value.id, name: value.name.trim(), trip: value.trip, rating: value.rating,
-      title: value.title.trim(), body: value.body.trim(), createdAt: value.createdAt, saved: true
+      title: value.title.trim(), body: value.body.trim(), createdAt: value.createdAt,
+      photos: cleanPhotos(value.photos), saved: true
     };
+  }
+  function cleanPhotos(photos) {
+    if (!Array.isArray(photos)) return [];
+    return photos.filter(photo => photo instanceof Blob && /^image\/(jpeg|png|webp)$/.test(photo.type) &&
+      photo.size > 0 && photo.size <= MAX_PHOTO_BYTES).slice(0, MAX_PHOTOS);
   }
   function decodeStored(raw) {
     if (!raw) return [];
@@ -1997,8 +2013,8 @@
       return true;
     }).slice(0, MAX_REVIEWS);
   }
-  function storedRecord({ id, name, trip, rating, title, body, createdAt }) {
-    return { id, name, trip, rating, title, body, createdAt };
+  function storedRecord({ id, name, trip, rating, title, body, createdAt, photos }) {
+    return { id, name, trip, rating, title, body, createdAt, photos: cleanPhotos(photos) };
   }
   function openDatabase() {
     return new Promise((resolve, reject) => {
@@ -2267,7 +2283,28 @@
       actions.append(remove);
       bottom.append(time, actions);
     }
-    card.append(top, badge, rating, element('h3', 'review-card-title', review.title), element('p', 'review-card-body', review.body), bottom);
+    card.append(top, badge, rating, element('h3', 'review-card-title', review.title), element('p', 'review-card-body', review.body));
+    const photos = review.photos || [];
+    if (photos.length) {
+      const strip = element('div', 'review-card-photos');
+      photos.forEach((photo, index) => {
+        const url = URL.createObjectURL(photo);
+        cardPhotoUrls.push(url);
+        const link = element('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', 'Open photo ' + (index + 1) + ' of ' + photos.length + ' from ' + review.name + '’s review');
+        const image = element('img');
+        image.src = url;
+        image.alt = '';
+        image.loading = 'lazy';
+        link.append(image);
+        strip.append(link);
+      });
+      card.append(strip);
+    }
+    card.append(bottom);
     return card;
   }
   /* Reviews scroll sideways: arrow buttons, swipe or keyboard, newest first. */
@@ -2339,7 +2376,10 @@
     const focusedReviewId = focusedCard?.dataset.reviewId;
     const items = filteredReviews();
     const average = items.length ? items.reduce((sum, review) => sum + review.rating, 0) / items.length : null;
+    const oldPhotoUrls = cardPhotoUrls;
+    cardPhotoUrls = [];
     $('#review-cards').replaceChildren(...items.map(renderCard));
+    oldPhotoUrls.forEach(url => URL.revokeObjectURL(url));
     $('#review-cards').hidden = items.length === 0;
     $('#review-cards').scrollTo({ left: 0, behavior: 'instant' });
     capRows($('#review-cards'));
@@ -2436,12 +2476,121 @@
   function clearValidity() {
     $$('input, select, textarea', form).forEach(field => field.setCustomValidity(''));
   }
+  function loadImage(file) {
+    if (window.createImageBitmap) return createImageBitmap(file);
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+      image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Photo could not be read.')); };
+      image.src = url;
+    });
+  }
+  // Redrawing on a canvas makes the photo smaller and drops hidden data such as location.
+  async function shrinkPhoto(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > MAX_PHOTO_SOURCE_BYTES) return null;
+    const source = await loadImage(file);
+    const scale = Math.min(1, PHOTO_EDGE / Math.max(source.width, source.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(source.width * scale));
+    canvas.height = Math.max(1, Math.round(source.height * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    source.close?.();
+    for (const quality of [0.82, 0.68, 0.55]) {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (blob && blob.size <= MAX_PHOTO_BYTES) return blob;
+    }
+    return null;
+  }
+  function renderPhotoPicks() {
+    const count = pendingPhotos.length;
+    photoList.replaceChildren(...pendingPhotos.map((photo, index) => {
+      const item = element('li');
+      const image = element('img');
+      image.src = photo.url;
+      image.alt = 'Chosen photo ' + (index + 1);
+      const remove = element('button', 'review-photo-remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove photo ' + (index + 1));
+      remove.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>';
+      remove.addEventListener('click', () => {
+        URL.revokeObjectURL(photo.url);
+        pendingPhotos = pendingPhotos.filter(item => item !== photo);
+        renderPhotoPicks();
+        photoInput.focus({ preventScroll: true });
+      });
+      item.append(image, remove);
+      return item;
+    }));
+    photoInput.disabled = count >= MAX_PHOTOS;
+    $('#review-photo-pick-text').textContent = count === 0 ? 'Choose up to 3 photos' :
+      count >= MAX_PHOTOS ? '3 of 3 photos added' : 'Add more photos (' + count + ' of 3)';
+  }
+  function clearPhotos() {
+    photoJob += 1;
+    pendingPhotos.forEach(photo => URL.revokeObjectURL(photo.url));
+    pendingPhotos = [];
+    photoInput.value = '';
+    renderPhotoPicks();
+  }
+  photoInput.addEventListener('change', async () => {
+    const files = Array.from(photoInput.files || []);
+    photoInput.value = '';
+    if (!files.length) return;
+    const job = photoJob;
+    const room = MAX_PHOTOS - pendingPhotos.length;
+    const overLimit = Math.max(0, files.length - room);
+    let unreadable = 0;
+    photoInput.disabled = true;
+    $('#review-photo-pick-text').textContent = 'Preparing photos…';
+    for (const file of files.slice(0, room)) {
+      let blob = null;
+      try { blob = await shrinkPhoto(file); } catch { blob = null; }
+      if (job !== photoJob) return;
+      if (blob) pendingPhotos.push({ blob, url: URL.createObjectURL(blob) });
+      else unreadable += 1;
+    }
+    renderPhotoPicks();
+    const notes = [];
+    if (overLimit) notes.push('A review can have up to 3 photos, so ' + (overLimit === 1 ? '1 photo was' : overLimit + ' photos were') + ' left out.');
+    if (unreadable) notes.push((unreadable === 1 ? '1 file' : unreadable + ' files') + ' could not be added. Use JPG, PNG or WebP photos.');
+    if (notes.length) setFormNote(notes.join(' '), 'validation');
+  });
+  // The title example changes every 5 seconds while the form is open.
+  const titleExamples = Object.freeze([
+    'e.g. Great stay, long bus ride',
+    'e.g. Best bonfire night ever',
+    'e.g. Cold mornings, warm people',
+    'e.g. Tough trek, worth every step',
+    'e.g. Good food, small rooms',
+    'e.g. Strangers became friends'
+  ]);
+  let titleExampleIndex = 0;
+  let titleExampleTimer = null;
+  function stopTitleExamples() {
+    window.clearInterval(titleExampleTimer);
+    titleExampleTimer = null;
+  }
+  function startTitleExamples() {
+    stopTitleExamples();
+    titleExampleIndex = 0;
+    $('#review-title').placeholder = titleExamples[0];
+    titleExampleTimer = window.setInterval(() => {
+      if (!dialog.open) { stopTitleExamples(); return; }
+      titleExampleIndex = (titleExampleIndex + 1) % titleExamples.length;
+      $('#review-title').placeholder = titleExamples[titleExampleIndex];
+    }, 5000);
+  }
   function openForm(trigger) {
     formGeneration += 1;
     opener = trigger || document.activeElement;
     $$('dialog[open]').forEach(other => { if (other !== dialog) other.close(); });
     form.reset();
     clearValidity();
+    clearPhotos();
     updateCharacters();
     const destination = $('#reviews-destination').value;
     if (Object.hasOwn(trips, destination)) $('#review-trip').value = destination;
@@ -2450,6 +2599,7 @@
     updateFormAvailability(true);
     requestRefresh();
     if (!dialog.open) dialog.showModal();
+    startTitleExamples();
     document.body.style.overflow = 'hidden';
     dialog.scrollTop = 0;
     $('#review-dialog-title').focus({ preventScroll: true });
@@ -2465,6 +2615,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    stopTitleExamples();
     if ($('dialog[open]')) return;
     document.body.style.overflow = '';
     const parentDialog = opener?.closest?.('dialog');
@@ -2495,7 +2646,7 @@
       return;
     }
     const id = 'review-' + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
-    const review = { id, name, trip, rating, title, body, createdAt: Date.now(), saved: false };
+    const review = { id, name, trip, rating, title, body, createdAt: Date.now(), photos: pendingPhotos.map(photo => photo.blob), saved: false };
     const generation = formGeneration;
     mutationPending = true;
     form.setAttribute('aria-busy', 'true');
@@ -2512,7 +2663,7 @@
         selectMine();
         render();
         feedback.textContent = result === 'session' ? 'Review added for this tab only. Browser storage is unavailable; it has not been published.' : 'Review saved in this browser on this device. It has not been published or sent to the team.';
-        if (dialog.open && generation === formGeneration) dialog.close();
+        if (dialog.open && generation === formGeneration) { dialog.close(); clearPhotos(); }
       });
     } catch {
       setFormNote('The review could not be added. Please try again.', 'validation');

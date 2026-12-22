@@ -8148,6 +8148,201 @@ html[data-motion=off] .gallery-photo-button:hover>img {
   border-color: #c4b392;
 }
 
+/* Hovering a star lights it and every star before it, so 4 previews four stars. */
+@media (hover: hover) {
+  .review-rating-choice:is(:hover, :has(~ .review-rating-choice:hover)) {
+    background: #fff4ec;
+    border-color: #f26522;
+    color: #132e21;
+  }
+
+  .review-rating-choice:is(:hover, :has(~ .review-rating-choice:hover))>span:not(.sr-only) {
+    color: #f26522;
+  }
+
+  html[data-theme="dark"] .review-rating-choice:is(:hover, :has(~ .review-rating-choice:hover)) {
+    background: #2a1a10;
+    border-color: #f26522;
+    color: var(--text-primary);
+  }
+}
+
+/* Optional review photos: kept on this device with the review. */
+.review-photo-field .review-photo-heading {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #375044;
+  margin-bottom: 7px;
+}
+
+.review-photo-heading small {
+  font-weight: 500;
+  color: #617e70;
+}
+
+/* The real file input stays hidden; the dashed label is what people click. */
+.review-photo-field {
+  position: relative;
+}
+
+.review-photo-field input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.review-photo-field .review-photo-pick {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  border: 1px dashed #c9b994;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #375044;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.review-photo-pick .icon {
+  width: 18px;
+  height: 18px;
+  color: #f26522;
+}
+
+.review-photo-field .review-photo-pick:hover {
+  border-color: #f26522;
+  background: #fff4ec;
+}
+
+.review-photo-field:has(#review-photos:focus-visible) .review-photo-pick {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.review-photo-field:has(#review-photos:disabled) .review-photo-pick {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.review-photo-help {
+  font-size: 11px;
+  color: #617e70;
+  margin-top: 6px;
+}
+
+.review-photo-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-photo-previews:empty {
+  display: none;
+}
+
+.review-photo-previews li {
+  position: relative;
+  width: 76px;
+  height: 76px;
+}
+
+.review-photo-previews img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e9ddc7;
+}
+
+.review-photo-remove {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #132e21;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.review-photo-remove .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.review-photo-remove:hover,
+.review-photo-remove:focus-visible {
+  background: #f26522;
+}
+
+.review-card-photos {
+  display: flex;
+  gap: 8px;
+  margin: -10px 0 20px;
+}
+
+.review-card-photos a {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid #f0e8da;
+}
+
+.review-card-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.review-card-photos a:hover img {
+  transform: scale(1.06);
+}
+
+html[data-theme="dark"] .review-photo-field .review-photo-heading {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] :is(.review-photo-heading small, .review-photo-help) {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .review-photo-field .review-photo-pick {
+  background: #0b1a13;
+  border-color: #5b7b6c;
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .review-photo-field .review-photo-pick:hover {
+  background: #2a1a10;
+  border-color: #f26522;
+}
+
+html[data-theme="dark"] :is(.review-photo-previews img, .review-card-photos a) {
+  border-color: #5b7b6c;
+}
+
 .review-rating-field>p {
   font-size: 11px;
   color: #5b7e6e;
