@@ -1,6 +1,8 @@
 # Trippy Trail: session handoff
 
-Last updated 17 December 2026. Live site version: `trippy-trail-v58` (commit `d53f5ec`).
+Last updated 22 December 2026. Live site version: `trippy-trail-v73` (commit `0bf547b`).
+
+> **Gap:** the changes of 18–19 December (v59–v70) are listed in section 7 but their details are **not** written into section 4. Where section 4 and the live site disagree, trust the code. Today's changes (v71–v73) are written in.
 
 Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
@@ -33,13 +35,15 @@ These come from the user and earlier sessions. Follow them every time.
 - **Business rules:** 5% group saving from 8 travellers (included in the confirmed price); 1–30 travellers per booking; no coupons; original logo everywhere.
 - **Colour:** every accent is the exact logo orange **`#F26522`**. The user complained twice about red or dark orange. Never reintroduce red-orange shades. Error red `#a14b22` / `#b91c1c` is the only exception.
 - **No counts.** The user does not want visitors to see how many photos or trips there are. The gallery count, trip count, lightbox "3 / 27" counter, "All trips 04" and the founder "1 / 5" counter are all removed or hidden. Don't add new counters.
-- **Images:** never take images from Google. Use the client's own photos, or free-licence photos with credits (the 6 Unsplash photos keep their "Photo by … / Unsplash" credit line; that is a licence requirement).
+- **Images:** never take images from Google. Use the client's own photos, or free-licence photos with credits (the 7 Unsplash photos keep their "Photo by … / Unsplash" credit line; that is a licence requirement).
+- **Logo text** reads **TrippyTrail** (v71). The Instagram handle **`@trippy.trail_`** and its links must stay exactly as they are.
+- **Releases:** make the change locally, test it, show the user, and push only after the user says **"Push it live"**.
 - **Privacy of people in photos:** strip EXIF/GPS (re-encode). Remind the user that people in photos should be happy to appear.
 - **Preview artifact** `V4jgVRQXQ3Qp4YCC4GWsL5`: its shims are preview-only. Never publish the bare repo files over it.
 - **Commits:**
   - Commit with `git -c user.name=Shubhamgrover001 -c user.email=Shubhamgrover001@users.noreply.github.com commit ...`. Never use the user's private email.
   - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-  - Stage **specific files only**. Never commit `.claude/`.
+  - Stage **specific files only**. Never commit `.claude/` or `mca-project/` (personal files, local only; kept out through `.git/info/exclude`). The repo is public.
 - **Never enter passwords.** GitHub and GoDaddy sign-ins are done by the user.
 - **Downloads and installs** (Node, pip packages, ffmpeg, etc.) need the user's explicit OK. Pillow and ffmpeg are **not** installed; use PowerShell `System.Drawing` for images.
 - **Backend rules** (if it is ever worked on): no hardcoded secrets, gitignore secrets, parameterized SQL, rate limits, generic errors, never invent package names.
@@ -57,11 +61,11 @@ website/
   404.html
   sw.js                 service worker; CACHE = 'trippy-trail-vNN' plus a precache list
   manifest.webmanifest
-  assets/css/site.css   main styles (~14,800 lines, pretty-printed). Header has a table of contents and
+  assets/css/site.css   main styles (~14,900 lines, pretty-printed). Header has a table of contents and
                         14 PART dividers. Layered: later rules win. Append new rules at the END.
   assets/css/privacy.css, terms.css
   assets/js/config.js   OWNER settings: departures, contact numbers, business details, API, payments
-  assets/js/app.js      all home-page behaviour, as separate labelled IIFEs (about 3,450 lines).
+  assets/js/app.js      all home-page behaviour, as separate labelled IIFEs (about 3,700 lines).
                         The file header has a module index.
   assets/js/trust.js, live.js, privacy.js, pdf-libs.js
   assets/img/trips/     client photos: trip-01..21(.jpg + -800.jpg), founder-portrait.jpg, mukul-*.jpg
@@ -119,25 +123,28 @@ backend-node/           not deployed
 ## 4. Current state of the site (what exists now)
 
 ### Look and feel
-- **Palette:** oat paper `#eee5d4`, forest `#1d4a35`, logo orange `#f26522` (`--cta-hover:#e85a18`).
+- **Palette:** since v68 the page background is a pale off-white `#f6f7f3` (`--paper`/`--cream`, set in a late block of `site.css`), with forest `#1d4a35` and logo orange `#f26522`. The older oat `#eee5d4` values earlier in the file are overridden.
 - **Overrides:** a final override block in `site.css` forces every orange variable to `#f26522`.
 - **Fonts:** DM Sans for body text, Manrope 800 for headings.
 - **Contrast (v50):** text on orange buttons uses dark ink `--cta-ink:#0d2017` (5.4:1). In light mode, small orange labels (`.trip-day-number`, `.founder-hint`, how-steps numbers, journal quote) use forest or dark ink. A scan found no small text below 4.5:1.
 - **Theme toggle:** in the header, icon only. It shows a moon in light mode and a sun in dark mode.
 
 ### Header and hero
-- **Nav:** "Next trip" chip with a blinking dot, the theme toggle, and a "Contact us" button with a phone icon that goes to `#contact`. There's no Contact item in the nav or the mobile menu.
+- **Logo:** mark + the text **TrippyTrail** (header, footer, privacy, terms, 404 and the PDF price estimate; v71).
+- **Nav:** "Next trip" chip (its dot was removed in v68), the theme toggle, and a "Contact us" button with a phone icon that goes to `#contact`. There's no Contact item in the nav or the mobile menu.
 - **Hero:**
   - auto cross-fade slideshow every 5 seconds, with ticket-style thumbnails;
   - buttons "Trips" and "Have an idea? Let's plan!" (WhatsApp, `data-source="plan"`);
   - walkers animation and a marquee;
   - **Next departure chip** (`#next-batch-chip`, v57): shows each upcoming departure in turn (one trip + date), a new one every **4 seconds**, with a short fade. Built by `upcomingDepartures()` in `app.js`. The route ("Delhi to Delhi", "Aut bus stand to Aut bus stand") comes from each trip's `start`/`end`. It pauses on mouse hover, focus, off-screen, hidden tab and reduced motion. The WhatsApp message names the departure on screen. The header "Next trip" pill always shows the earliest date.
+  - **Green live dot (v73):** `.nb-pulse` sits inside the chip heading, before "Next departure", and pulses (stops for reduced motion and `html.motion-paused`). It was removed in v68 by mistake and the user asked for it back. The chip is `max-width: 500px`; the date (`[data-next-batch]`) never wraps; below 1090px wide the orange button sits on its own line.
   - Past dates drop off by themselves: only dates **after today (India time)** are shown anywhere. When none are left, the chip and pill are removed. Old dates can stay in `config.js`.
 
 ### Trips and booking
 - **Trips:** 4 trips in `window.TRIPPY_TRIPS`: shangarh, jibhi, manali, kashmir. Jibhi and Manali are price-on-request.
-- **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. Currently: jibhi 18 and 24 Dec, manali 24 Dec, kashmir 24 and 30 Dec; shangarh empty.
-  - `TRIPPY_DEPARTURE_ENDS` (v58) sets a batch's last day when it differs from the trip length. Kashmir uses it: 24–31 Dec and 30 Dec – 7 Jan (from the Instagram post).
+- **Departures:** set in `config.js` `TRIPPY_DEPARTURES`. Currently: jibhi 18 and 24 Dec, manali 24 Dec; shangarh and kashmir empty.
+  - **Kashmir shows "Dates on request" (v71).** Its old dates (24–31 Dec, 30 Dec – 7 Jan) clashed with the 6-day length on the site, so they were taken out until Mukul confirms. `window.TRIPPY_DATES_ON_REQUEST = ["kashmir"]` makes the card tag, itinerary tab and pop-up say "Dates on request"; its button reads "Ask dates & price" and the WhatsApp message asks for the next dates and price. To bring dates back: add them to `TRIPPY_DEPARTURES` and remove the trip from that list.
+  - `TRIPPY_DEPARTURE_ENDS` (v58) sets a batch's last day when it differs from the trip length. It is empty now.
   - Date labels use `window.TRIPPY_BATCH_RANGE(date, days, tripId)`. The itinerary trip buttons now read their dates from config (`data-next-batch`).
 - **Booking buttons:** these go to WhatsApp, and the labels change to "Ask dates & price" when a trip can't be booked (`TrippyBooking.isBookable`).
 - **Trips section intro:** the intro lines were removed. The "All trips" filter has no count, and the results count is hidden.
@@ -150,6 +157,12 @@ backend-node/           not deployed
   - focus goes back to the button that opened it;
   - the good-to-know note sits under "Budget separately for".
 - **Itinerary trip buttons:** spaced 14px apart (12px on phones).
+
+### Reviews (`#reviews`) and the review form (`#review-dialog`)
+- Reviews are saved only in the visitor's own browser (IndexedDB `trippy-trail-reviews`, max 20). Nothing is sent to the team or published. The privacy page already says so, photos included.
+- **Photos (v72, optional):** up to 3 JPG/PNG/WebP per review. Each is redrawn on a canvas (longest side 1280px, JPEG, max 1.5 MB), which also drops EXIF/location, and stored as a Blob with the review (`photos` field, checked by `cleanPhotos()`). The form shows previews with an × each; saved review cards show thumbnails that open full size. The hidden file input is `#review-photos`; the dashed box is its label.
+- **Star hover (v72):** with a mouse, hovering a rating star highlights it and every star before it (CSS `:has(~ …:hover)`, inside `@media (hover: hover)`).
+- **Title example (v72):** the title placeholder rotates every 5 seconds through 6 short examples (`titleExamples` in `app.js`), from the first one each time the form opens, and stops when it closes. Keep examples short enough to fit a phone (about 30 characters).
 
 ### Quick compare (`#next-memory`)
 - **Stacked card deck** (v54): the 4 cards sit on top of each other like a hand of cards (`--depth` set per card in `selectMoment`), 270px wide (240px on phones).
@@ -216,8 +229,10 @@ On phones the icon sits beside the heading and the paragraph uses the full width
 | `stash@{0}` | "frontend-agent partial design polish (unreviewed, 16 Dec)". Not reviewed. Don't apply blindly. |
 | www HTTPS | HTTPS enforcement for `www.trippytrail.in` is pending (GitHub Pages certificate). Check in repo Settings → Pages. |
 | Departure dates | Owner should keep `config.js` `TRIPPY_DEPARTURES` current. Past dates are ignored automatically. |
+| Kashmir | Need Mukul's real trip length, dates and price. Until then it shows "Dates on request" (v71). |
+| Visitor numbers | The site has **no analytics**, and GitHub Pages doesn't count visitors, so past traffic can't be seen. Suggested **Cloudflare Web Analytics** (free, no cookies); update `privacy.html` first, as it promises to. The CSP would need its script domain. Waiting on the user (needs their own Cloudflare account). |
 | Past trips section | Idea only, user said "not now". If built, list only trips Mukul confirms actually ran (a planned date is not proof). |
-| Hosting | Repo is **public**; GitHub Pages is free for it (site ~11 MB of 1 GB). Making the repo private needs GitHub Pro (~US$4/month), or split the repo, or move to Cloudflare Pages / Netlify. If online payments are ever switched on, move off GitHub Pages (its terms bar sites mainly for commercial transactions). No decision yet. |
+| Hosting | Repo is **public**; GitHub Pages is free for it (site ~11 MB of 1 GB). Making the repo private on the free plan **takes the site offline**: either GitHub Pro (~US$4/month) or move to **Cloudflare Pages** first (free, can publish from a private repo; confirm in Cloudflare's docs), point GoDaddy DNS to it, check it loads, then make the repo private. When the booking backend goes live it needs an always-on server with storage, e.g. a Hostinger KVM 1 VPS in Mumbai (third-party sites quoted about ₹599/month on a 2-year deal, renewing about ₹999; check the real price). Nothing bought; no decision yet. |
 | Business details | `TRIPPY_BUSINESS` (registered name, GST, tourism registration) is empty. Fill it in when the owner provides them. |
 | Backend / Node | Needs permission to install Node before any backend tests. |
 
@@ -233,6 +248,20 @@ These were in the old session scratchpad, not the repo. The patterns are describ
 ## 7. Recent commits (newest first)
 
 ```
+0bf547b v73: bring back the green live dot on Next departure         (22 Dec)
+6adf1fc v72: review photos, star hover, rotating title examples       (22 Dec)
+07c9efe v71: Kashmir dates on request, logo reads TrippyTrail         (22 Dec)
+d487e65 v70: FAQ shows one answer at a time                           (19 Dec)
+e9cec95 v69: bonfire icon, logo tag and bottom bar hover              (19 Dec)
+9936ad0 v68: calmer design, new trail line and layout fixes           (19 Dec)
+ba32a81 Dark mode: readable polaroid captions                         (v67, 18 Dec)
+a964c55 Manali & Sissu: real Unsplash photo instead of the illustration (v66)
+7b12f6a Smoother scrolling, FAQ gap, simpler reviews heading          (v65)
+d05ebf4 Theme switch: slower ink spill, 1.9s                          (v62)
+e2ee097 Theme switch: ink spill with mountain-peak edge               (v61)
+38e6923 Privacy and Terms pages in the new palette                    (v60, 17 Dec)
+81744ad New palette: cream, sage green, logo orange                   (v59)
+a4a0ea8 Handoff: record 17 Dec changes (v50-v58)
 d53f5ec Add Dec-Jan departures; Kashmir end dates via TRIPPY_DEPARTURE_ENDS (v58)
 f424b43 Next departure chip cycles through every upcoming departure  (v57)
 ca0449e Privacy policy: DPDP fixes                                    (v56)
