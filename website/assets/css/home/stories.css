@@ -438,6 +438,12 @@ html[data-theme="dark"] .collaboration-sticker .logo-inline {
 }
 
 @media (max-width: 760px) {
+  /* The first photo takes the full width here, so the grid needs two rows and its own height. */
+  .journal-grid {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+
   .journal-tile .photo-status {
     gap: 3px;
   }

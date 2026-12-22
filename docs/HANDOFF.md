@@ -1,6 +1,6 @@
 # Trippy Trail: session handoff
 
-Last updated 22 December 2026. Site version: `trippy-trail-v81`.
+Last updated 22 December 2026. Site version: `trippy-trail-v82`.
 
 Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
@@ -283,7 +283,8 @@ These were in the old session scratchpad, not the repo. The patterns are describ
 ## 7. Recent commits (newest first)
 
 ```
-v81: readable code: one file per section, looks and works the same (22 Dec)
+v82: Instagram photos no longer overlap "Work with us" at 701-760px (22 Dec)
+7490235 v81: readable code: one file per section, looks and works the same (22 Dec)
 97f6763 v80: phone menu lines, close on scroll, tap effect            (22 Dec)
 e71d8a2 v79: Contact us icon fills and rings on hover                 (22 Dec)
 c4494dd v78: see-through theme button, orange moon on hover           (22 Dec)
