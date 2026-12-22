@@ -13333,6 +13333,65 @@ html[data-theme="dark"] [data-theme-toggle] .theme-moon {
   display: none;
 }
 
+/* Theme switch: a see-through circle that shows the frosted header behind it. On hover only
+   the icon changes: the moon (light mode) or the sun (dark mode) fills with logo orange
+   and tilts; the circle itself stays the same. */
+.site-header [data-theme-toggle] {
+  background: transparent;
+  border-color: rgba(29, 74, 53, .18);
+}
+
+html[data-theme="dark"] .site-header [data-theme-toggle] {
+  background: transparent;
+  border-color: rgba(231, 218, 194, .2);
+}
+
+.site-header [data-theme-toggle]:is(:hover, :focus-visible) {
+  background: transparent;
+}
+
+html[data-theme="dark"] .site-header [data-theme-toggle]:is(:hover, :focus-visible) {
+  background: transparent;
+}
+
+[data-theme-toggle] .icon {
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), fill .25s ease, color .25s ease;
+}
+
+[data-theme-toggle]:is(:hover, :focus-visible) .icon {
+  color: #f26522;
+  fill: #f26522;
+}
+
+[data-theme-toggle]:is(:hover, :focus-visible) .theme-moon {
+  transform: rotate(-18deg) scale(1.12);
+}
+
+[data-theme-toggle]:is(:hover, :focus-visible) .theme-sun {
+  transform: rotate(45deg) scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-toggle]:is(:hover, :focus-visible) .icon {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header [data-theme-toggle],
+  .site-header [data-theme-toggle]:is(:hover, :focus-visible) {
+    background: #fff;
+  }
+  html[data-theme="dark"] .site-header [data-theme-toggle],
+  html[data-theme="dark"] .site-header [data-theme-toggle]:is(:hover, :focus-visible) {
+    background: #0c1e16;
+  }
+}
+
+html[data-motion="off"] [data-theme-toggle]:is(:hover, :focus-visible) .icon {
+  transform: none;
+}
+
 /* Accent = the Trippy Trail logo orange everywhere (client request). */
 :root {
   --orange: #f26522;
