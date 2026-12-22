@@ -184,7 +184,11 @@
     const next = ((window.TRIPPY_DEPARTURES || {})[tripId] || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && v > today).sort()[0];
     return next ? window.TRIPPY_BATCH_RANGE(next, trip.days, tripId) : '';
   };
-  $$('[data-next-batch]').forEach(node => { node.textContent = window.TRIPPY_NEXT_BATCH(node.dataset.nextBatch) || 'Dates announced soon'; });
+  // Trips listed in config.js TRIPPY_DATES_ON_REQUEST, while they have no upcoming date.
+  window.TRIPPY_ON_REQUEST = tripId => (window.TRIPPY_DATES_ON_REQUEST || []).includes(tripId) && !window.TRIPPY_NEXT_BATCH(tripId);
+  window.TRIPPY_NO_DATES_LABEL = tripId => window.TRIPPY_ON_REQUEST(tripId) ? 'Dates on request' : 'Dates announced soon';
+  $$('[data-next-batch]').forEach(node => { node.textContent = window.TRIPPY_NEXT_BATCH(node.dataset.nextBatch) || window.TRIPPY_NO_DATES_LABEL(node.dataset.nextBatch); });
+  $$('[data-dates-on-request]').forEach(node => { node.hidden = !window.TRIPPY_ON_REQUEST(node.dataset.datesOnRequest); });
   $$('[data-price-range]').forEach(node => {
     if (window.TRIPPY_TRIPS[node.dataset.priceRange].priceOnRequest) { node.textContent = 'Price on request'; return; }
     const prices = Object.values(window.TRIPPY_TRIPS[node.dataset.priceRange].packages).map(item => item.pricePaise);
@@ -426,13 +430,15 @@
     const por = Boolean(window.TRIPPY_TRIPS[currentTrip]?.priceOnRequest);
     $('#trip-dialog .dialog-note').textContent = por
       ? 'A day-by-day outline of this trip. Final timings are confirmed with your group.'
-      : `${window.TRIPPY_NEXT_BATCH?.(currentTrip) ? `Next batch: ${window.TRIPPY_NEXT_BATCH(currentTrip)}.` : 'Dates for this trip are announced soon.'} The itinerary can change with weather and road conditions.`;
+      : `${window.TRIPPY_NEXT_BATCH?.(currentTrip) ? `Next batch: ${window.TRIPPY_NEXT_BATCH(currentTrip)}.` : window.TRIPPY_ON_REQUEST(currentTrip) ? 'Dates for this trip are on request.' : 'Dates for this trip are announced soon.'} The itinerary can change with weather and road conditions.`;
     const canEstimate = !window.TrippyBooking?.isBookable || window.TrippyBooking.isBookable(currentTrip);
     $('#trip-dialog .details-enquiry p').textContent = por
       ? 'Prices for this trip are shared on request. Message us and the team will reply with the price for your dates and group.'
       : canEstimate
         ? 'See the price for your group, including 5% off for 8 or more. The team confirms dates, rates and availability before you pay.'
-        : 'Dates for this trip are not fixed yet. Message us on WhatsApp and the team will share the next dates and the price for your group (5% off for 8 or more).';
+        : window.TRIPPY_ON_REQUEST(currentTrip)
+          ? 'Dates for this trip are on request. Message us on WhatsApp and the team will share the dates and the price for your group (5% off for 8 or more).'
+          : 'Dates for this trip are not fixed yet. Message us on WhatsApp and the team will share the next dates and the price for your group (5% off for 8 or more).';
     $('#trip-plan-button').firstChild.textContent = por ? 'Ask price on WhatsApp ' : canEstimate ? 'Check price & book ' : 'Ask dates on WhatsApp ';
     updateDialogPhoto(currentTrip);
     openDialog(tripDialog, button);
@@ -668,7 +674,7 @@
       page = documentPdf.addPage([W, H]);
       page.drawCircle({ x: 59, y: H - 52, size: 15, color: C.orange });
       page.drawSvgPath('M13 14c2 0 2 22 11 22s10-22 11-22M8 15c3-4 8-4 11-3m10 0c4-1 8 0 11 3', { x: 44, y: H - 37, scale: 0.62, borderColor: C.white, borderWidth: 3 });
-      text('trippy.trail_', 83, 36, { size: 21, font: heading });
+      text('TrippyTrail', 83, 36, { size: 21, font: heading });
       text('Good vibes. Great trails.', 83, 63, { size: 8.5, fill: C.muted });
       rect(W - M - 140, 41, 140, 25, C.pale);
       text(itineraryOnly ? 'TRIP ITINERARY' : 'TRIP ESTIMATE', W - M - 128, 48, { size: 8.1, font: semibold });
@@ -906,7 +912,7 @@
     panel.innerHTML = `
       <div class="trip-overview">
         <figure class="trip-detail-photo"><img src="${safe(trip.image)}" alt="${safe(trip.imageAlt)}" width="900" height="650" loading="lazy" decoding="async"><div class="trip-photo-title"><h3>${safe(trip.title)}</h3><b>${safe(trip.duration)}</b></div><figcaption>${safe(trip.imageCaption)}</figcaption></figure>
-        <div class="trip-detail-intro"><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul>${por ? `<div class="trip-detail-rate"><span>Next batch, ${safe(trip.startCity)} to ${safe(trip.startCity)}</span><strong>${safe(batch || 'Dates announced soon')}</strong><p>Price on request, ask on WhatsApp</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Ask for the price</button>` : `<div class="trip-detail-rate"><span>Sample range, per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort, before applicable taxes</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">${canBook ? 'Build my trip estimate' : 'Ask dates &amp; price'}</button>`}</div>
+        <div class="trip-detail-intro"><h3>${safe(trip.headline)}</h3><p>${safe(trip.description)}</p><ul class="trip-place-tags" aria-label="Proposed places to visit">${trip.places.map(place => `<li>${safe(place)}</li>`).join('')}</ul>${por ? `<div class="trip-detail-rate"><span>Next batch, ${safe(trip.startCity)} to ${safe(trip.startCity)}</span><strong>${safe(batch || window.TRIPPY_NO_DATES_LABEL(key))}</strong><p>Price on request, ask on WhatsApp</p></div><button type="button" class="button button-orange" data-book="${safe(key)}">Ask for the price</button>` : `<div class="trip-detail-rate"><span>Sample range, per person</span><strong>${money(trip.packages.standard.pricePaise)} <i>—</i> ${money(trip.packages.comfort.pricePaise)}</strong><p>Standard to Comfort, before applicable taxes</p>${window.TRIPPY_ON_REQUEST(key) ? '<p><b>Dates on request</b></p>' : ''}</div><button type="button" class="button button-orange" data-book="${safe(key)}">${canBook ? 'Build my trip estimate' : 'Ask dates &amp; price'}</button>`}</div>
       </div>
       <div class="trip-essential-grid"><div><span class="trip-essential-icon" aria-hidden="true">☾</span><div><span>THE STAY</span><strong>${safe(trip.staySummary)}</strong><p>Standard: ${safe(trip.packages.standard.stay)}. Comfort: ${safe(trip.packages.comfort.stay)}.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">☀</span><div><span>AT THE TABLE</span><strong>${safe(trip.mealSummary)}</strong><p>Meal days are listed below. Share any dietary needs with the team before confirming.</p></div></div><div><span class="trip-essential-icon" aria-hidden="true">↗</span><div><span>START &amp; FINISH</span><strong>${safe(trip.start)}</strong><p>${safe(trip.transferNote)}</p></div></div></div>
       <div class="trip-plan-grid"><div class="trip-day-plan"><div class="trip-subheading"><h3>Day by day.</h3></div><nav class="trip-day-jump" aria-label="Go to a day">${trip.itinerary.map((day, index) => `<button type="button" data-day-jump="${index}">Day ${index + 1}</button>`).join('')}</nav><ol class="trip-day-list">${trip.itinerary.map((day, index) => `<li id="trip-day-${safe(key)}-${index}"><details class="trip-itinerary-day"${index === 0 ? ' open' : ''}><summary><span class="trip-day-number">Day ${index + 1}</span><span class="trip-day-summary"><strong>${safe(day.title)}</strong><small>${safe(day.places)}</small></span><span class="trip-day-expand" aria-hidden="true">+</span></summary><div class="trip-day-content"><p>${safe(day.description)}</p><div class="trip-day-meta"><span><b>Meals</b>${safe(day.meals)}</span><span><b>Stay</b>${safe(day.stay)}</span></div></div></details></li>`).join('')}</ol></div><div class="trip-inclusion-column"><div class="trip-inclusion-box"><div class="trip-subheading"><h3>In the package.</h3></div><ul class="trip-included-list">${trip.inclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-exclusion-box"><h4>Budget separately for</h4><ul>${trip.exclusions.map(item => `<li>${safe(item)}</li>`).join('')}</ul></div><div class="trip-good-note"><span>GOOD TO KNOW</span><p>Dates, seats and the final price are confirmed by the team before you pay. Plans can change with weather and road conditions.</p></div><div class="side-tip"><span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#icon-snow"/></svg></span><div class="tip-body"><span class="tip-label">Mountain weather</span><strong>Plans move with the weather.</strong><p>In December, snow can shut Jalori Pass or the road past the Atal Tunnel. When that happens we switch to a shorter walk or a nearer snow point and tell you on the day.</p></div></div></div></div>
@@ -1002,7 +1008,7 @@
       return;
     }
     const list = departuresFor(tripId);
-    select.replaceChildren(new Option(list.length ? 'Choose a departure' : 'Dates announced soon', ''), ...list.map(v => new Option(fmt(v), v)));
+    select.replaceChildren(new Option(list.length ? 'Choose a departure' : window.TRIPPY_NO_DATES_LABEL(tripId), ''), ...list.map(v => new Option(fmt(v), v)));
     select.value = list.includes(keep) ? keep : '';
     select.disabled = !list.length;
   }

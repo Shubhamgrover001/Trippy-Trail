@@ -2,10 +2,14 @@
 /* OWNER INPUT: real departure dates per trip, as "YYYY-MM-DD" lists, e.g. shangarh: ["2026-12-04","2026-12-18"].
    Leave a list empty when there are no dates yet: the booking form then says "Dates announced soon".
    Jibhi-Shoja-Tirthan and Manali-Sissu are price-on-request trips: their dates show as "Next batch" on the site. */
-window.TRIPPY_DEPARTURES = { shangarh: [], jibhi: ["2026-12-18", "2026-12-24"], manali: ["2026-12-24"], kashmir: ["2026-12-24", "2026-12-30"] };
+window.TRIPPY_DEPARTURES = { shangarh: [], jibhi: ["2026-12-18", "2026-12-24"], manali: ["2026-12-24"], kashmir: [] };
+/* OWNER INPUT: trips whose list above is empty because dates are given on request. They say "Dates on request"
+   instead of "Dates announced soon". Kashmir is here until the owner confirms its dates and trip length.
+   To bring dates back: add them to TRIPPY_DEPARTURES and take the trip out of this list. */
+window.TRIPPY_DATES_ON_REQUEST = ["kashmir"];
 /* OWNER INPUT: the last day of a batch, when it differs from the trip length on the site. Start date: end date.
    Leave a trip out to use its usual length (for example 5 days for Jibhi: 18 Dec -> 18-22 Dec). */
-window.TRIPPY_DEPARTURE_ENDS = { kashmir: { "2026-12-24": "2026-12-31", "2026-12-30": "2027-01-07" } };
+window.TRIPPY_DEPARTURE_ENDS = {};
 /* OWNER INPUT: add verified numbers here to switch the WhatsApp and call buttons on.
    whatsapp: country code + number, digits only, e.g. "919876543210" (no +, spaces or dashes).
    phone: same format; a leading + is allowed. Leave both empty to keep every button hidden. */
