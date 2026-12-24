@@ -58,6 +58,7 @@ Each section of `index.html` has a style file in `css/home/` and one or more scr
 | Footer | `footer.css` | |
 | Trip preview, plan-a-trip form | `dialogs.css` | `trip-dialogs.js` |
 | Price estimate | `booking.css` | `booking.js`, `pricing.js` |
+| Christmas and New Year looks | `festive.css` | `festive.js` |
 
 `autoplay.js` is the shared timer behind the auto-scrolling cards. The scripts are plain `<script>` tags, loaded in the order listed at the end of `index.html`. A file shares things with later files through a `window.Trippy…` object, so keep that order.
 
@@ -67,6 +68,7 @@ Each section of `index.html` has a style file in `css/home/` and one or more scr
 |---|---|
 | Change the phone, WhatsApp or email | `config.js` → `TRIPPY_CONTACT` |
 | Add or change departure dates | `config.js` → `TRIPPY_DEPARTURES` (`"YYYY-MM-DD"`). An empty list means "ask for dates". |
+| Change festive dates or greetings | `config.js` → `TRIPPY_FESTIVE`. Each look switches itself on and off by date. |
 | Change trips, day-by-day plans or prices | `js/home/trips.js` |
 | Change text on the home page | `index.html` |
 | Change a colour | `css/home/tokens.css` (light theme first, dark theme below it) |

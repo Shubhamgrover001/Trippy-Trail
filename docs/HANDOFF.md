@@ -1,6 +1,6 @@
 # Trippy Trail: session handoff
 
-Last updated 22 December 2026. Site version: `trippy-trail-v82`.
+Last updated 22 December 2026. Site version: `trippy-trail-v83`.
 
 Read this first, then `docs/DEVELOPER-GUIDE.md` (code map for new developers), `docs/LAUNCH-NOTES.md`, `docs/SECURITY-AUDIT.md`, `docs/qa-visitor-report.md` and `docs/copy-rewrite.md` for history.
 
@@ -148,6 +148,7 @@ There are no commits named v63 or v64; the version number went from v62 to v65.
 
 
 ### Look and feel
+- **Festive looks (v83):** `festive.js` + `festive.css`, dates and greetings in `config.js` (`TRIPPY_FESTIVE`). Christmas (23–25 Dec: greeting, string of lights, snow, two decorated pines) then New Year (26 Dec–10 Jan: greeting, gold lights, fireworks behind the page). Both come off the page by themselves, in India time. Next year: change the dates. **v82 (commit `5a16536`) is the main version** (client's words); v83 is only the festive decorations on top of it, and outside those dates the page looks like v82.
 - **Palette:** since v68 the page background is a pale off-white `#f6f7f3` (`--paper`, set in `tokens.css`), with forest `#1d4a35` and logo orange `#f26522`.
 - **Orange:** every orange variable in `tokens.css` is `#f26522`.
 - **Fonts:** DM Sans for body text, Manrope 800 for headings.
@@ -283,7 +284,8 @@ These were in the old session scratchpad, not the repo. The patterns are describ
 ## 7. Recent commits (newest first)
 
 ```
-v82: Instagram photos no longer overlap "Work with us" at 701-760px (22 Dec)
+v83: Christmas and New Year looks that switch by date           (24 Dec)
+5a16536 v82: Instagram photos no longer overlap "Work with us" at 701-760px (22 Dec)
 7490235 v81: readable code: one file per section, looks and works the same (22 Dec)
 97f6763 v80: phone menu lines, close on scroll, tap effect            (22 Dec)
 e71d8a2 v79: Contact us icon fills and rings on hover                 (22 Dec)

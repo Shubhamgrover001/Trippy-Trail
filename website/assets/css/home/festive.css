@@ -1,0 +1,268 @@
+/* Festive looks: Christmas and New Year. festive.js adds these parts and removes them after the last day set in config.js. */
+
+.festive-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.festive-greeting::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: #f26522;
+}
+
+/* Christmas: a pine tree. New Year: a four-point sparkle. */
+[data-festive="christmas"] .festive-greeting::before {
+  clip-path: polygon(50% 0, 76% 32%, 64% 32%, 86% 60%, 72% 60%, 96% 86%, 57% 86%, 57% 100%, 43% 100%, 43% 86%, 4% 86%, 28% 60%, 14% 60%, 36% 32%, 24% 32%);
+}
+
+[data-festive="new-year"] .festive-greeting::before {
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* String of lights under the header */
+.festive-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+}
+
+.festive-lights svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.festive-lights path {
+  fill: none;
+  stroke: var(--forest);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  opacity: .45;
+}
+
+.festive-lights span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--drop) * 100%);
+  width: 8px;
+  height: 11px;
+  margin-left: -4px;
+  border-radius: 45% 45% 50% 50%;
+  background: var(--bulb);
+  box-shadow: 0 2px 10px 1px var(--bulb);
+  animation: festive-twinkle 3.6s ease-in-out infinite;
+}
+
+.festive-lights span:nth-of-type(3n) {
+  --bulb: #ffb84d;
+  animation-delay: -1.2s;
+}
+
+.festive-lights span:nth-of-type(3n + 1) {
+  --bulb: #f26522;
+}
+
+.festive-lights span:nth-of-type(3n + 2) {
+  --bulb: #3ea273;
+  animation-delay: -2.4s;
+}
+
+/* New Year bulbs are gold and orange only. */
+[data-festive="new-year"] .festive-lights span:nth-of-type(3n + 2) {
+  --bulb: #ffd58a;
+}
+
+/* Snow: three sheets of flakes at different speeds. Each sheet moves by exactly one pattern height, so it never jumps. */
+.festive-snow {
+  --flake: #b5d0da;
+  position: absolute;
+  inset: 0;
+}
+
+html[data-theme="dark"] .festive-snow {
+  --flake: #e8f2f5;
+}
+
+.festive-snow span {
+  position: absolute;
+  inset: calc(var(--sheet) * -1) 0 0;
+  background-size: var(--sheet) var(--sheet);
+  animation: festive-snow var(--fall) linear infinite;
+}
+
+.festive-snow span:nth-child(1) {
+  --sheet: 260px;
+  --fall: 26s;
+  opacity: .5;
+  background-image: radial-gradient(circle at 18% 22%, var(--flake) 0 1.5px, transparent 2px), radial-gradient(circle at 63% 48%, var(--flake) 0 1.2px, transparent 1.7px), radial-gradient(circle at 37% 81%, var(--flake) 0 1.5px, transparent 2px);
+}
+
+.festive-snow span:nth-child(2) {
+  --sheet: 340px;
+  --fall: 20s;
+  opacity: .65;
+  background-image: radial-gradient(circle at 71% 14%, var(--flake) 0 2.2px, transparent 2.8px), radial-gradient(circle at 24% 57%, var(--flake) 0 2px, transparent 2.6px);
+}
+
+/* The last sheet carries three drawn snowflakes. */
+.festive-snow span:nth-child(3) {
+  --sheet: 460px;
+  --fall: 30s;
+  opacity: .9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='460' fill='none' stroke='%2394b9c7' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate(210 150) rotate(10) scale(1)'%3E%3Cpath d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(60)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(120)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3C/g%3E%3Cg transform='translate(400 350) rotate(25) scale(0.75)'%3E%3Cpath d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(60)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(120)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3C/g%3E%3Cg transform='translate(70 330) rotate(0) scale(0.6)'%3E%3Cpath d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(60)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3Cpath transform='rotate(120)' d='M0-9V9M-2.5-7 0-4.5 2.5-7M-2.5 7 0 4.5 2.5 7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Lights on the pines in the walking illustration */
+.festive-star {
+  fill: #ffb84d;
+}
+
+.festive-tree circle {
+  fill: #f26522;
+  animation: festive-twinkle 3.6s ease-in-out infinite;
+}
+
+.festive-tree circle:nth-of-type(even) {
+  fill: #ffd58a;
+  animation-delay: -1.8s;
+}
+
+/* Fireworks: one soft burst at a time behind the page */
+.festive-fireworks svg {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  height: var(--size);
+  color: #f26522;
+  opacity: 0;
+  animation: festive-burst 10s ease-out infinite;
+  animation-delay: var(--delay);
+}
+
+.festive-fireworks path {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.festive-fireworks circle {
+  fill: #ffb84d;
+}
+
+.festive-fireworks svg:nth-child(1) {
+  --left: 38%;
+  --top: 9%;
+  --size: 190px;
+  --delay: 0s;
+}
+
+.festive-fireworks svg:nth-child(2) {
+  --left: 78%;
+  --top: 8%;
+  --size: 230px;
+  --delay: 2s;
+  color: #ffb84d;
+}
+
+.festive-fireworks svg:nth-child(3) {
+  --left: 88%;
+  --top: 34%;
+  --size: 170px;
+  --delay: 4s;
+  color: #3ea273;
+}
+
+.festive-fireworks svg:nth-child(4) {
+  --left: 36%;
+  --top: 62%;
+  --size: 180px;
+  --delay: 6s;
+}
+
+.festive-fireworks svg:nth-child(5) {
+  --left: -3%;
+  --top: 34%;
+  --size: 210px;
+  --delay: 8s;
+  color: #ffb84d;
+}
+
+@media (max-width: 700px) {
+  .festive-greeting {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .festive-lights {
+    height: 14px;
+  }
+
+  /* Half as many bulbs, so they don't touch on a phone. */
+  .festive-lights span:nth-of-type(even) {
+    display: none;
+  }
+
+  .festive-fireworks svg {
+    --size: 130px;
+  }
+}
+
+/* Still pictures for visitors who switched motion off */
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights span,
+  .festive-snow span,
+  .festive-tree circle,
+  .festive-fireworks svg {
+    animation: none;
+  }
+
+  .festive-fireworks svg {
+    opacity: .35;
+  }
+}
+
+/* Animations */
+@keyframes festive-twinkle {
+  50% {
+    opacity: .45;
+  }
+}
+
+@keyframes festive-snow {
+  to {
+    transform: translate3d(0, var(--sheet), 0);
+  }
+}
+
+@keyframes festive-burst {
+  0% {
+    opacity: 0;
+    transform: scale(.15);
+  }
+
+  6% {
+    opacity: .6;
+  }
+
+  24%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

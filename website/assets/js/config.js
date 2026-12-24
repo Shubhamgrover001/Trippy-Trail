@@ -10,6 +10,12 @@ window.TRIPPY_DATES_ON_REQUEST = ["kashmir"];
 /* OWNER INPUT: the last day of a batch, when it differs from the trip length on the site. Start date: end date.
    Leave a trip out to use its usual length (for example 5 days for Jibhi: 18 Dec -> 18-22 Dec). */
 window.TRIPPY_DEPARTURE_ENDS = {};
+/* Festive looks on the home page. Each one switches itself on at the start of "from" and off at the end of "to"
+   (India time), so nothing needs deleting afterwards. look: "christmas" or "new-year". For next year, change the dates. */
+window.TRIPPY_FESTIVE = [
+  { look: "christmas", from: "2026-12-23", to: "2026-12-25", greeting: "Merry Christmas from Trippy Trail" },
+  { look: "new-year", from: "2026-12-26", to: "2027-01-10", greeting: "Wishing you a happy 2027" }
+];
 /* OWNER INPUT: add verified numbers here to switch the WhatsApp and call buttons on.
    whatsapp: country code + number, digits only, e.g. "919876543210" (no +, spaces or dashes).
    phone: same format; a leading + is allowed. Leave both empty to keep every button hidden. */
